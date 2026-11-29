@@ -71,14 +71,12 @@ function dealCard(deal) {
     element("p", "size", deal.size),
     element("p", "note", deal.note)
   );
-  if (deal.deal_info) {
-    const callout = element("div", "deal-callout deal-callout-" + deal.deal_type);
-    callout.append(
-      element("strong", "deal-callout-title", deal.deal_badge || "Deal info"),
-      element("span", "", deal.deal_info)
-    );
-    body.append(callout);
-  }
+  const callout = element("div", "deal-callout deal-callout-" + (deal.deal_type || "info"));
+  callout.append(
+    element("strong", "deal-callout-title", deal.deal_badge || "Deal information"),
+    element("span", "", deal.deal_info || ("Check " + deal.retailer + " for current pricing and offer availability."))
+  );
+  body.append(callout);
   body.append(element("p", "pricing-label", pricingLabel));
   const action = element("div", "card-action");
   if (deal.url) {
