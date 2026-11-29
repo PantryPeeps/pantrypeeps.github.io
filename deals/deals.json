@@ -20,8 +20,9 @@
       "1.2 oz packets",
       "single serve coffee"
     ],
-    "deal_type": "subscribe-save",
-    "deal_badge": "SUBSCRIBE & SAVE"
+    "deal_type": "stacked",
+    "deal_badge": "COUPON + SUBSCRIBE & SAVE",
+    "deal_info": "Check Amazon for current pricing, 25% first-order coupon and Subscribe & Save eligibility."
   },
   {
     "week": "2026-11-23",
