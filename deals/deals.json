@@ -1,6 +1,30 @@
 [
   {
     "week": "2026-11-30",
+    "retailer": "Walmart",
+    "category": "Household",
+    "title": "36-Piece Christmas 10-in-1 Multicolor Ballpoint Pens",
+    "size": "36 pens · 10 ink colors each",
+    "note": "Holiday stocking stuffers that work great for organizational gift drives or giving trees, care kits, pantries.",
+    "image": "assets/christmas-multicolor-pens-36-item-only.webp",
+    "slug": "christmas-multicolor-10-in-1-pens-36",
+    "search_terms": [
+      "Christmas pens",
+      "36 pens",
+      "10-in-1 pens",
+      "holiday stocking stuffers",
+      "gift drives",
+      "giving trees",
+      "care kits"
+    ],
+    "url": "https://www.walmart.com/ip/17836112274",
+    "affiliate": false,
+    "deal_badge": "ORGANIZATIONAL GIFT IDEA",
+    "deal_type": "promotion",
+    "deal_info": "A festive 36-piece set with 10 ink colors in each pen. Check Walmart for current pricing and availability."
+  },
+  {
+    "week": "2026-11-30",
     "retailer": "Amazon",
     "category": "Household",
     "title": "28-Pair Adult Christmas Socks",
