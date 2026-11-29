@@ -3,6 +3,26 @@
     "week": "2026-11-30",
     "retailer": "Amazon",
     "category": "Household",
+    "title": "28-Pair Adult Christmas Socks",
+    "size": "28 pairs · Adult size",
+    "note": "A festive assortment of adult-size Christmas socks for holiday gifting or sharing with neighbors. Check current pricing.",
+    "image": "assets/christmas-socks-adult-28-pairs.webp",
+    "slug": "christmas-socks-adult-28-pairs",
+    "search_terms": [
+      "Christmas socks",
+      "28 pairs",
+      "adult socks",
+      "holiday socks",
+      "stocking stuffer",
+      "winter gifting"
+    ],
+    "url": "https://link.amazon/B09ntQKnO",
+    "affiliate": true
+  },
+  {
+    "week": "2026-11-30",
+    "retailer": "Amazon",
+    "category": "Household",
     "title": "Play-Doh Ultimate Color Collection — 65-Pack of 1-oz Cans (Amazon Exclusive)",
     "size": "65 cans · 1 oz each",
     "note": "Help bring holiday joy to kids! Great for stocking stuffers and organizational holiday events.",
