@@ -2,6 +2,28 @@
   {
     "week": "2026-11-30",
     "retailer": "Walmart",
+    "category": "Pets",
+    "title": "Pedigree Choice Cuts in Gravy Wet Dog Food Variety Pack",
+    "size": "18 pouches · 6 of each flavor",
+    "note": "Individually sealed pouches are easy to split among pet pantries or add to care packages for neighbors with dogs. Check Walmart for current pricing.",
+    "image": "/deals/images/pedigree-choice-cuts-in-gravy-18.webp",
+    "slug": "pedigree-choice-cuts-in-gravy-18",
+    "search_terms": [
+      "Pedigree",
+      "Choice Cuts",
+      "wet dog food",
+      "18 pouches",
+      "pet pantry"
+    ],
+    "url": "https://walmrt.us/4CO9PrF",
+    "affiliate": true,
+    "deal_type": "walmart-rewards",
+    "deal_badge": "WALMART CASH",
+    "deal_info": "Check the Walmart listing for the current Walmart Cash offer and confirm eligibility in your account."
+  },
+  {
+    "week": "2026-11-30",
+    "retailer": "Walmart",
     "category": "Household",
     "title": "Monopoly Deal Card Game",
     "size": "Ages 8+ · 2–5 players · 15+ minutes",
