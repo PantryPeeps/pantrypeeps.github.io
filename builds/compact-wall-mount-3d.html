@@ -321,13 +321,22 @@
   #brand-watermark:hover {
     color: #38bdf8;
   }
+  .blueprint-back {
+    display: inline-block;
+    margin-bottom: 10px;
+    color: #f8fafc;
+    font-weight: 600;
+  }
+  .blueprint-back[hidden] { display: none; }
 </style>
+  <script defer src="../nav.js?v=20261130-1"></script>
 </head>
 <body>
 <div id="canvas-container"></div>
 
 <!-- Floating Blueprint UI -->
 <div id="ui-panel">
+  <a class="blueprint-back" data-pp-back href="./" hidden>&larr; Back</a>
   <div class="badge">Scale: 1 Unit = 1 Inch</div>
   <h1>03. The Compact Wall-Mount Pantry</h1>
   <div class="subtitle">16"W &times; 12"D &times; 26"H Gable Box on Exterior Wall</div>

@@ -2300,6 +2300,7 @@
       }
     }
   </style>
+  <script defer src="../nav.js?v=20261130-1"></script>
 </head>
 <body id="top">
 
@@ -2309,7 +2310,7 @@
     <header class="pp-sub-header">
       <div class="pp-sub-inner">
         <div class="pp-sub-left">
-          <button type="button" class="pp-back-btn" id="ppBackBtn" aria-label="Go back to previous page">← Back</button>
+          <button type="button" class="pp-back-btn" id="ppBackBtn" data-pp-back aria-label="Go back to previous page">← Back</button>
           <div class="pp-nav-dropdown">
             <button type="button" class="pp-menu-toggle" id="ppMenuToggle" aria-expanded="false" aria-controls="ppDropdownList">
               <span aria-hidden="true">☰</span>
@@ -2956,7 +2957,7 @@
             <div class="pp-3d-blueprint-wrap">
               <div class="pp-3d-blueprint-bar">
                 <span><strong>Interactive 3D Blueprint:</strong> Drag to rotate &bull; Scroll to zoom &bull; Click parts for cut-list specs</span>
-                <a href="https://pantrypeeps.org/builds/classic-curbside-3d.html?v=f7470eb" target="_blank" rel="noopener" style="color: #38bdf8; font-weight: 600; text-decoration: none;">
+                <a href="https://pantrypeeps.org/builds/classic-curbside-3d.html?v=f7470eb" style="color: #38bdf8; font-weight: 600; text-decoration: none;">
                   Open Fullscreen &nearr;
                 </a>
               </div>
@@ -3148,7 +3149,7 @@
             <div class="pp-3d-blueprint-wrap">
               <div class="pp-3d-blueprint-bar">
                 <span><strong>Interactive 3D Blueprint:</strong> Drag to rotate &bull; Scroll to zoom &bull; Click parts for cut-list specs</span>
-                <a href="https://pantrypeeps.org/builds/double-decker-3d.html?v=2fe9d07" target="_blank" rel="noopener" style="color: #38bdf8; font-weight: 600; text-decoration: none;">
+                <a href="https://pantrypeeps.org/builds/double-decker-3d.html?v=2fe9d07" style="color: #38bdf8; font-weight: 600; text-decoration: none;">
                   Open Fullscreen &nearr;
                 </a>
               </div>
@@ -3361,7 +3362,7 @@
             <div class="pp-3d-blueprint-wrap">
               <div class="pp-3d-blueprint-bar">
                 <span><strong>Interactive 3D Blueprint:</strong> Drag to rotate &bull; Scroll to zoom &bull; Click parts for cut-list specs</span>
-                <a href="https://pantrypeeps.org/builds/compact-wall-mount-3d.html?v=4c6d2d7" target="_blank" rel="noopener" style="color: #38bdf8; font-weight: 600; text-decoration: none;">
+                <a href="https://pantrypeeps.org/builds/compact-wall-mount-3d.html?v=4c6d2d7" style="color: #38bdf8; font-weight: 600; text-decoration: none;">
                   Open Fullscreen &nearr;
                 </a>
               </div>
@@ -4895,17 +4896,6 @@
       /* =====================================================================
          1. TOP BACK BUTTON & SHARED DROPDOWN NAVIGATION
          ===================================================================== */
-      const backBtn = document.getElementById("ppBackBtn");
-      if (backBtn) {
-        backBtn.addEventListener("click", () => {
-          if (window.history.length > 1) {
-            window.history.back();
-          } else {
-            window.location.href = "https://pantrypeeps.org/";
-          }
-        });
-      }
-
       const menuToggle = document.getElementById("ppMenuToggle");
       const dropdownList = document.getElementById("ppDropdownList");
       if (menuToggle && dropdownList) {

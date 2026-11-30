@@ -1,5 +1,56 @@
 (function () {
       const path = window.location.pathname.replace(/\/index\.html$/, "/");
+      const fallbacks = {
+        "/seasonal-guide/": "/how-to-give/",
+        "/how-to-give/back-to-school/": "/how-to-give/",
+        "/how-to-give/care-kits/": "/how-to-give/",
+        "/recipes/chicken-potpie-noodles/": "/recipes/"
+      };
+
+      function bindBackButton(button) {
+        button.addEventListener("click", (event) => {
+          event.preventDefault();
+          const nav = window.navigation;
+          const referrer = document.referrer ? new URL(document.referrer) : null;
+          const sameSiteReferrer = referrer?.origin === window.location.origin;
+          const canGoBack = window.history.length > 1;
+
+          // Deals shared off-site should send visitors to the Pantry Peeps homepage.
+          if (path === "/deals/") {
+            const fromSite = nav
+              ? nav.entries().slice(0, nav.currentEntry.index).some((entry) => !entry.sameDocument)
+              : sameSiteReferrer && canGoBack;
+            if (!fromSite) {
+              window.location.replace("/");
+              return;
+            }
+          }
+
+          // Navigation API entries only include same-origin pages. Browser
+          // history can also go back to a page on another site.
+          if (nav?.canGoBack) {
+            nav.back();
+            return;
+          }
+
+          if (canGoBack && (!nav || (referrer && !sameSiteReferrer))) {
+            window.history.back();
+            return;
+          }
+
+          window.location.replace(sameSiteReferrer ? referrer.href : (fallbacks[path] || button.getAttribute("href") || "/"));
+        });
+      }
+
+      const existingBackButton = document.querySelector("[data-pp-back]");
+      if (existingBackButton) {
+        if (window.self === window.top) {
+          existingBackButton.hidden = false;
+          bindBackButton(existingBackButton);
+        }
+        return;
+      }
+
       const isPreview = Boolean(document.querySelector(".preview-bar"));
       if (!isPreview && (path === "/" || path === "")) return;
 
@@ -107,37 +158,7 @@
         });
       }
 
-      const backBtn = document.getElementById("ppBackBtn");
-      backBtn.addEventListener("click", () => {
-        const referrer = document.referrer;
-        let sameSiteReferrer = null;
-
-        try {
-          const candidate = new URL(referrer);
-          if (candidate.origin === window.location.origin) {
-            sameSiteReferrer = candidate.href;
-          }
-        } catch (_) {
-          // No usable referrer; handle this as a direct visit below.
-        }
-
-        if (sameSiteReferrer && window.history.length > 1) {
-          window.history.back();
-          return;
-        }
-
-        if (sameSiteReferrer) {
-          window.location.replace(sameSiteReferrer);
-          return;
-        }
-
-        if (path === "/seasonal-guide/") {
-          window.location.replace("/how-to-give/");
-          return;
-        }
-
-        window.history.back();
-      });
+      bindBackButton(document.getElementById("ppBackBtn"));
 
       const footer = document.createElement("footer");
       footer.className = "pp-sub-footer";
