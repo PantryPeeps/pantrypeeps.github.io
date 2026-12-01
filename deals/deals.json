@@ -1,6 +1,29 @@
 [
   {
     "week": "2026-11-30",
+    "retailer": "Amazon",
+    "category": "Pantry Food",
+    "title": "Rice-A-Roni & Pasta Roni Cups Variety Pack",
+    "size": "12 single-serve cups",
+    "note": "Individually packaged cups are easy to split among pantries or add to care packages.",
+    "image": "/deals/images/rice-a-roni-pasta-roni-cups-12.webp",
+    "slug": "rice-a-roni-pasta-roni-cups-12",
+    "search_terms": [
+      "Rice-A-Roni",
+      "Pasta Roni",
+      "rice cups",
+      "pasta cups",
+      "microwave cups",
+      "variety pack"
+    ],
+    "url": "https://link.amazon/B08FfiVP8",
+    "affiliate": true,
+    "deal_type": "stacked",
+    "deal_badge": "COUPON + SUBSCRIBE & SAVE",
+    "deal_info": "Check Amazon for current pricing, coupon availability, and Subscribe & Save eligibility."
+  },
+  {
+    "week": "2026-11-30",
     "retailer": "Walmart",
     "category": "Household",
     "title": "Crayola Crayons Bulk Pack",
