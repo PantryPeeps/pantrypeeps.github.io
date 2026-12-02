@@ -1,6 +1,26 @@
 [
   {
     "week": "2026-11-30",
+    "retailer": "Walmart",
+    "category": "Hygiene",
+    "title": "Happy Cheers Adhesive Bandages",
+    "size": "1,000 count · 3/4 in. × 3 in.",
+    "note": "Couldn't make them for this price ;) Opps happens to all of us.",
+    "image": "data:image/webp;base64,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",
+    "slug": "happy-cheers-bandages-1000-count",
+    "search_terms": [
+      "bandages",
+      "first aid",
+      "care kits",
+      "Happy Cheers"
+    ],
+    "url": "https://walmrt.us/4jqsvVc",
+    "affiliate": true,
+    "deal_type": "info",
+    "deal_info": "Check Walmart for current pricing and availability."
+  },
+  {
+    "week": "2026-11-30",
     "retailer": "Amazon",
     "category": "Pantry Food",
     "title": "Quaker Strawberries & Cream Instant Oatmeal",
