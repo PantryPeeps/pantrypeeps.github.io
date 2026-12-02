@@ -591,6 +591,34 @@
       .before-build-grid {
         grid-template-columns: 1fr;
       }
+      #section-anchoring-options .track-banner,
+      #section-anchoring-options .before-build-card {
+        max-width: 100%;
+        min-width: 0;
+        overflow-x: hidden;
+      }
+      #section-anchoring-options .upcycle-mini-steps {
+        padding-left: 16px;
+        max-width: 100%;
+        overflow-wrap: break-word;
+      }
+      #section-anchoring-options .upcycle-mini-steps li,
+      #section-anchoring-options p,
+      #section-anchoring-options h2,
+      #section-anchoring-options h3,
+      #section-anchoring-options h4 {
+        overflow-wrap: break-word;
+        word-break: break-word;
+      }
+      #section-anchoring-options .anchoring-figure {
+        max-width: 100%;
+        box-shadow: 4px 4px 0 var(--pp-ink);
+      }
+      #section-anchoring-options .anchoring-figure img {
+        max-width: 100%;
+        width: 100%;
+        height: auto;
+      }
     }
 
     .before-build-card {
@@ -710,6 +738,8 @@
        ========================================================================== */
     .track-section {
       margin-bottom: 34px;
+      content-visibility: auto;
+      contain-intrinsic-size: auto 700px;
     }
 
     .track-section.is-hidden {
@@ -811,6 +841,13 @@
     }
 
     @media (max-width: 760px) {
+      #section-pantry-upgrades .track-banner {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      #section-pantry-upgrades .track-banner > div:first-child {
+        width: 100%;
+      }
       .upgrade-cat-wrap {
         margin: 4px auto 0;
         width: 195px;
@@ -1096,17 +1133,13 @@
       box-shadow: 4px 4px 0 var(--pp-ink);
       border-radius: 18px;
       padding: 22px 24px;
+      content-visibility: auto;
+      contain-intrinsic-size: auto 700px;
     }
 
-    .schematic-header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 14px;
-      padding-bottom: 14px;
-      border-bottom: 3px solid var(--pp-ink);
+    body.pp-3d-modal-open .track-section,
+    body.pp-3d-modal-open .schematic-card {
+      content-visibility: visible !important;
     }
 
     .schematic-title-group h3 {
@@ -1183,9 +1216,272 @@
       background: #14171c;
     }
 
-    @media (max-width: 720px) {
+    .pp-3d-stage {
+      width: 100%;
+      height: 680px;
+      position: relative;
+      overflow: hidden;
+      background: #14171c;
+    }
+
+    @media (max-width: 720px) and (orientation: portrait) {
+      .pp-3d-stage {
+        height: auto;
+        aspect-ratio: 16 / 10;
+        min-height: 220px;
+      }
+
       .pp-3d-blueprint-wrap iframe {
-        height: 540px;
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 960px;
+        height: 600px;
+        transform-origin: top left;
+        transform: scale(var(--pp-3d-scale, 0.36));
+      }
+    }
+
+    /* Full-Viewport 3D Blueprint Modal (Mobile & Desktop) */
+    .pp-3d-fs-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 2147483647;
+      background: #0B1F2E;
+      display: none;
+      flex-direction: column;
+      width: 100vw;
+      height: 100dvh;
+      overflow: hidden;
+    }
+
+    .pp-3d-fs-modal.is-open {
+      display: flex;
+    }
+
+    .pp-3d-fs-bar {
+      background: #1e242d;
+      color: #f8fafc;
+      border-bottom: 2px solid #00B4E6;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    @media (orientation: landscape) and (max-height: 540px) {
+      .pp-3d-fs-bar {
+        height: 42px;
+        padding: 4px 12px;
+      }
+    }
+
+    .pp-3d-fs-title {
+      font-family: 'Fredoka', 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #FFE033;
+      line-height: 1.2;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .pp-3d-fs-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .pp-3d-fs-newtab {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 12px;
+      background: #0B1F2E;
+      color: #38bdf8;
+      border: 2px solid #38bdf8;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .pp-3d-fs-close {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 14px;
+      background: #FFE033;
+      color: #0B1F2E;
+      border: 2.5px solid #0B1F2E;
+      border-radius: 999px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .pp-3d-fs-body {
+      flex: 1;
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #14171c;
+    }
+
+    #pp3dModalIframe {
+      display: block;
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      background: #14171c;
+    }
+
+    html.pp-3d-modal-open,
+    body.pp-3d-modal-open {
+      overscroll-behavior: none;
+    }
+
+    body.pp-3d-modal-open .pp-sub-top-btn,
+    body.pp-3d-modal-open #ppBackToTop,
+    body.pp-3d-modal-open [class*="top-btn"] {
+      display: none !important;
+      visibility: hidden !important;
+      opacity: 0 !important;
+      pointer-events: none !important;
+    }
+
+    @media (max-width: 720px) {
+      .pp-3d-blueprint-stage {
+        aspect-ratio: 16 / 10;
+        min-height: 220px;
+      }
+
+      .pp-3d-blueprint-wrap iframe {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 960px;
+        height: 600px;
+        transform-origin: top left;
+        transform: scale(var(--pp-3d-scale, 0.36));
+      }
+    }
+
+    /* Fullscreen 3D Blueprint Modal (Mobile & Desktop) */
+    .pp-3d-fs-modal {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100dvh;
+      z-index: 3000;
+      background: #14171c;
+      display: none;
+      flex-direction: column;
+    }
+
+    .pp-3d-fs-modal.is-open {
+      display: flex;
+    }
+
+    .pp-3d-fs-bar {
+      background: #1e242d;
+      color: #f8fafc;
+      border-bottom: 2px solid #0B1F2E;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .pp-3d-fs-title {
+      font-family: 'Fredoka', 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #FFE033;
+      line-height: 1.2;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .pp-3d-fs-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .pp-3d-fs-newtab {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 12px;
+      background: #0B1F2E;
+      color: #38bdf8;
+      border: 2px solid #38bdf8;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .pp-3d-fs-close {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 14px;
+      background: #FFE033;
+      color: #0B1F2E;
+      border: 2.5px solid #0B1F2E;
+      border-radius: 999px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .pp-3d-fs-body {
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      height: 100%;
+      background: #14171c;
+    }
+
+    #pp3dModalIframe {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      background: #14171c;
+    }
+
+    @media (max-width: 720px) and (orientation: portrait) {
+      #pp3dModalIframe.is-portrait-stage {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 960px;
+        height: var(--pp-modal-vh, 1600px);
+        transform-origin: top left;
+        transform: scale(var(--pp-modal-scale, 0.38));
       }
     }
 
@@ -1345,6 +1641,7 @@
     #plan-card-newspaper .newsbox-style-card {
       background: var(--pp-cream);
       border: 2.5px solid var(--pp-ink);
+      box-shadow: 4px 4px 0 var(--pp-ink);
       border-radius: 14px;
       overflow: hidden;
       display: flex;
@@ -1352,11 +1649,10 @@
     }
 
     #plan-card-newspaper .newsbox-style-photo {
+      aspect-ratio: 4 / 3;
       background: #E2E8F0;
       border-bottom: 2.5px solid var(--pp-ink);
-      aspect-ratio: 4 / 3;
       overflow: hidden;
-      position: relative;
     }
 
     #plan-card-newspaper .newsbox-style-photo img {
@@ -1369,20 +1665,22 @@
     #plan-card-newspaper .newsbox-style-caption {
       padding: 10px 12px;
       font-size: 0.82rem;
-      line-height: 1.45;
+      font-weight: 700;
+      color: var(--pp-ink);
     }
 
     #plan-card-newspaper .newsbox-style-caption strong {
       display: block;
       font-size: 0.88rem;
       font-weight: 800;
-      color: var(--pp-ink);
       margin-bottom: 2px;
     }
 
     #plan-card-newspaper .newsbox-style-caption span {
-      color: var(--pp-muted);
+      display: block;
       font-weight: 600;
+      color: var(--pp-muted);
+      line-height: 1.4;
     }
 
     #plan-card-newspaper .newsbox-why-banner {
@@ -1390,58 +1688,55 @@
       border: 2.5px solid var(--pp-ink);
       border-radius: 12px;
       padding: 14px 16px;
-      margin-bottom: 16px;
+      margin-bottom: 12px;
       font-size: 0.92rem;
       font-weight: 600;
       color: var(--pp-ink);
-    }
-
-    #plan-card-newspaper .newsbox-why-banner strong {
-      font-weight: 800;
     }
 
     #plan-card-newspaper .newsbox-donate-banner {
       background: #FEE2E2;
-      border: 2.5px solid var(--pp-ink);
+      border: 2.5px solid #B91C1C;
+      box-shadow: 4px 4px 0 var(--pp-ink);
       border-radius: 12px;
-      padding: 14px 16px;
-      margin-bottom: 16px;
+      padding: 13px 16px;
+      margin-bottom: 14px;
       font-size: 0.92rem;
-      font-weight: 600;
-      color: var(--pp-ink);
+      font-weight: 700;
+      color: #7F1D1D;
     }
 
     #plan-card-newspaper .newsbox-donate-banner strong {
       display: block;
+      font-size: 0.96rem;
       font-weight: 800;
-      color: #991B1B;
       letter-spacing: 0.02em;
-      margin-bottom: 4px;
+      color: #991B1B;
+      margin-bottom: 3px;
     }
 
-    /* Deeper Red Printable ISO Flyer Block */
     #plan-card-newspaper .newsbox-iso-flyer-card {
       background: #FECACA;
-      border: 2.5px solid var(--pp-ink);
+      border: 3px solid #991B1B;
       box-shadow: 4px 4px 0 var(--pp-ink);
       border-radius: 14px;
       padding: 16px 18px;
       margin-bottom: 16px;
       display: grid;
-      grid-template-columns: 155px 1fr;
-      gap: 18px;
+      grid-template-columns: 165px 1fr;
+      gap: 16px;
       align-items: center;
     }
 
-    #plan-card-newspaper .iso-flyer-kicker {
+    #plan-card-newspaper .newsbox-iso-flyer-card .iso-flyer-kicker {
       grid-column: 1 / -1;
       display: block;
-      font-size: 0.92rem;
+      font-size: 0.84rem;
       font-weight: 800;
-      letter-spacing: 0.02em;
-      line-height: 1.58;
-      color: #991B1B;
-      margin: 0;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: #7F1D1D;
+      margin-bottom: -4px;
     }
 
     @media (max-width: 680px) {
@@ -1449,7 +1744,8 @@
         grid-template-columns: 1fr;
       }
       #plan-card-newspaper .iso-flyer-thumb-btn {
-        max-width: 190px;
+        max-width: 240px;
+        margin: 0 auto;
       }
     }
 
@@ -1890,6 +2186,82 @@
       margin: 0;
     }
 
+    .solar-option-media .anchoring-figure img[data-zoomable-diagram] {
+      cursor: zoom-in;
+    }
+
+    /* Fullscreen Pinch-Zoomable Diagram Viewer Modal */
+    .solar-diagram-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 2600;
+      background: rgba(11, 31, 46, 0.94);
+      display: none;
+      flex-direction: column;
+      width: 100vw;
+      height: 100dvh;
+    }
+
+    .solar-diagram-modal.is-open {
+      display: flex;
+    }
+
+    .solar-diagram-modal-bar {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      background: #0B1F2E;
+      color: #FFE033;
+      border-bottom: 2px solid #FFE033;
+      font-family: 'Fredoka', 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    .solar-diagram-modal-hint {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #E2E8F0;
+    }
+
+    .solar-diagram-modal-close {
+      flex-shrink: 0;
+      padding: 6px 14px;
+      background: #FFE033;
+      color: #0B1F2E;
+      border: 2px solid #0B1F2E;
+      border-radius: 999px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .solar-diagram-modal-body {
+      flex: 1 1 auto;
+      overflow: auto;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-x pan-y pinch-zoom;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    .solar-diagram-modal-body img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      border-radius: 10px;
+      border: 2px solid #FFFFFF;
+      background: #FFFFFF;
+    }
+
     .solar-option-copy h4 {
       margin: 4px 0 8px;
       font-family: 'Fredoka', sans-serif;
@@ -2297,6 +2669,11 @@
       .pp-sub-footer,
       .pp-sub-top-btn {
         display: none !important;
+      }
+
+      .track-section,
+      .schematic-card {
+        content-visibility: visible !important;
       }
     }
   </style>
@@ -2841,7 +3218,7 @@
             </p>
 
             <figure class="anchoring-figure">
-              <img src="https://pantrypeeps.org/assets/builds/anchoring-concrete-footing.jpg?v=20261124-1" alt="Little Free Pantry supported by a post set in a concrete footing with a gravel drainage base">
+              <img src="https://pantrypeeps.org/assets/builds/anchoring-concrete-footing.jpg?v=20261124-1" alt="Little Free Pantry supported by a post set in a concrete footing with a gravel drainage base" loading="lazy" decoding="async">
               <figcaption>Option A: Permanent Concrete Footing With a Gravel Drainage Base.</figcaption>
             </figure>
           </article>
@@ -2862,21 +3239,21 @@
                   SAFETY WARNING: Remove rebar after install so no one trips.
                 </span>
                 <figure class="anchoring-figure">
-                  <img src="https://pantrypeeps.org/assets/builds/anchoring-auger-rebar-warning.jpg" alt="Screw-in 4x4 post auger spike with rebar turning handle and REMOVE REBAR AFTER INSTALL SO NO ONE TRIPS warning">
+                  <img src="https://pantrypeeps.org/assets/builds/anchoring-auger-rebar-warning.jpg" alt="Screw-in 4x4 post auger spike with rebar turning handle and REMOVE REBAR AFTER INSTALL SO NO ONE TRIPS warning" loading="lazy" decoding="async">
                   <figcaption>Method B1: Screw-In 4×4 Post Auger Spike (remove rebar after install so no one trips).</figcaption>
                 </figure>
               </li>
               <li>
                 <strong>2. Cross-Drilled 4×4 Skids Pinned With Rebar:</strong> Works for both single-post builds and wider cabinet pantries. Drill 1/2" vertical holes through the ends of two pressure-treated 4×4 bottom skids underneath the pantry and drive 24" ribbed rebar stakes flush into the earth so nothing protrudes.
                 <figure class="anchoring-figure">
-                  <img src="https://pantrypeeps.org/assets/builds/anchoring-ground-skids.jpg" alt="Cross-drilled 4x4 pressure-treated wood ground skids pinned flush with rebar stakes">
+                  <img src="https://pantrypeeps.org/assets/builds/anchoring-ground-skids.jpg" alt="Cross-drilled 4x4 pressure-treated wood ground skids pinned flush with rebar stakes" loading="lazy" decoding="async">
                   <figcaption>Method B2: Cross-Drilled 4×4 Ground Skids Pinned Flush With Rebar Stakes.</figcaption>
                 </figure>
               </li>
               <li>
                 <strong>3. Tamped Crushed Gravel Post Holes:</strong> Set your 4×4 post in a 24" to 30" hole and tamp 3/4" crushed angular stone around it in 6" layers, draining rainwater while resisting wind and allowing clean removal later.
                 <figure class="anchoring-figure">
-                  <img src="https://pantrypeeps.org/assets/builds/anchoring-gravel-post.jpg" alt="4x4 wood post set inside a deep hole packed with tamped crushed gravel">
+                  <img src="https://pantrypeeps.org/assets/builds/anchoring-gravel-post.jpg" alt="4x4 wood post set inside a deep hole packed with tamped crushed gravel" loading="lazy" decoding="async">
                   <figcaption>Method B3: Tamped Crushed Gravel Post Hole Cutaway &amp; Drainage Base.</figcaption>
                 </figure>
               </li>
@@ -2897,7 +3274,7 @@
               <strong>How It Works:</strong> Fasten heavy-duty galvanized steel angle brackets and a structural top/bottom ledger cleat directly into solid exterior masonry (using sleeve or wedge anchors) or structural wall studs (using exterior structural lag screws). Seal all fastener penetrations with exterior-grade polyurethane caulk and verify building owner authorization beforehand.
             </p>
             <figure class="anchoring-figure">
-              <img src="https://pantrypeeps.org/assets/builds/anchoring-wall-mounted.jpg" alt="Wooden Little Free Pantry mounted to an exterior brick wall with heavy-duty steel brackets">
+              <img src="https://pantrypeeps.org/assets/builds/anchoring-wall-mounted.jpg" alt="Wooden Little Free Pantry mounted to an exterior brick wall with heavy-duty steel brackets" loading="lazy" decoding="async">
               <figcaption>Option C: Exterior Masonry / Stud Wall-Mounted Pantry With Heavy-Duty Steel Brackets.</figcaption>
             </figure>
           </article>
@@ -2915,7 +3292,7 @@
               <strong>How It Works:</strong> Build or adapt a cabinet with a dedicated, enclosed lower ballast compartment beneath the bottom food shelf and pack it tightly with heavy contractor sandbags (at least 100 to 150 lbs) to keep the center of gravity low and theft-resistant.
             </p>
             <figure class="anchoring-figure">
-              <img src="https://pantrypeeps.org/assets/builds/anchoring-sandbag-base.jpg" alt="Freestanding wooden Little Free Pantry with enclosed lower compartment packed with sandbags">
+              <img src="https://pantrypeeps.org/assets/builds/anchoring-sandbag-base.jpg" alt="Freestanding wooden Little Free Pantry with enclosed lower compartment packed with sandbags" loading="lazy" decoding="async">
               <figcaption>Option D: Freestanding Pantry With Enclosed Lower Sandbag Ballast Compartment.</figcaption>
             </figure>
             <div role="note" style="margin-top: 4px; padding: 10px 12px; background: #FFF7ED; border: 2px solid #D97736; border-radius: 10px; font-size: 0.84rem; font-weight: 700; color: #7C2D12; line-height: 1.48;">
@@ -2957,16 +3334,18 @@
             <div class="pp-3d-blueprint-wrap">
               <div class="pp-3d-blueprint-bar">
                 <span><strong>Interactive 3D Blueprint:</strong> Drag to rotate &bull; Scroll to zoom &bull; Click parts for cut-list specs</span>
-                <a href="https://pantrypeeps.org/builds/classic-curbside-3d.html?v=f7470eb" style="color: #38bdf8; font-weight: 600; text-decoration: none;">
+                <a href="https://pantrypeeps.org/builds/classic-curbside-3d.html?v=f7470eb" data-fullscreen-3d="https://pantrypeeps.org/builds/classic-curbside-3d.html?v=f7470eb" data-fullscreen-title="01. The Classic Curbside Post Pantry" style="color: #38bdf8; font-weight: 600; text-decoration: none;">
                   Open Fullscreen &nearr;
                 </a>
               </div>
-              <iframe
-                src="https://pantrypeeps.org/builds/classic-curbside-3d.html?v=f7470eb"
-                title="Interactive 3D Woodworking Blueprint: 01. The Classic Curbside Post Pantry"
-                loading="lazy"
-                allowfullscreen>
-              </iframe>
+              <div class="pp-3d-stage">
+                <iframe
+                  src="https://pantrypeeps.org/builds/classic-curbside-3d.html?v=f7470eb"
+                  title="Interactive 3D Woodworking Blueprint: 01. The Classic Curbside Post Pantry"
+                  loading="lazy"
+                  allowfullscreen>
+                </iframe>
+              </div>
             </div>
 
             <p class="schematic-summary">
@@ -3149,16 +3528,18 @@
             <div class="pp-3d-blueprint-wrap">
               <div class="pp-3d-blueprint-bar">
                 <span><strong>Interactive 3D Blueprint:</strong> Drag to rotate &bull; Scroll to zoom &bull; Click parts for cut-list specs</span>
-                <a href="https://pantrypeeps.org/builds/double-decker-3d.html?v=2fe9d07" style="color: #38bdf8; font-weight: 600; text-decoration: none;">
+                <a href="https://pantrypeeps.org/builds/double-decker-3d.html?v=2fe9d07" data-fullscreen-3d="https://pantrypeeps.org/builds/double-decker-3d.html?v=2fe9d07" data-fullscreen-title="02. The Double-Decker Community Pantry" style="color: #38bdf8; font-weight: 600; text-decoration: none;">
                   Open Fullscreen &nearr;
                 </a>
               </div>
-              <iframe
-                src="https://pantrypeeps.org/builds/double-decker-3d.html?v=2fe9d07"
-                title="Interactive 3D Woodworking Blueprint: 02. The Double-Decker Community Pantry"
-                loading="lazy"
-                allowfullscreen>
-              </iframe>
+              <div class="pp-3d-stage">
+                <iframe
+                  src="https://pantrypeeps.org/builds/double-decker-3d.html?v=2fe9d07"
+                  title="Interactive 3D Woodworking Blueprint: 02. The Double-Decker Community Pantry"
+                  loading="lazy"
+                  allowfullscreen>
+                </iframe>
+              </div>
             </div>
 
             <p class="schematic-summary">
@@ -3362,16 +3743,18 @@
             <div class="pp-3d-blueprint-wrap">
               <div class="pp-3d-blueprint-bar">
                 <span><strong>Interactive 3D Blueprint:</strong> Drag to rotate &bull; Scroll to zoom &bull; Click parts for cut-list specs</span>
-                <a href="https://pantrypeeps.org/builds/compact-wall-mount-3d.html?v=4c6d2d7" style="color: #38bdf8; font-weight: 600; text-decoration: none;">
+                <a href="https://pantrypeeps.org/builds/compact-wall-mount-3d.html?v=4c6d2d7" data-fullscreen-3d="https://pantrypeeps.org/builds/compact-wall-mount-3d.html?v=4c6d2d7" data-fullscreen-title="03. The Compact Wall-Mount Pantry" style="color: #38bdf8; font-weight: 600; text-decoration: none;">
                   Open Fullscreen &nearr;
                 </a>
               </div>
-              <iframe
-                src="https://pantrypeeps.org/builds/compact-wall-mount-3d.html?v=4c6d2d7"
-                title="Interactive 3D Woodworking Blueprint: 03. The Compact Wall-Mount Pantry"
-                loading="lazy"
-                allowfullscreen>
-              </iframe>
+              <div class="pp-3d-stage">
+                <iframe
+                  src="https://pantrypeeps.org/builds/compact-wall-mount-3d.html?v=4c6d2d7"
+                  title="Interactive 3D Woodworking Blueprint: 03. The Compact Wall-Mount Pantry"
+                  loading="lazy"
+                  allowfullscreen>
+                </iframe>
+              </div>
             </div>
 
             <p class="schematic-summary">
@@ -3477,6 +3860,7 @@
                     src="https://pantrypeeps.org/assets/builds/newsbox-red-honor.jpg"
                     alt="Red side-hinged metal street newspaper box with clear display window and latch handle"
                     loading="lazy"
+                    decoding="async"
                     onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Newspaper_vending_machines_in_San_Francisco.jpg/640px-Newspaper_vending_machines_in_San_Francisco.jpg'">
                 </div>
                 <div class="newsbox-style-caption">
@@ -3492,6 +3876,7 @@
                     src="https://pantrypeeps.org/assets/builds/newsbox-blue-pedestal.jpg"
                     alt="Blue pedestal-mounted metal newspaper vending box with top coin mechanism"
                     loading="lazy"
+                    decoding="async"
                     onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/Newspaper_boxes_in_Toronto.jpg/640px-Newspaper_boxes_in_Toronto.jpg'">
                 </div>
                 <div class="newsbox-style-caption">
@@ -3507,6 +3892,7 @@
                     src="https://pantrypeeps.org/assets/builds/newsbox-green-community.jpg"
                     alt="Green wide-body pedestal newspaper dispenser box on sidewalk"
                     loading="lazy"
+                    decoding="async"
                     onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/Newspaper_dispensers.jpg/640px-Newspaper_dispensers.jpg'">
                 </div>
                 <div class="newsbox-style-caption">
@@ -3542,7 +3928,9 @@
                 <img
                   id="isoFlyerThumbImg"
                   src="https://pantrypeeps.org/assets/builds/iso-newspaper-box-flyer.jpg"
-                  alt="Seeking Retired Newspaper Boxes printable flyer with before and after illustration and contact lines">
+                  alt="Seeking Retired Newspaper Boxes printable flyer with before and after illustration and contact lines"
+                  loading="lazy"
+                  decoding="async">
                 <span class="iso-flyer-zoom-pill">🔍 Expand</span>
               </button>
 
@@ -3622,7 +4010,9 @@
               <div class="newsbox-mod-visual">
                 <img
                   src="https://pantrypeeps.org/assets/builds/newsbox-coin-bypass-guide.jpg"
-                  alt="4-panel guide showing how to wire the metal newspaper box coin latch open, unhook the door-return spring, install a 15-20 lb magnetic catch, and seal the top coin slot with exterior silicone">
+                  alt="4-panel guide showing how to wire the metal newspaper box coin latch open, unhook the door-return spring, install a 15-20 lb magnetic catch, and seal the top coin slot with exterior silicone"
+                  loading="lazy"
+                  decoding="async">
               </div>
               <div class="newsbox-mod-copy">
                 <p>
@@ -3913,12 +4303,6 @@
           <div class="solar-options-stack">
             <!-- OPTION 1: TAMPER-PROOF INTERIOR SOLAR LED NEON FLEX ROPE LIGHT -->
             <article class="solar-option-block" id="solar-opt-1" style="background: #E0F2FE; border-color: #0284C7;">
-              <div class="solar-option-media" id="solar-opt-1-media">
-                <figure class="anchoring-figure" style="border-color: #0284C7;">
-                  <img src="https://pantrypeeps.org/assets/builds/upgrade-neon-rope-guide.jpg" alt="6-step installation diagram showing how to install a Tamper-Proof Interior Solar LED Neon Flex Rope Light inside a Little Free Pantry">
-                  <figcaption>Option 1 Installation Diagram: Tamper-Proof Interior Solar LED Neon Flex Rope Light (Steps 1–6).</figcaption>
-                </figure>
-              </div>
               <div class="solar-option-copy">
                 <span class="mini-card-eyebrow" style="color: #0369A1; border-bottom-color: rgba(2, 132, 199, 0.45);">Option 1 &bull; Even Shelf Diffused Glow</span>
                 <h4>1. Tamper-Proof Interior Solar LED Neon Flex Rope Light</h4>
@@ -3935,16 +4319,16 @@
                   <strong>Key Notes:</strong> Pre-made solar neon rope cannot be cut to length (snake a single continuous strand or coil excess slack inside the roof peak), and dusk-to-dawn steady operation requires a larger monocrystalline panel (kept on low/steady mode) to hold a charge through short, overcast winter days.
                 </div>
               </div>
+              <div class="solar-option-media" id="solar-opt-1-media">
+                <figure class="anchoring-figure" style="border-color: #0284C7;">
+                  <img data-zoomable-diagram data-watermark-diagram src="https://pantrypeeps.org/assets/builds/upgrade-neon-rope-guide.jpg" alt="6-step installation diagram showing how to install a Tamper-Proof Interior Solar LED Neon Flex Rope Light inside a Little Free Pantry" loading="lazy" decoding="async">
+                  <figcaption>Option 1 Installation Diagram: Tamper-Proof Interior Solar LED Neon Flex Rope Light (Steps 1–6). Tap image to expand.</figcaption>
+                </figure>
+              </div>
             </article>
 
             <!-- OPTION 2: TAMPER-PROOF SOLAR LED FAIRY LIGHTS (3-ROW CLEAR SHIELD METHOD) -->
             <article class="solar-option-block" id="solar-opt-2" style="background: #DCFCE7; border-color: #16A34A;">
-              <div class="solar-option-media" id="solar-opt-2-media">
-                <figure class="anchoring-figure" style="border-color: #16A34A;">
-                  <img src="https://pantrypeeps.org/assets/builds/upgrade-fairy-lights-guide.jpg" alt="Step-by-step installation diagram for Tamper-Proof Solar LED Fairy Lights using the 3-row clear polycarbonate shield method">
-                  <figcaption>Option 2 Installation Diagram: Tamper-Proof Solar LED Fairy Lights (3-Row Clear Shield Method).</figcaption>
-                </figure>
-              </div>
               <div class="solar-option-copy">
                 <span class="mini-card-eyebrow mint" style="color: #15803D; border-bottom-color: rgba(22, 163, 74, 0.45);">Option 2 &bull; 3-Row Clear Polycarbonate Shield</span>
                 <h4>2. Tamper-Proof Solar LED Fairy Lights (3-Row Clear Shield Method)</h4>
@@ -3957,16 +4341,16 @@
                   <li><strong>Step 5 (Seal Exposed Back-Corner Wire Drops):</strong> Bead outdoor waterproof clear silicone over the fairy lights that are exposed along the back interior corner going level to level so every vertical wire transition is protected from moisture, snags, and tampering.</li>
                 </ul>
               </div>
+              <div class="solar-option-media" id="solar-opt-2-media">
+                <figure class="anchoring-figure" style="border-color: #16A34A;">
+                  <img data-zoomable-diagram data-watermark-diagram src="https://pantrypeeps.org/assets/builds/upgrade-fairy-lights-guide.jpg" alt="Step-by-step installation diagram for Tamper-Proof Solar LED Fairy Lights using the 3-row clear polycarbonate shield method" loading="lazy" decoding="async">
+                  <figcaption>Option 2 Installation Diagram: Tamper-Proof Solar LED Fairy Lights (3-Row Clear Shield Method). Tap image to expand.</figcaption>
+                </figure>
+              </div>
             </article>
 
             <!-- OPTION 3: TAMPER-PROOF SPLIT-PANEL SOLAR BAR LIGHTS -->
             <article class="solar-option-block" id="solar-opt-3" style="background: #FFEDD5; border-color: #EA580C;">
-              <div class="solar-option-media" id="solar-opt-3-media">
-                <figure class="anchoring-figure" style="border-color: #EA580C;">
-                  <img src="https://pantrypeeps.org/assets/builds/solar-split-panel-bar-guide.jpg" alt="Tamper-Resistant Split-Panel Solar Bar Lights installation guide">
-                  <figcaption>Option 3 Installation Diagram: Tamper-Resistant Split-Panel Solar Bar Lights.</figcaption>
-                </figure>
-              </div>
               <div class="solar-option-copy">
                 <span class="mini-card-eyebrow orange" style="color: #C2410C; border-bottom-color: rgba(234, 88, 12, 0.45);">Option 3 &bull; Split-Panel LED Bar Kit</span>
                 <h4>3. Tamper-Proof Split-Panel Solar Bar Lights</h4>
@@ -3978,16 +4362,16 @@
                   <li><strong>Step 4 (Bolt Separate Solar Panel Skyward):</strong> Bolt the separate monocrystalline solar panel bracket onto the roof or sunny upper back wall using Torx security screws, keeping the exterior cord pulled completely taut with zero grab loops.</li>
                 </ul>
               </div>
+              <div class="solar-option-media" id="solar-opt-3-media">
+                <figure class="anchoring-figure" style="border-color: #EA580C;">
+                  <img data-zoomable-diagram data-watermark-diagram src="https://pantrypeeps.org/assets/builds/solar-split-panel-bar-guide.jpg" alt="Tamper-Resistant Split-Panel Solar Bar Lights installation guide" loading="lazy" decoding="async">
+                  <figcaption>Option 3 Installation Diagram: Tamper-Resistant Split-Panel Solar Bar Lights. Tap image to expand.</figcaption>
+                </figure>
+              </div>
             </article>
 
             <!-- OPTION 4: TAMPER-PROOF EXTERIOR MOTION SOLAR LIGHT -->
             <article class="solar-option-block" id="solar-opt-4" style="background: #F3E8FF; border: 3px solid #7C3AED;">
-              <div class="solar-option-media" id="solar-opt-4-media">
-                <figure class="anchoring-figure" style="border-color: #7C3AED;">
-                  <img src="https://pantrypeeps.org/assets/builds/solar-exterior-motion-light-guide.jpg" alt="Tamper-Proof Exterior Motion Solar Light installation guide">
-                  <figcaption>Option 4 Installation Diagram: Tamper-Proof Exterior Motion Solar Light.</figcaption>
-                </figure>
-              </div>
               <div class="solar-option-copy">
                 <span class="mini-card-eyebrow" style="color: #6D28D9; border-bottom-color: rgba(109, 40, 217, 0.45);">Option 4 &bull; Exterior Approach Flood</span>
                 <h4>4. Tamper-Proof Exterior Motion Solar Light</h4>
@@ -3999,16 +4383,16 @@
                   <li><strong>Step 4 (Perimeter Silicone &amp; Optional Lexan Guard):</strong> Caulk the entire outer perimeter where the housing meets the wood to block pry tools; in high-vandalism spots, mount a 1/8" clear polycarbonate (Lexan) shield over the LEDs on 1/2" spacers, leaving the PIR motion sensor dome uncovered.</li>
                 </ul>
               </div>
+              <div class="solar-option-media" id="solar-opt-4-media">
+                <figure class="anchoring-figure" style="border-color: #7C3AED;">
+                  <img data-zoomable-diagram data-watermark-diagram src="https://pantrypeeps.org/assets/builds/solar-exterior-motion-light-guide.jpg" alt="Tamper-Proof Exterior Motion Solar Light installation guide" loading="lazy" decoding="async">
+                  <figcaption>Option 4 Installation Diagram: Tamper-Proof Exterior Motion Solar Light. Tap image to expand.</figcaption>
+                </figure>
+              </div>
             </article>
 
             <!-- OPTION 5: REAR-POLE ELEVATED SOLAR MOTION LIGHT -->
             <article class="solar-option-block" id="solar-opt-5" style="background: #FEFCE8; border: 3px solid #CA8A04;">
-              <div class="solar-option-media" id="solar-opt-5-media">
-                <figure class="anchoring-figure" style="border-color: #CA8A04;">
-                  <img src="https://pantrypeeps.org/assets/builds/solar-rear-pole-elevated-light-guide.jpg" alt="Rear-Pole Elevated Solar Motion Light installation guide">
-                  <figcaption>Option 5 Installation Diagram: Rear-Pole Elevated Solar Motion Light.</figcaption>
-                </figure>
-              </div>
               <div class="solar-option-copy">
                 <span class="mini-card-eyebrow" style="color: #A16207; border-bottom-color: rgba(161, 98, 7, 0.45);">Option 5 &bull; Elevated Roof-Peak Clearance</span>
                 <h4>5. Rear-Pole Elevated Solar Motion Light</h4>
@@ -4020,16 +4404,16 @@
                   <li><strong>Step 4 (Aim &amp; Weather-Seal Entry Points):</strong> Angle the fixture slightly forward over the gable peak so the motion sensor covers the front doors and walkway without casting roof shadows on the solar cell. Seal the carriage bolt hole and top pipe cap with 100% clear silicone.</li>
                 </ul>
               </div>
+              <div class="solar-option-media" id="solar-opt-5-media">
+                <figure class="anchoring-figure" style="border-color: #CA8A04;">
+                  <img data-zoomable-diagram data-watermark-diagram src="https://pantrypeeps.org/assets/builds/solar-rear-pole-elevated-light-guide.jpg" alt="Rear-Pole Elevated Solar Motion Light installation guide" loading="lazy" decoding="async">
+                  <figcaption>Option 5 Installation Diagram: Rear-Pole Elevated Solar Motion Light. Tap image to expand.</figcaption>
+                </figure>
+              </div>
             </article>
 
             <!-- RED BLOCK: OPTIONAL HIGH-VANDALISM & HIGH-THEFT UPGRADE (FOR ALL SOLAR SETUPS) -->
             <article class="solar-option-block" id="solar-high-vandalism-upgrade" style="background: #FEE2E2; border: 3px solid #DC2626; box-shadow: 4px 4px 0 #0B1F2E;">
-              <div class="solar-option-media">
-                <figure class="anchoring-figure" style="border-color: #DC2626; box-shadow: 6px 6px 0 #991B1B;">
-                  <img src="https://pantrypeeps.org/assets/builds/upgrade-polycase-armor-box.jpg" alt="Optional High-Vandalism Upgrade: Clear Polycarbonate Solar Armor Box with Torx security screws, rear sealed wire pass-through, and silica gel packet">
-                  <figcaption style="background: #FEF2F2; border-top-color: #DC2626; color: #7F1D1D;">Clear-Cover IP65 Screw-Lock Solar Armor Box With Fixed Mounting Ears &amp; Torx Security Screws.</figcaption>
-                </figure>
-              </div>
               <div class="solar-option-copy">
                 <span style="display: inline-block; background: #DC2626; color: #FFFFFF; font-size: 0.74rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; padding: 3px 10px; border-radius: 999px; border: 2px solid #0B1F2E; margin-bottom: 6px;">High-Vandalism &amp; High-Theft Armor</span>
                 <h4 style="color: #7F1D1D;">Optional High-Vandalism &amp; High-Theft Upgrade (For All Solar Setups)</h4>
@@ -4040,6 +4424,12 @@
                   <li><strong style="color: #991B1B;">Prevent interior fogging:</strong> Gasketed waterproof boxes are airtight and can trap humidity during temperature swings. Toss a small silica gel desiccant packet inside the box (or drill a tiny 1/16-inch weep hole along the bottom edge) to keep the clear lid condensation-free.</li>
                   <li><strong style="color: #991B1B;">Prioritize full sun:</strong> A clear polycarbonate lid filters out roughly 10%&ndash;15% of incoming sunlight, so choose an unshaded mounting spot when enclosing your panel.</li>
                 </ul>
+              </div>
+              <div class="solar-option-media">
+                <figure class="anchoring-figure" style="border-color: #DC2626; box-shadow: 6px 6px 0 #991B1B;">
+                  <img data-zoomable-diagram data-watermark-diagram src="https://pantrypeeps.org/assets/builds/upgrade-polycase-armor-box.jpg" alt="Optional High-Vandalism Upgrade: Clear Polycarbonate Solar Armor Box with Torx security screws, rear sealed wire pass-through, and silica gel packet" loading="lazy" decoding="async">
+                  <figcaption style="background: #FEF2F2; border-top-color: #DC2626; color: #7F1D1D;">Clear-Cover IP65 Screw-Lock Solar Armor Box With Fixed Mounting Ears &amp; Torx Security Screws. Tap image to expand.</figcaption>
+                </figure>
               </div>
             </article>
           </div>
@@ -4888,6 +5278,39 @@
     <a class="pp-sub-top-btn" href="#top">↑ Top</a>
   </div>
 
+  <!-- Full-Viewport 3D Blueprint Modal (Mobile & Desktop) -->
+  <div class="pp-3d-fs-modal" id="pp3dFullscreenModal" role="dialog" aria-modal="true" aria-labelledby="pp3dFsTitle" aria-hidden="true">
+    <div class="pp-3d-fs-bar">
+      <span class="pp-3d-fs-title" id="pp3dFsTitle">Interactive 3D Blueprint</span>
+      <div class="pp-3d-fs-actions">
+        <a class="pp-3d-fs-newtab" id="pp3dModalNewTab" href="#" target="_blank" rel="noopener noreferrer">Open in New Tab ↗</a>
+        <button type="button" class="pp-3d-fs-close" id="pp3dModalCloseBtn">✕ Exit Fullscreen</button>
+      </div>
+    </div>
+    <div class="pp-3d-fs-body" id="pp3dModalBody">
+      <iframe
+        id="pp3dModalIframe"
+        src="about:blank"
+        title="Fullscreen Interactive 3D Blueprint"
+        allowfullscreen>
+      </iframe>
+    </div>
+  </div>
+
+  <!-- Expanded Solar Installation Diagram Viewer Modal (Pinch-Zoom + Tap & Hold Save) -->
+  <div class="solar-diagram-modal" id="solarDiagramModal" role="dialog" aria-modal="true" aria-labelledby="solarDiagramModalTitle" aria-hidden="true">
+    <div class="solar-diagram-modal-bar">
+      <div>
+        <div id="solarDiagramModalTitle">Solar Installation Diagram</div>
+        <div class="solar-diagram-modal-hint">Pinch to zoom &bull; Tap &amp; hold image to save</div>
+      </div>
+      <button type="button" class="solar-diagram-modal-close" id="solarDiagramModalCloseBtn">✕ Close</button>
+    </div>
+    <div class="solar-diagram-modal-body" id="solarDiagramModalBody">
+      <img id="solarDiagramModalImg" src="" alt="Expanded Solar Installation Diagram">
+    </div>
+  </div>
+
   <!-- Expanded ISO Newspaper Box Flyer Modal -->
   <div class="iso-flyer-modal" id="isoFlyerModal" role="dialog" aria-modal="true" aria-labelledby="isoFlyerModalTitle" aria-hidden="true">
     <div class="iso-flyer-modal-box">
@@ -4896,7 +5319,7 @@
         <button type="button" class="iso-flyer-close-btn" id="isoFlyerCloseBtn">✕ Close</button>
       </div>
       <div class="iso-flyer-modal-body">
-        <img id="isoFlyerModalImg" src="https://pantrypeeps.org/assets/builds/iso-newspaper-box-flyer.jpg" alt="Expanded Seeking Retired Newspaper Boxes printable flyer">
+        <img id="isoFlyerModalImg" src="https://pantrypeeps.org/assets/builds/iso-newspaper-box-flyer.jpg" alt="Expanded Seeking Retired Newspaper Boxes printable flyer" loading="lazy" decoding="async">
       </div>
       <div class="iso-flyer-modal-foot">
         <button type="button" class="spec-toggle-btn" id="isoModalPrintColorBtn">🖨 Print Flyer (Color)</button>
@@ -5201,6 +5624,239 @@
       document.addEventListener("keydown", (e) => {
         if (e.key === "Escape" && isoFlyerModal && isoFlyerModal.classList.contains("is-open")) {
           closeIsoFlyerModal();
+        }
+      });
+
+      /* =====================================================================
+         6B. MOBILE-ONLY 960PX VIRTUAL STAGE & FULL-VIEWPORT 3D BLUEPRINT MODAL
+         ===================================================================== */
+      const pp3dStages = document.querySelectorAll(".pp-3d-stage");
+      const pp3dModal = document.getElementById("pp3dFullscreenModal");
+      const pp3dModalTitle = document.getElementById("pp3dFsTitle");
+      const pp3dModalBody = document.getElementById("pp3dModalBody");
+      const pp3dModalIframe = document.getElementById("pp3dModalIframe");
+      const pp3dModalNewTab = document.getElementById("pp3dModalNewTab");
+      const pp3dModalCloseBtn = document.getElementById("pp3dModalCloseBtn");
+      let savedScrollY = 0;
+
+      window.addEventListener("scroll", () => {
+        if (!pp3dModal || !pp3dModal.classList.contains("is-open")) {
+          savedScrollY = window.scrollY || window.pageYOffset || 0;
+        }
+      }, { passive: true });
+
+      function updateInline3dStages() {
+        const isPortraitMobile = window.innerHeight > window.innerWidth && window.innerWidth <= 720;
+        pp3dStages.forEach((stage) => {
+          if (!isPortraitMobile) {
+            stage.style.removeProperty("--pp-3d-scale");
+            return;
+          }
+          const stageWidth = stage.clientWidth || stage.getBoundingClientRect().width;
+          if (!stageWidth) return;
+          const scale = stageWidth / 960;
+          stage.style.setProperty("--pp-3d-scale", scale.toFixed(4));
+        });
+      }
+
+      function updateModal3dViewport() {
+        if (!pp3dModal || !pp3dModal.classList.contains("is-open") || !pp3dModalBody || !pp3dModalIframe) return;
+        const isPortraitMobile = window.innerHeight > window.innerWidth && window.innerWidth <= 720;
+        if (!isPortraitMobile) {
+          pp3dModalIframe.style.setProperty("position", "absolute", "important");
+          pp3dModalIframe.style.setProperty("inset", "0", "important");
+          pp3dModalIframe.style.setProperty("width", "100%", "important");
+          pp3dModalIframe.style.setProperty("height", "100%", "important");
+          pp3dModalIframe.style.setProperty("transform-origin", "top left", "important");
+          pp3dModalIframe.style.setProperty("transform", "none", "important");
+          return;
+        }
+        const rect = pp3dModalBody.getBoundingClientRect();
+        const bodyW = rect.width || window.innerWidth;
+        const bodyH = rect.height || (window.innerHeight - 52);
+        const scale = bodyW / 960;
+        pp3dModalIframe.style.setProperty("position", "absolute", "important");
+        pp3dModalIframe.style.setProperty("inset", "auto", "important");
+        pp3dModalIframe.style.setProperty("top", "0", "important");
+        pp3dModalIframe.style.setProperty("left", "0", "important");
+        pp3dModalIframe.style.setProperty("width", "960px", "important");
+        pp3dModalIframe.style.setProperty("height", Math.ceil(bodyH / scale) + "px", "important");
+        pp3dModalIframe.style.setProperty("transform-origin", "top left", "important");
+        pp3dModalIframe.style.setProperty("transform", "scale(" + scale.toFixed(4) + ")", "important");
+      }
+
+      function handle3dViewportChange() {
+        updateInline3dStages();
+        if (pp3dModal && pp3dModal.classList.contains("is-open")) {
+          updateModal3dViewport();
+          if ((window.scrollY || window.pageYOffset || 0) !== savedScrollY) {
+            window.scrollTo(0, savedScrollY);
+          }
+        }
+      }
+
+      if (typeof ResizeObserver !== "undefined") {
+        const stageObserver = new ResizeObserver(handle3dViewportChange);
+        pp3dStages.forEach((stage) => stageObserver.observe(stage));
+        if (pp3dModalBody) stageObserver.observe(pp3dModalBody);
+      }
+
+      window.addEventListener("resize", handle3dViewportChange);
+      window.addEventListener("orientationchange", () => {
+        handle3dViewportChange();
+        setTimeout(handle3dViewportChange, 120);
+        setTimeout(handle3dViewportChange, 320);
+      });
+      if (window.visualViewport) {
+        window.visualViewport.addEventListener("resize", handle3dViewportChange);
+      }
+
+      updateInline3dStages();
+
+      function open3dFullscreenModal(srcUrl, titleText) {
+        if (!pp3dModal || !pp3dModalIframe || !srcUrl) return;
+        savedScrollY = window.scrollY || window.pageYOffset || 0;
+        if (pp3dModalTitle) pp3dModalTitle.textContent = titleText || "Interactive 3D Blueprint";
+        if (pp3dModalNewTab) {
+          pp3dModalNewTab.href = srcUrl;
+          pp3dModalNewTab.setAttribute("href", srcUrl);
+        }
+        pp3dModalIframe.src = srcUrl;
+        document.documentElement.classList.add("pp-3d-modal-open");
+        document.body.classList.add("pp-3d-modal-open");
+        pp3dModal.classList.add("is-open");
+        pp3dModal.setAttribute("aria-hidden", "false");
+        if (pp3dModal.requestFullscreen && !document.fullscreenElement) {
+          pp3dModal.requestFullscreen().catch(() => {});
+        }
+        requestAnimationFrame(updateModal3dViewport);
+      }
+
+      function close3dFullscreenModal() {
+        if (!pp3dModal || !pp3dModal.classList.contains("is-open")) return;
+        const restoreY = savedScrollY;
+        if (document.fullscreenElement === pp3dModal && document.exitFullscreen) {
+          document.exitFullscreen().catch(() => {});
+        }
+        pp3dModal.classList.remove("is-open");
+        pp3dModal.setAttribute("aria-hidden", "true");
+        document.documentElement.classList.remove("pp-3d-modal-open");
+        document.body.classList.remove("pp-3d-modal-open");
+        if (pp3dModalIframe) pp3dModalIframe.src = "about:blank";
+        window.scrollTo(0, restoreY);
+        requestAnimationFrame(() => window.scrollTo(0, restoreY));
+        setTimeout(() => window.scrollTo(0, restoreY), 60);
+      }
+
+      document.querySelectorAll(".pp-3d-blueprint-wrap a").forEach((trigger) => {
+        trigger.addEventListener("click", (e) => {
+          e.preventDefault();
+          const srcUrl = trigger.getAttribute("data-fullscreen-3d") || trigger.getAttribute("href");
+          const card = trigger.closest(".schematic-card");
+          const titleText = trigger.getAttribute("data-fullscreen-title") || (card && card.getAttribute("data-plan-title")) || "Interactive 3D Blueprint";
+          open3dFullscreenModal(srcUrl, titleText);
+        });
+      });
+
+      if (pp3dModalCloseBtn) {
+        pp3dModalCloseBtn.addEventListener("click", close3dFullscreenModal);
+      }
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && pp3dModal && pp3dModal.classList.contains("is-open")) {
+          close3dFullscreenModal();
+        }
+      });
+
+      /* =====================================================================
+         6C. REAL SEE-THROUGH WATERMARK BAKED INTO SOLAR DIAGRAMS + EXPAND VIEWER
+         ===================================================================== */
+      function applySeeThroughWatermarkToImg(imgEl) {
+        if (!imgEl || imgEl.dataset.watermarked === "1") return;
+        const origSrc = imgEl.getAttribute("src");
+        if (!origSrc || origSrc.startsWith("data:")) return;
+
+        const loader = new Image();
+        loader.crossOrigin = "anonymous";
+        loader.onload = function () {
+          try {
+            const w = loader.naturalWidth || 1200;
+            const h = loader.naturalHeight || 900;
+            const canvas = document.createElement("canvas");
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext("2d");
+
+            ctx.drawImage(loader, 0, 0, w, h);
+
+            // Real see-through diagonal watermark across image (non-destructive)
+            ctx.save();
+            ctx.translate(w / 2, h / 2);
+            ctx.rotate(-Math.atan2(h, w) * 0.65);
+            const fontSize = Math.max(30, Math.round(w * 0.06));
+            ctx.font = `800 ${fontSize}px 'Plus Jakarta Sans', system-ui, sans-serif`;
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.lineWidth = Math.max(2, Math.round(fontSize * 0.05));
+            ctx.strokeStyle = "rgba(255, 255, 255, 0.24)";
+            ctx.strokeText("pantrypeeps.org", 0, 0);
+            ctx.fillStyle = "rgba(11, 31, 46, 0.12)";
+            ctx.fillText("pantrypeeps.org", 0, 0);
+            ctx.restore();
+
+            imgEl.dataset.watermarked = "1";
+            imgEl.src = canvas.toDataURL("image/png");
+          } catch (err) {
+            // Keep original image if cross-origin canvas export is blocked in local preview
+          }
+        };
+        loader.src = origSrc;
+      }
+
+      const solarDiagramModal = document.getElementById("solarDiagramModal");
+      const solarDiagramModalImg = document.getElementById("solarDiagramModalImg");
+      const solarDiagramModalTitle = document.getElementById("solarDiagramModalTitle");
+      const solarDiagramModalCloseBtn = document.getElementById("solarDiagramModalCloseBtn");
+
+      function openSolarDiagramModal(imgEl) {
+        if (!solarDiagramModal || !solarDiagramModalImg || !imgEl) return;
+        const fig = imgEl.closest("figure");
+        const cap = fig ? fig.querySelector("figcaption") : null;
+        if (solarDiagramModalTitle) {
+          solarDiagramModalTitle.textContent = cap
+            ? cap.textContent.replace(/\s*Tap image to expand\.?/i, "").trim()
+            : "Solar Installation Diagram";
+        }
+        solarDiagramModalImg.src = imgEl.currentSrc || imgEl.src;
+        solarDiagramModalImg.alt = imgEl.alt || "Expanded Solar Installation Diagram";
+        solarDiagramModal.classList.add("is-open");
+        solarDiagramModal.setAttribute("aria-hidden", "false");
+      }
+
+      function closeSolarDiagramModal() {
+        if (!solarDiagramModal) return;
+        solarDiagramModal.classList.remove("is-open");
+        solarDiagramModal.setAttribute("aria-hidden", "true");
+      }
+
+      document.querySelectorAll("img[data-watermark-diagram]").forEach((imgEl) => {
+        applySeeThroughWatermarkToImg(imgEl);
+        imgEl.addEventListener("click", () => openSolarDiagramModal(imgEl));
+      });
+
+      if (solarDiagramModalCloseBtn) {
+        solarDiagramModalCloseBtn.addEventListener("click", closeSolarDiagramModal);
+      }
+
+      if (solarDiagramModal) {
+        solarDiagramModal.addEventListener("click", (e) => {
+          if (e.target === solarDiagramModal) closeSolarDiagramModal();
+        });
+      }
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && solarDiagramModal && solarDiagramModal.classList.contains("is-open")) {
+          closeSolarDiagramModal();
         }
       });
 
