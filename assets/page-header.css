@@ -1,0 +1,37 @@
+/* Page title boxes share the How to Give font stack and weights. */
+.hero-title,
+.builds-hero-title,
+.deals-compact-title,
+.intro h1,
+.htg-hero-title,
+.crayon-title,
+.carekits-hero h1,
+.map-hero-title,
+.playbook-hero-title,
+main.shell > h1,
+.recipes-hero-title,
+.recipe-detail-header .recipe-detail-title,
+.resources-hero h1,
+.page-header h1,
+.storefront-hero-title,
+#ui-panel h1 {
+  font-family: Inter, system-ui, sans-serif;
+  font-weight: 800;
+}
+
+.hero-sub,
+.builds-hero-desc,
+.intro .lead,
+.htg-hero-desc,
+.crayon-note,
+.carekits-hero p,
+.map-hero-desc,
+.playbook-hero-desc,
+.recipes-hero-desc,
+.resources-hero p,
+.page-header .intro-text,
+.storefront-hero-desc,
+#ui-panel .subtitle {
+  font-family: Inter, system-ui, sans-serif;
+  font-weight: 700;
+}
