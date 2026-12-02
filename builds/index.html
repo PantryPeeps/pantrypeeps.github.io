@@ -3927,7 +3927,7 @@
               <button type="button" class="iso-flyer-thumb-btn" id="isoFlyerExpandBtn" aria-label="Expand In Search Of Newspaper Box Flyer">
                 <img
                   id="isoFlyerThumbImg"
-                  src="https://pantrypeeps.org/assets/builds/iso-newspaper-box-flyer.jpg"
+                  src="https://pantrypeeps.org/assets/builds/iso-newspaper-box-flyer.jpg?v=8d689d4"
                   alt="Seeking Retired Newspaper Boxes printable flyer with before and after illustration and contact lines"
                   loading="lazy"
                   decoding="async">
@@ -5319,7 +5319,7 @@
         <button type="button" class="iso-flyer-close-btn" id="isoFlyerCloseBtn">✕ Close</button>
       </div>
       <div class="iso-flyer-modal-body">
-        <img id="isoFlyerModalImg" src="https://pantrypeeps.org/assets/builds/iso-newspaper-box-flyer.jpg" alt="Expanded Seeking Retired Newspaper Boxes printable flyer" loading="lazy" decoding="async">
+        <img id="isoFlyerModalImg" src="https://pantrypeeps.org/assets/builds/iso-newspaper-box-flyer.jpg?v=8d689d4" alt="Expanded Seeking Retired Newspaper Boxes printable flyer" loading="lazy" decoding="async">
       </div>
       <div class="iso-flyer-modal-foot">
         <button type="button" class="spec-toggle-btn" id="isoModalPrintColorBtn">🖨 Print Flyer (Color)</button>
@@ -5863,7 +5863,7 @@
       function printIsoFlyer(isBlackAndWhite) {
         const imgSrc = isoFlyerThumbImg
           ? (isoFlyerThumbImg.currentSrc || isoFlyerThumbImg.src)
-          : "https://pantrypeeps.org/assets/builds/iso-newspaper-box-flyer.jpg";
+          : "https://pantrypeeps.org/assets/builds/iso-newspaper-box-flyer.jpg?v=8d689d4";
         const filterStyle = isBlackAndWhite ? "filter: grayscale(100%) contrast(1.22);" : "";
         const win = window.open("", "_blank");
         if (!win) {
@@ -5911,7 +5911,7 @@
       function downloadIsoFlyerPng() {
         const imgSrc = isoFlyerThumbImg
           ? (isoFlyerThumbImg.currentSrc || isoFlyerThumbImg.src)
-          : "https://pantrypeeps.org/assets/builds/iso-newspaper-box-flyer.jpg";
+          : "https://pantrypeeps.org/assets/builds/iso-newspaper-box-flyer.jpg?v=8d689d4";
         const img = new Image();
         img.crossOrigin = "anonymous";
         img.onload = function () {
