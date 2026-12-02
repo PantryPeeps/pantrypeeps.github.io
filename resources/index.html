@@ -45,197 +45,7 @@
     }
 
     /* ==========================================================================
-       SHARED STICKY HEADER & NAVIGATION
-       ========================================================================== */
-    .pp-sub-header {
-      background: var(--pp-cyan);
-      border-bottom: 3px solid var(--pp-ink);
-      color: var(--pp-ink);
-      position: sticky;
-      top: 0;
-      z-index: 900;
-      width: 100%;
-    }
-
-    .pp-sub-inner {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 12px 16px;
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .pp-sub-left {
-      display: flex;
-      align-items: center;
-      justify-content: flex-start;
-      gap: 10px;
-    }
-
-    .pp-back-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 6px 14px;
-      background: var(--pp-yellow);
-      color: var(--pp-ink);
-      border: 3px solid var(--pp-ink);
-      border-radius: 999px;
-      box-shadow: 4px 4px 0 var(--pp-ink);
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.82rem;
-      font-weight: 800;
-      text-decoration: none;
-      cursor: pointer;
-      transition: transform 0.12s ease, box-shadow 0.12s ease;
-    }
-
-    .pp-back-btn:hover {
-      transform: translate(-1px, -1px);
-      box-shadow: 5px 5px 0 var(--pp-ink);
-    }
-
-    .pp-sub-center {
-      display: flex;
-      justify-content: center;
-      text-align: center;
-    }
-
-    .pp-brand-link {
-      font-family: 'Fredoka', sans-serif;
-      font-size: clamp(1.6rem, 3vw, 2.15rem);
-      font-weight: 700;
-      line-height: 1;
-      color: var(--pp-ink);
-      text-decoration: none;
-      white-space: nowrap;
-    }
-
-    .pp-sub-right {
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      gap: 8px;
-    }
-
-    .pp-nav-dropdown {
-      position: relative;
-    }
-
-    .pp-menu-toggle {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 6px 14px;
-      background: var(--pp-white);
-      color: var(--pp-ink);
-      border: 3px solid var(--pp-ink);
-      border-radius: 999px;
-      box-shadow: 4px 4px 0 var(--pp-ink);
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.82rem;
-      font-weight: 800;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: transform 0.12s ease, box-shadow 0.12s ease;
-    }
-
-    .pp-menu-toggle:hover {
-      transform: translate(-1px, -1px);
-      box-shadow: 5px 5px 0 var(--pp-ink);
-    }
-
-    .pp-menu-caret {
-      font-size: 0.65rem;
-      transition: transform 0.18s ease;
-    }
-
-    .pp-menu-toggle[aria-expanded="true"] .pp-menu-caret {
-      transform: rotate(180deg);
-    }
-
-    .pp-dropdown-list {
-      display: none;
-      position: absolute;
-      left: 0;
-      top: calc(100% + 10px);
-      width: 260px;
-      background: var(--pp-white);
-      border: 3px solid var(--pp-ink);
-      border-radius: 14px;
-      box-shadow: 6px 6px 0 var(--pp-ink);
-      padding: 8px;
-      z-index: 1100;
-    }
-
-    .pp-dropdown-list.is-open {
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-    }
-
-    .pp-dropdown-link {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 8px 12px;
-      border-radius: 8px;
-      font-size: 0.86rem;
-      font-weight: 800;
-      color: var(--pp-ink);
-      text-decoration: none;
-      transition: background-color 0.12s ease;
-    }
-
-    .pp-dropdown-link:hover {
-      background: #eef2f6;
-    }
-
-    .pp-dropdown-link.is-active {
-      background: var(--pp-yellow);
-      border: 2px solid var(--pp-ink);
-    }
-
-    .pp-sub-socials {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .pp-social-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 12px;
-      border: 3px solid var(--pp-ink);
-      border-radius: 999px;
-      box-shadow: 4px 4px 0 var(--pp-ink);
-      text-decoration: none;
-      font-size: 0.78rem;
-      font-weight: 800;
-      color: var(--pp-white);
-      transition: transform 0.12s ease, box-shadow 0.12s ease;
-    }
-
-    .pp-social-pill:hover {
-      transform: translate(-1px, -1px);
-      box-shadow: 5px 5px 0 var(--pp-ink);
-    }
-
-    .pp-social-pill.yt { background: var(--pp-yt); }
-    .pp-social-pill.fb { background: var(--pp-fb); }
-
-    .pp-social-pill svg {
-      width: 14px;
-      height: 14px;
-      flex-shrink: 0;
-      display: block;
-    }
-
-    /* ==========================================================================
-       PAGE LAYOUT & CYAN HERO BANNER
+       PAGE LAYOUT & CYAN HERO BANNER + PHONE BOOKS & CHUNKY CAT EASTER EGG
        ========================================================================== */
     .resources-page-wrap {
       max-width: 980px;
@@ -250,6 +60,16 @@
       border-radius: 18px;
       padding: 24px 28px;
       margin-bottom: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      overflow: hidden;
+    }
+
+    .resources-hero-copy {
+      flex: 1;
+      min-width: 0;
     }
 
     .resources-hero h1 {
@@ -266,6 +86,185 @@
       font-weight: 700;
       line-height: 1.52;
       color: var(--pp-ink);
+    }
+
+    /* Interactive Towering Phone Books & Chunky Long-Haired Tuxedo Cat */
+    .phonebook-cat-art {
+      flex-shrink: 0;
+      width: 280px;
+      max-width: 100%;
+      cursor: pointer;
+      user-select: none;
+      position: relative;
+      z-index: 10;
+      transition: transform 0.16s ease;
+    }
+
+    .phonebook-cat-art:hover {
+      transform: translateY(-2px) scale(1.02);
+    }
+
+    .phonebook-cat-art:focus-visible {
+      outline: 3px solid var(--pp-yellow);
+      outline-offset: 4px;
+      border-radius: 14px;
+    }
+
+    .phonebook-cat-art svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      filter: drop-shadow(4px 4px 0 #0B192C);
+      overflow: visible;
+    }
+
+    .pb-stack-left-top {
+      transform-origin: 42px 134px;
+      transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .pb-stack-right-top {
+      transform-origin: 238px 134px;
+      transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .pb-cat-idle {
+      transition: opacity 0.16s ease, transform 0.25s ease;
+    }
+
+    .pb-cat-action {
+      opacity: 0;
+      transform: translateY(24px) scale(0.76);
+      transform-origin: 140px 145px;
+      transition: opacity 0.18s ease, transform 0.42s cubic-bezier(0.34, 1.56, 0.64, 1);
+      pointer-events: none;
+    }
+
+    .pb-burst-fx {
+      opacity: 0;
+      transform: scale(0.6);
+      transform-origin: 140px 52px;
+      transition: opacity 0.18s ease, transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+      pointer-events: none;
+    }
+
+    .phonebook-cat-art.is-barreling .pb-stack-left-top {
+      transform: translate(-22px, 12px) rotate(-26deg);
+    }
+
+    .phonebook-cat-art.is-barreling .pb-stack-right-top {
+      transform: translate(22px, 12px) rotate(26deg);
+    }
+
+    .phonebook-cat-art.is-barreling .pb-cat-idle {
+      opacity: 0;
+      transform: scale(0.85);
+    }
+
+    .phonebook-cat-art.is-barreling .pb-cat-action {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .phonebook-cat-art.is-barreling .pb-burst-fx {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    @media (max-width: 720px) {
+      .resources-hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 20px 18px;
+      }
+
+      .phonebook-cat-art {
+        width: 265px;
+      }
+    }
+
+    /* ==========================================================================
+       24/7 CRISIS & IMMEDIATE SUPPORT BAR (988 & 211)
+       ========================================================================== */
+    .res-crisis-bar {
+      background: #FFF1F2;
+      border: 3px solid var(--pp-ink);
+      box-shadow: 6px 6px 0 var(--pp-ink);
+      border-radius: 18px;
+      padding: 14px 20px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 16px;
+    }
+
+    .res-crisis-copy {
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .res-crisis-title {
+      display: block;
+      font-family: 'Fredoka', 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: #881337;
+      line-height: 1.2;
+      margin-bottom: 2px;
+    }
+
+    .res-crisis-sub {
+      margin: 0;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--pp-ink);
+    }
+
+    .res-crisis-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .res-crisis-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 15px;
+      border: 2.5px solid var(--pp-ink);
+      border-radius: 999px;
+      box-shadow: 3px 3px 0 var(--pp-ink);
+      font-size: 0.84rem;
+      font-weight: 800;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .res-crisis-btn:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0 var(--pp-ink);
+    }
+
+    .res-crisis-btn.btn-988 {
+      background: #E11D48;
+      color: #FFFFFF;
+    }
+
+    .res-crisis-btn.btn-988:hover {
+      background: #BE123C;
+    }
+
+    .res-crisis-btn.btn-211 {
+      background: var(--pp-yellow);
+      color: var(--pp-ink);
+    }
+
+    .res-crisis-btn.btn-211:hover {
+      background: #FACC15;
     }
 
     /* ==========================================================================
@@ -1113,62 +1112,241 @@
 <body id="top">
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K5XGZSQT" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
-  <!-- Shared Sticky Header -->
-  <header class="pp-sub-header">
-    <div class="pp-sub-inner">
-      <div class="pp-sub-left">
-        <button type="button" class="pp-back-btn" id="ppBackBtn" aria-label="Go back to previous page">← Back</button>
-        <div class="pp-nav-dropdown">
-          <button type="button" class="pp-menu-toggle" id="ppMenuToggle" aria-expanded="false" aria-controls="ppDropdownList">
-            <span aria-hidden="true">☰</span>
-            <span>All Pages</span>
-            <span class="pp-menu-caret" aria-hidden="true">▼</span>
-          </button>
-          <nav class="pp-dropdown-list" id="ppDropdownList" aria-label="Pantry Peeps Pages">
-            <a class="pp-dropdown-link" href="https://pantrypeeps.org/deals/" target="_blank" rel="noopener noreferrer"><span>Deals</span></a>
-            <a class="pp-dropdown-link" href="https://pantrypeeps.org/map/" target="_blank" rel="noopener noreferrer"><span>716 Pantry Map</span></a>
-            <a class="pp-dropdown-link" href="https://pantrypeeps.org/how-to-give/" target="_blank" rel="noopener noreferrer"><span>How to Give</span></a>
-            <a class="pp-dropdown-link" href="https://pantrypeeps.org/recipes/" target="_blank" rel="noopener noreferrer"><span>Recipes</span></a>
-            <a class="pp-dropdown-link" href="https://pantrypeeps.org/playbook/" target="_blank" rel="noopener noreferrer"><span>The Pantry Playbook</span></a>
-            <a class="pp-dropdown-link" href="https://pantrypeeps.org/storefront/" target="_blank" rel="noopener noreferrer"><span>Storefront</span></a>
-            <a class="pp-dropdown-link is-active" href="https://pantrypeeps.org/resources/" target="_blank" rel="noopener noreferrer"><span>Community Resources</span></a>
-            <a class="pp-dropdown-link" href="https://pantrypeeps.org/food-insecurity/" target="_blank" rel="noopener noreferrer"><span>Understanding Food Insecurity</span></a>
-            <a class="pp-dropdown-link" href="https://pantrypeeps.org/builds/" target="_blank" rel="noopener noreferrer"><span>Pantry Builds</span></a>
-            <a class="pp-dropdown-link" href="https://pantrypeeps.org/stories/" target="_blank" rel="noopener noreferrer"><span>Steward Stories</span></a>
-          </nav>
-        </div>
-      </div>
-
-      <div class="pp-sub-center">
-        <a class="pp-brand-link" href="https://pantrypeeps.org/" target="_blank" rel="noopener noreferrer">Pantry Peeps</a>
-      </div>
-
-      <div class="pp-sub-right">
-        <div class="pp-sub-socials">
-          <a class="pp-social-pill yt" href="https://www.youtube.com/@PantryPeeps" target="_blank" rel="noopener noreferrer" aria-label="YouTube @PantryPeeps">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"></path>
-            </svg>
-            <span>@PantryPeeps</span>
-          </a>
-          <a class="pp-social-pill fb" href="https://www.facebook.com/profile.php?id=100069055890254" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M22.675 0H1.325C.593 0 0 .593 0 1.325v21.351C0 23.407.593 24 1.325 24H12.82v-9.294H9.692v-3.622h3.128V8.413c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12V24h6.116c.73 0 1.323-.593 1.323-1.325V1.325C24 .593 23.407 0 22.675 0z"></path>
-            </svg>
-            <span>Facebook</span>
-          </a>
-        </div>
-      </div>
-    </div>
-  </header>
-
   <main class="resources-page-wrap">
-    <!-- Cyan Hero Banner -->
+    <!-- Cyan Hero Banner + Interactive Towering Phone Books & Chunky Fluffy Tuxedo Cat -->
     <section class="resources-hero">
-      <h1>Community Resources</h1>
-      <p>
-        More than just a directory, this space is built to help neighbors navigate support with clarity and dignity. We spotlight marginalized groups who may not realize they qualify for assistance, break down confusing eligibility rules and common misunderstandings, and highlight the full depth of what 211 and local Western New York programs actually offer.
-      </p>
+      <div class="resources-hero-copy">
+        <h1>Community Resources</h1>
+        <p>
+          More than just a directory, this space is built to help neighbors navigate support with clarity and dignity. We spotlight marginalized groups who may not realize they qualify for assistance, break down confusing eligibility rules and common misunderstandings, and highlight the full depth of what 211 and local Western New York programs actually offer.
+        </p>
+      </div>
+
+      <div class="phonebook-cat-art" id="phonebookCatEgg" role="button" tabindex="0" aria-label="Two towering stacks of old-school White Pages and Yellow Pages phone books with a chunky long-haired black-and-white cat peeking between them. Click to watch him barrel through the stacks holding a Ripples of Kindness sign.">
+        <svg viewBox="0 0 280 215" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Ground Shadow -->
+          <ellipse cx="140" cy="204" rx="126" ry="7" fill="#0B192C" fill-opacity="0.2"></ellipse>
+
+          <!-- COMIC BURSTS & FLYING PAGES (ACTION STATE) -->
+          <g class="pb-burst-fx">
+            <polygon points="44,34 54,18 68,26 84,12 88,28 104,32 90,44 96,58 78,52 66,64 60,48 42,50" fill="#FFFDF7" stroke="#0B192C" stroke-width="2.4" stroke-linejoin="round"></polygon>
+            <text x="72" y="42" text-anchor="middle" font-family="Fredoka, Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700" fill="#0B192C">POF!</text>
+
+            <polygon points="178,26 194,10 206,24 226,14 224,32 242,38 224,48 230,64 210,56 196,68 192,50 174,48" fill="#FDE02F" stroke="#0B192C" stroke-width="2.4" stroke-linejoin="round"></polygon>
+            <text x="208" y="44" text-anchor="middle" font-family="Fredoka, Plus Jakarta Sans, sans-serif" font-size="12.5" font-weight="700" fill="#0B192C">CRASH!</text>
+
+            <polygon points="116,12 142,6 146,24 120,30" fill="#FFFDF7" stroke="#0B192C" stroke-width="2" stroke-linejoin="round"></polygon>
+            <line x1="123" y1="16" x2="138" y2="12" stroke="#64748B" stroke-width="1.6"></line>
+            <line x1="125" y1="22" x2="140" y2="18" stroke="#64748B" stroke-width="1.6"></line>
+
+            <polygon points="152,18 176,12 172,30 148,34" fill="#FEF08A" stroke="#0B192C" stroke-width="2" stroke-linejoin="round"></polygon>
+            <line x1="155" y1="22" x2="169" y2="19" stroke="#92400E" stroke-width="1.6"></line>
+          </g>
+
+          <!-- PEEKING CHUNKY LONG-HAIRED TUXEDO CAT (IDLE STATE) -->
+          <g class="pb-cat-idle">
+            <!-- Fluffy Spiky Black Fur Body Behind Books -->
+            <path d="M108 198 L104 176 L110 168 L106 154 L118 148 L162 148 L174 154 L170 168 L176 176 L172 198 Z" fill="#1E293B" stroke="#0B192C" stroke-width="3" stroke-linejoin="round"></path>
+            <!-- Fluffy White Chest Ruff -->
+            <polygon points="124,148 140,154 156,148 160,164 153,168 156,180 146,184 140,192 134,184 124,180 127,168 120,164" fill="#FFFDF7" stroke="#0B192C" stroke-width="2" stroke-linejoin="round"></polygon>
+            <!-- White Paws at Base -->
+            <ellipse cx="126" cy="197" rx="9" ry="5.5" fill="#FFFDF7" stroke="#0B192C" stroke-width="2.6"></ellipse>
+            <ellipse cx="154" cy="197" rx="9" ry="5.5" fill="#FFFDF7" stroke="#0B192C" stroke-width="2.6"></ellipse>
+
+            <!-- Ears With Fluffy Tufts -->
+            <polygon points="112,118 114,92 132,109" fill="#1E293B" stroke="#0B192C" stroke-width="3" stroke-linejoin="round"></polygon>
+            <polygon points="148,109 166,92 168,118" fill="#1E293B" stroke="#0B192C" stroke-width="3" stroke-linejoin="round"></polygon>
+
+            <!-- Long-Haired Spiky Cheek Fur Head -->
+            <polygon points="112,116 126,108 154,108 168,116 175,124 168,131 174,139 163,144 152,149 128,149 117,144 106,139 112,131 105,124" fill="#1E293B" stroke="#0B192C" stroke-width="3" stroke-linejoin="round"></polygon>
+
+            <!-- White Tuxedo Blaze & Cheek Puffs -->
+            <path d="M137 114 L140 109 L143 114 L142 127 L138 127 Z" fill="#FFFDF7"></path>
+            <ellipse cx="134.5" cy="136.5" rx="7.2" ry="5" fill="#FFFDF7" stroke="#0B192C" stroke-width="1.4"></ellipse>
+            <ellipse cx="145.5" cy="136.5" rx="7.2" ry="5" fill="#FFFDF7" stroke="#0B192C" stroke-width="1.4"></ellipse>
+
+            <!-- Whiskers -->
+            <path d="M100 131 L113 132 M100 137 L113 136 M167 132 L180 131 M167 136 L180 137" stroke="#0B192C" stroke-width="2" stroke-linecap="round"></path>
+
+            <!-- Big Pantry Peeps Eyes -->
+            <ellipse cx="130.5" cy="126.5" rx="4.6" ry="5.4" fill="#FDE02F" stroke="#0B192C" stroke-width="1.5"></ellipse>
+            <ellipse cx="149.5" cy="126.5" rx="4.6" ry="5.4" fill="#FDE02F" stroke="#0B192C" stroke-width="1.5"></ellipse>
+            <ellipse cx="130.5" cy="126.5" rx="2.4" ry="3.6" fill="#0B192C"></ellipse>
+            <ellipse cx="149.5" cy="126.5" rx="2.4" ry="3.6" fill="#0B192C"></ellipse>
+            <circle cx="129.2" cy="124.8" r="1.4" fill="#FFFFFF"></circle>
+            <circle cx="148.2" cy="124.8" r="1.4" fill="#FFFFFF"></circle>
+
+            <!-- Pink Triangle Nose & W Mouth -->
+            <polygon points="140,132.5 136.5,136 143.5,136" fill="#FB7185" stroke="#0B192C" stroke-width="1.2" stroke-linejoin="round"></polygon>
+            <path d="M140 136 V138.5 M140 138.5 Q136 142 132.8 140 M140 138.5 Q144 142 147.2 140" stroke="#0B192C" stroke-width="2" stroke-linecap="round" fill="none"></path>
+          </g>
+
+          <!-- LEFT TOWERING STACK: WHITE PAGES -->
+          <g class="pb-stack-left-base">
+            <!-- Book 1 (Bottom) -->
+            <rect x="20" y="180" width="96" height="19" rx="3" fill="#FFFDF7" stroke="#0B192C" stroke-width="2.6"></rect>
+            <rect x="20" y="180" width="13" height="19" rx="2" fill="#CBD5E1" stroke="#0B192C" stroke-width="2.2"></rect>
+            <line x1="38" y1="186" x2="110" y2="186" stroke="#94A3B8" stroke-width="1.5"></line>
+            <line x1="38" y1="192" x2="110" y2="192" stroke="#94A3B8" stroke-width="1.5"></line>
+
+            <!-- Book 2 -->
+            <rect x="22" y="161" width="96" height="19" rx="3" fill="#F8FAFC" stroke="#0B192C" stroke-width="2.6"></rect>
+            <rect x="22" y="161" width="13" height="19" rx="2" fill="#94A3B8" stroke="#0B192C" stroke-width="2.2"></rect>
+            <text x="74" y="174" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="8.2" font-weight="800" fill="#0B192C">WHITE PAGES</text>
+
+            <!-- Book 3 -->
+            <rect x="19" y="142" width="96" height="19" rx="3" fill="#FFFDF7" stroke="#0B192C" stroke-width="2.6"></rect>
+            <rect x="19" y="142" width="13" height="19" rx="2" fill="#CBD5E1" stroke="#0B192C" stroke-width="2.2"></rect>
+            <text x="71" y="155" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="8.2" font-weight="800" fill="#0B192C">WHITE PAGES</text>
+          </g>
+
+          <g class="pb-stack-left-top">
+            <!-- Book 4 -->
+            <rect x="21" y="123" width="96" height="19" rx="3" fill="#F8FAFC" stroke="#0B192C" stroke-width="2.6"></rect>
+            <rect x="21" y="123" width="13" height="19" rx="2" fill="#94A3B8" stroke="#0B192C" stroke-width="2.2"></rect>
+            <line x1="39" y1="129" x2="111" y2="129" stroke="#94A3B8" stroke-width="1.5"></line>
+            <line x1="39" y1="135" x2="111" y2="135" stroke="#94A3B8" stroke-width="1.5"></line>
+
+            <!-- Book 5 -->
+            <rect x="18" y="104" width="96" height="19" rx="3" fill="#FFFDF7" stroke="#0B192C" stroke-width="2.6"></rect>
+            <rect x="18" y="104" width="13" height="19" rx="2" fill="#CBD5E1" stroke="#0B192C" stroke-width="2.2"></rect>
+            <text x="70" y="117" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="8.2" font-weight="800" fill="#0B192C">WHITE PAGES</text>
+
+            <!-- Book 6 -->
+            <rect x="22" y="85" width="96" height="19" rx="3" fill="#F8FAFC" stroke="#0B192C" stroke-width="2.6"></rect>
+            <rect x="22" y="85" width="13" height="19" rx="2" fill="#94A3B8" stroke="#0B192C" stroke-width="2.2"></rect>
+            <text x="74" y="98" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="8.2" font-weight="800" fill="#0B192C">WHITE PAGES</text>
+
+            <!-- Book 7 -->
+            <rect x="20" y="66" width="96" height="19" rx="3" fill="#FFFDF7" stroke="#0B192C" stroke-width="2.6"></rect>
+            <rect x="20" y="66" width="13" height="19" rx="2" fill="#CBD5E1" stroke="#0B192C" stroke-width="2.2"></rect>
+            <line x1="38" y1="72" x2="110" y2="72" stroke="#94A3B8" stroke-width="1.5"></line>
+            <line x1="38" y1="78" x2="110" y2="78" stroke="#94A3B8" stroke-width="1.5"></line>
+
+            <!-- Book 8 (Top White Pages Cover) -->
+            <polygon points="18,66 32,48 124,48 114,66" fill="#FFFDF7" stroke="#0B192C" stroke-width="2.6" stroke-linejoin="round"></polygon>
+            <text x="72" y="60" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="7.8" font-weight="800" fill="#0B192C">WHITE PAGES ☎</text>
+          </g>
+
+          <!-- RIGHT TOWERING STACK: YELLOW PAGES -->
+          <g class="pb-stack-right-base">
+            <!-- Book 1 (Bottom) -->
+            <rect x="164" y="180" width="96" height="19" rx="3" fill="#FDE02F" stroke="#0B192C" stroke-width="2.6"></rect>
+            <rect x="247" y="180" width="13" height="19" rx="2" fill="#EAB308" stroke="#0B192C" stroke-width="2.2"></rect>
+            <text x="206" y="193" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="8" font-weight="800" fill="#0B192C">YELLOW PAGES</text>
+
+            <!-- Book 2 -->
+            <rect x="162" y="161" width="96" height="19" rx="3" fill="#FEF08A" stroke="#0B192C" stroke-width="2.6"></rect>
+            <rect x="245" y="161" width="13" height="19" rx="2" fill="#EAB308" stroke="#0B192C" stroke-width="2.2"></rect>
+            <line x1="168" y1="167" x2="240" y2="167" stroke="#CA8A04" stroke-width="1.5"></line>
+            <line x1="168" y1="173" x2="240" y2="173" stroke="#CA8A04" stroke-width="1.5"></line>
+
+            <!-- Book 3 -->
+            <rect x="165" y="142" width="96" height="19" rx="3" fill="#FDE02F" stroke="#0B192C" stroke-width="2.6"></rect>
+            <rect x="248" y="142" width="13" height="19" rx="2" fill="#EAB308" stroke="#0B192C" stroke-width="2.2"></rect>
+            <text x="207" y="155" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="8" font-weight="800" fill="#0B192C">YELLOW PAGES</text>
+          </g>
+
+          <g class="pb-stack-right-top">
+            <!-- Book 4 -->
+            <rect x="163" y="123" width="96" height="19" rx="3" fill="#FEF08A" stroke="#0B192C" stroke-width="2.6"></rect>
+            <rect x="246" y="123" width="13" height="19" rx="2" fill="#EAB308" stroke="#0B192C" stroke-width="2.2"></rect>
+            <text x="205" y="136" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="8" font-weight="800" fill="#0B192C">YELLOW PAGES</text>
+
+            <!-- Book 5 -->
+            <rect x="166" y="104" width="96" height="19" rx="3" fill="#FDE02F" stroke="#0B192C" stroke-width="2.6"></rect>
+            <rect x="249" y="104" width="13" height="19" rx="2" fill="#EAB308" stroke="#0B192C" stroke-width="2.2"></rect>
+            <line x1="172" y1="110" x2="244" y2="110" stroke="#CA8A04" stroke-width="1.5"></line>
+            <line x1="172" y1="116" x2="244" y2="116" stroke="#CA8A04" stroke-width="1.5"></line>
+
+            <!-- Book 6 -->
+            <rect x="162" y="85" width="96" height="19" rx="3" fill="#FEF08A" stroke="#0B192C" stroke-width="2.6"></rect>
+            <rect x="245" y="85" width="13" height="19" rx="2" fill="#EAB308" stroke="#0B192C" stroke-width="2.2"></rect>
+            <text x="204" y="98" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="8" font-weight="800" fill="#0B192C">YELLOW PAGES</text>
+
+            <!-- Book 7 -->
+            <rect x="164" y="66" width="96" height="19" rx="3" fill="#FDE02F" stroke="#0B192C" stroke-width="2.6"></rect>
+            <rect x="247" y="66" width="13" height="19" rx="2" fill="#EAB308" stroke="#0B192C" stroke-width="2.2"></rect>
+            <text x="206" y="79" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="8" font-weight="800" fill="#0B192C">YELLOW PAGES</text>
+
+            <!-- Book 8 -->
+            <rect x="163" y="47" width="96" height="19" rx="3" fill="#FEF08A" stroke="#0B192C" stroke-width="2.6"></rect>
+            <rect x="246" y="47" width="13" height="19" rx="2" fill="#EAB308" stroke="#0B192C" stroke-width="2.2"></rect>
+            <line x1="169" y1="53" x2="241" y2="53" stroke="#CA8A04" stroke-width="1.5"></line>
+            <line x1="169" y1="59" x2="241" y2="59" stroke="#CA8A04" stroke-width="1.5"></line>
+
+            <!-- Book 9 (Top Yellow Pages Cover) -->
+            <polygon points="164,47 154,30 246,30 260,47" fill="#FDE02F" stroke="#0B192C" stroke-width="2.6" stroke-linejoin="round"></polygon>
+            <text x="206" y="41" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="7.6" font-weight="800" fill="#0B192C">☎ YELLOW PAGES</text>
+          </g>
+
+          <!-- BREAKTHROUGH ACTION CAT HOLDING "RIPPLES OF KINDNESS" SIGN -->
+          <g class="pb-cat-action">
+            <!-- Plumed Fluffy Solid Black Tail -->
+            <path d="M174 114 C202 104 206 72 190 60 C182 54 176 62 182 70 C187 77 184 92 170 98" fill="#1E293B" stroke="#0B192C" stroke-width="3" stroke-linecap="round"></path>
+
+            <!-- Chunky Long-Haired Leaping Body -->
+            <path d="M106 144 L100 126 L108 116 L103 102 L114 94 L166 94 L177 102 L172 116 L180 126 L174 144 Z" fill="#1E293B" stroke="#0B192C" stroke-width="3.2" stroke-linejoin="round"></path>
+
+            <!-- Fluffy White Chest Ruff -->
+            <polygon points="122,94 140,101 158,94 163,112 155,117 159,130 147,135 140,141 133,135 121,130 125,117 117,112" fill="#FFFDF7" stroke="#0B192C" stroke-width="2" stroke-linejoin="round"></polygon>
+
+            <!-- Ears With Fluffy Tufts -->
+            <polygon points="110,64 112,36 131,54" fill="#1E293B" stroke="#0B192C" stroke-width="3" stroke-linejoin="round"></polygon>
+            <polygon points="149,54 168,36 170,64" fill="#1E293B" stroke="#0B192C" stroke-width="3" stroke-linejoin="round"></polygon>
+
+            <!-- Long-Haired Spiky Cheek Fur Head (Matching Pantry Peeps Style) -->
+            <polygon points="110,62 125,53 155,53 170,62 178,71 170,79 177,88 165,93 153,98 127,98 115,93 103,88 110,79 102,71" fill="#1E293B" stroke="#0B192C" stroke-width="3.2" stroke-linejoin="round"></polygon>
+
+            <!-- White Tuxedo Blaze & Cheek Puffs -->
+            <path d="M136.5 60 L140 54 L143.5 60 L142.5 74 L137.5 74 Z" fill="#FFFDF7"></path>
+            <ellipse cx="134" cy="84.5" rx="7.6" ry="5.2" fill="#FFFDF7" stroke="#0B192C" stroke-width="1.4"></ellipse>
+            <ellipse cx="146" cy="84.5" rx="7.6" ry="5.2" fill="#FFFDF7" stroke="#0B192C" stroke-width="1.4"></ellipse>
+
+            <!-- Whiskers -->
+            <path d="M97 78 L111 79 M97 85 L111 84 M169 79 L183 78 M169 84 L183 85" stroke="#0B192C" stroke-width="2.1" stroke-linecap="round"></path>
+
+            <!-- Big Excited Eyes -->
+            <ellipse cx="130" cy="73.5" rx="4.8" ry="5.6" fill="#FDE02F" stroke="#0B192C" stroke-width="1.6"></ellipse>
+            <ellipse cx="150" cy="73.5" rx="4.8" ry="5.6" fill="#FDE02F" stroke="#0B192C" stroke-width="1.6"></ellipse>
+            <ellipse cx="130" cy="73.5" rx="2.5" ry="3.8" fill="#0B192C"></ellipse>
+            <ellipse cx="150" cy="73.5" rx="2.5" ry="3.8" fill="#0B192C"></ellipse>
+            <circle cx="128.6" cy="71.6" r="1.5" fill="#FFFFFF"></circle>
+            <circle cx="148.6" cy="71.6" r="1.5" fill="#FFFFFF"></circle>
+
+            <!-- Pink Triangle Nose & Happy Mouth -->
+            <polygon points="140,80 136.3,83.8 143.7,83.8" fill="#FB7185" stroke="#0B192C" stroke-width="1.3" stroke-linejoin="round"></polygon>
+            <path d="M140 83.8 V86.5 M140 86.5 Q136 90.2 132.5 88 M140 86.5 Q144 90.2 147.5 88" stroke="#0B192C" stroke-width="2.1" stroke-linecap="round" fill="none"></path>
+
+            <!-- "RIPPLES OF KINDNESS" SIGN HELD IN FRONT PAWS -->
+            <g transform="rotate(-4 140 166)">
+              <rect x="64" y="140" width="152" height="52" rx="11" fill="#FFFDF7" stroke="#0B192C" stroke-width="3.2"></rect>
+              <rect x="70" y="146" width="140" height="40" rx="7" fill="#FEF9C3" stroke="#0B192C" stroke-width="1.6"></rect>
+              <!-- Heart Ripple Icon on Left of Sign -->
+              <path d="M89 162 C89 158.5 84.5 157.5 83 160.5 C81.5 157.5 77 158.5 77 162 C77 166.5 83 170.5 83 170.5 C83 170.5 89 166.5 89 162 Z" fill="#FB7185" stroke="#0B192C" stroke-width="1.6"></path>
+              <path d="M74 173 Q83 177 92 173" stroke="#00BFE8" stroke-width="2" stroke-linecap="round" fill="none"></path>
+              <text x="150" y="163" text-anchor="middle" font-family="Fredoka, Plus Jakarta Sans, sans-serif" font-size="13.2" font-weight="700" fill="#0B192C">RIPPLES OF</text>
+              <text x="150" y="179" text-anchor="middle" font-family="Fredoka, Plus Jakarta Sans, sans-serif" font-size="14" font-weight="700" fill="#0B192C">KINDNESS</text>
+            </g>
+
+            <!-- White Fluffy Paws Gripping Top Edge of Sign (Left & Right Only) -->
+            <ellipse cx="94" cy="142" rx="9.5" ry="6.2" fill="#FFFDF7" stroke="#0B192C" stroke-width="2.8"></ellipse>
+            <ellipse cx="186" cy="137" rx="9.5" ry="6.2" fill="#FFFDF7" stroke="#0B192C" stroke-width="2.8"></ellipse>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- 24/7 Immediate Crisis & Urgent Support Bar (988 & 211) -->
+    <section class="res-crisis-bar" aria-label="24/7 Crisis and Urgent Support Helplines">
+      <div class="res-crisis-copy">
+        <span class="res-crisis-title">Need Immediate 24/7 Support? You Are Not Alone.</span>
+        <p class="res-crisis-sub">Free, confidential help around the clock across Western New York.</p>
+      </div>
+      <div class="res-crisis-actions">
+        <a class="res-crisis-btn btn-988" href="tel:988">💬 Call or Text 988 &bull; Mental Health &amp; Suicide Crisis</a>
+        <a class="res-crisis-btn btn-211" href="tel:211">📞 Dial 211 &bull; 24/7 Shelter &amp; Urgent Help</a>
+      </div>
     </section>
 
     <!-- Top Jump Bar & County Filter (Anchored Above All Videos & Service Blocks) -->
@@ -2372,7 +2550,7 @@
           </div>
           <div class="res-org-details">
             <p class="res-detail-line"><strong>Address:</strong> 355 Harlem Rd, West Seneca, NY 14224 <a class="res-map-inline" href="https://maps.google.com/?q=355+Harlem+Rd+West+Seneca+NY+14224" target="_blank" rel="noopener noreferrer">Map ↗</a></p>
-            <p class="res-detail-line"><strong>Good to Know:</strong> Offers free daytime and evening adult literacy, GED prep, and vocational training scholarships.</p>
+            <p class="res-detail-line"><strong>Good to Know:</strong> Free high school equivalency (GED), English classes, and job certification courses for adults.</p>
           </div>
         </article>
       </div>
@@ -2390,43 +2568,37 @@
     </section>
   </main>
 
-  <!-- Shared Footer -->
-  <footer class="pp-sub-footer">
-    <div class="pp-sub-footer-links">
-      <a href="https://pantrypeeps.org/" target="_blank" rel="noopener noreferrer">Home</a>
-      <a href="https://pantrypeeps.org/privacy/" target="_blank" rel="noopener noreferrer">Privacy Policy</a>
-      <a href="https://pantrypeeps.org/privacy/#affiliate-disclosure" target="_blank" rel="noopener noreferrer">Affiliate Disclosure</a>
-    </div>
-    <div>716 Little Free Pantry Coalition &bull; Western New York</div>
-  </footer>
-
-  <a class="pp-sub-top-btn" href="#top">↑ Top</a>
-
   <script>
     (function () {
-      const backBtn = document.getElementById("ppBackBtn");
-      if (backBtn) {
-        backBtn.addEventListener("click", () => {
-          if (window.history.length > 1) {
-            window.history.back();
-          } else {
-            window.location.href = "https://pantrypeeps.org/";
-          }
-        });
+      /* Interactive Towering Phone Books & Chunky Long-Haired Tuxedo Cat Easter Egg */
+      const pbEgg = document.getElementById("phonebookCatEgg");
+      let pbBusy = false;
+      let pbTimer = null;
+
+      function triggerPhonebookBreakthrough() {
+        if (!pbEgg || pbBusy) return;
+        pbBusy = true;
+        if (pbTimer) {
+          clearTimeout(pbTimer);
+          pbTimer = null;
+        }
+        pbEgg.classList.remove("is-barreling");
+        void pbEgg.offsetWidth;
+        pbEgg.classList.add("is-barreling");
+
+        pbTimer = setTimeout(() => {
+          pbEgg.classList.remove("is-barreling");
+          pbBusy = false;
+          pbTimer = null;
+        }, 3400);
       }
 
-      const menuToggle = document.getElementById("ppMenuToggle");
-      const dropdownList = document.getElementById("ppDropdownList");
-      if (menuToggle && dropdownList) {
-        menuToggle.addEventListener("click", (e) => {
-          e.stopPropagation();
-          const isOpen = dropdownList.classList.toggle("is-open");
-          menuToggle.setAttribute("aria-expanded", String(isOpen));
-        });
-        document.addEventListener("click", (e) => {
-          if (!dropdownList.contains(e.target) && !menuToggle.contains(e.target)) {
-            dropdownList.classList.remove("is-open");
-            menuToggle.setAttribute("aria-expanded", "false");
+      if (pbEgg) {
+        pbEgg.addEventListener("click", triggerPhonebookBreakthrough);
+        pbEgg.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            triggerPhonebookBreakthrough();
           }
         });
       }
