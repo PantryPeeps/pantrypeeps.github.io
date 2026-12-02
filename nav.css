@@ -1,8 +1,7 @@
 /* ==========================================================================
        PANTRY PEEPS CLEAN SUB-PAGE NAVIGATION & FOOTER (/nav.css)
        ========================================================================== */
-    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&display=swap');
-
+    
     :root {
       --pp-cyan: #00BFE8;
       --pp-yellow: #FDE02F;
@@ -16,7 +15,7 @@
       background: var(--pp-cyan);
       border-bottom: 3px solid var(--pp-ink);
       color: var(--pp-ink);
-      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-family: Inter, system-ui, sans-serif;
       position: sticky;
       top: 0;
       z-index: 1000;
@@ -222,7 +221,7 @@
       border-top: 2px solid var(--pp-ink);
       padding: 16px;
       text-align: center;
-      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-family: Inter, system-ui, sans-serif;
       font-size: 0.8rem;
       font-weight: 700;
     }
@@ -257,7 +256,7 @@
       box-shadow: 3px 3px 0 var(--pp-ink);
       border-radius: 999px;
       padding: 6px 13px;
-      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-family: Inter, system-ui, sans-serif;
       font-size: 0.78rem;
       font-weight: 800;
       text-decoration: none;

@@ -1,4 +1,13 @@
-/* Page title boxes share the How to Give font stack and weights. */
+/* Shared Pantry Peeps typography, based on the How to Give page. */
+html,
+body,
+button,
+input,
+select,
+textarea {
+  font-family: Inter, system-ui, sans-serif;
+}
+
 .hero-title,
 .builds-hero-title,
 .deals-compact-title,
