@@ -1,6 +1,29 @@
 [
   {
     "week": "2026-11-30",
+    "retailer": "Amazon",
+    "category": "Household",
+    "title": "Brain Games – Large Print Merriam-Webster Puzzles",
+    "size": "10 booklet set · large print",
+    "note": "Budget-friendly holiday gifting idea for seniors, care packages, and organizational gift drives.",
+    "image": "https://monsterdeals.io/cdn/shop/files/81x_GlKO24L.jpg?v=1740045364",
+    "slug": "brain-games-large-print-puzzles-10-booklet-set",
+    "search_terms": [
+      "Brain Games",
+      "Merriam-Webster",
+      "large print",
+      "puzzle books",
+      "crosswords",
+      "word search",
+      "senior gifts"
+    ],
+    "url": "https://link.amazon/B06ssbXvW",
+    "affiliate": true,
+    "deal_type": "info",
+    "deal_info": "Check Amazon for current pricing and availability."
+  },
+  {
+    "week": "2026-11-30",
     "retailer": "Walmart",
     "category": "Hygiene",
     "title": "Happy Cheers Adhesive Bandages",
