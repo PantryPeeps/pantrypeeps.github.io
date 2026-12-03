@@ -2,6 +2,28 @@
   {
     "week": "2026-11-30",
     "retailer": "Amazon",
+    "category": "Pantry Food",
+    "affiliate": true,
+    "deal_type": "stacked",
+    "deal_badge": "COUPON + SUBSCRIBE & SAVE",
+    "deal_info": "Check Amazon for current pricing, clippable coupon availability, and Subscribe & Save eligibility.",
+    "title": "Gerber Stage 1 Baby Food – Prune",
+    "size": "16 pack · 2 oz tubs",
+    "note": "Baby food is always a much-needed item for the pantry, and it can be one of the hardest items to find deals like this on.",
+    "image": "data:image/webp;base64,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",
+    "slug": "gerber-stage-1-prune-baby-food-16-pack",
+    "search_terms": [
+      "Gerber",
+      "baby food",
+      "prune",
+      "stage 1",
+      "infant"
+    ],
+    "url": "https://link.amazon/B0b2yrHnt"
+  },
+  {
+    "week": "2026-11-30",
+    "retailer": "Amazon",
     "category": "Pets",
     "affiliate": true,
     "deal_type": "stacked",
