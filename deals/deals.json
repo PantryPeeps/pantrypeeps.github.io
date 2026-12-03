@@ -2,6 +2,28 @@
   {
     "week": "2026-11-30",
     "retailer": "Amazon",
+    "category": "Pets",
+    "affiliate": true,
+    "deal_type": "stacked",
+    "deal_badge": "COUPON + SUBSCRIBE & SAVE",
+    "deal_info": "Check Amazon for current pricing, clippable coupon availability, and Subscribe & Save eligibility.",
+    "title": "Purina ONE Indoor Advantage – Turkey Dry Cat Food",
+    "size": "3.5 lb bag",
+    "note": "budget friendly pricing.",
+    "image": "https://target.scene7.com/is/image/Target/GUEST_1733d86c-621f-4b07-86f6-f1809bb619e3?fmt=pjpeg&hei=300&wid=300",
+    "slug": "purina-one-indoor-advantage-turkey-3-5-lb",
+    "search_terms": [
+      "Purina ONE",
+      "Indoor Advantage",
+      "turkey",
+      "dry cat food",
+      "pet pantry"
+    ],
+    "url": "https://link.amazon/B00V6EmC8"
+  },
+  {
+    "week": "2026-11-30",
+    "retailer": "Amazon",
     "category": "Pantry Food",
     "affiliate": true,
     "deal_type": "stacked",
