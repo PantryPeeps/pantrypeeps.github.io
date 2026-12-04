@@ -42,8 +42,55 @@
         });
       }
 
+      const stewardQa = {
+        title: "Starting a Pantry? Q&A, Laws & Protections",
+        href: "/steward-qa/"
+      };
+
+      function addStewardQaLink(menu, currentHref) {
+        if (!menu) return;
+        const existingLink = Array.from(menu.querySelectorAll("a")).find(
+          (link) => link.pathname.replace(/\/index\.html$/, "/").replace(/\/?$/, "/") === stewardQa.href
+        );
+        const link = existingLink || document.createElement("a");
+        link.classList.add("pp-dropdown-rect-feature");
+        link.classList.toggle("is-active", currentHref === stewardQa.href);
+        link.href = "https://pantrypeeps.org/steward-qa/";
+        link.textContent = stewardQa.title;
+        if (currentHref === stewardQa.href) link.setAttribute("aria-current", "page");
+        else link.removeAttribute("aria-current");
+        if (menu.firstElementChild !== link) menu.prepend(link);
+
+        if (!document.getElementById("ppStewardQaMenuStyle")) {
+          const style = document.createElement("style");
+          style.id = "ppStewardQaMenuStyle";
+          style.textContent = `
+    .pp-dropdown-rect-feature {
+      display: block;
+      text-align: center;
+      padding: 9px 12px;
+      margin-bottom: 4px;
+      background: #EDE9FE;
+      color: var(--pp-ink, #0B1F2E);
+      border: 2.5px solid var(--pp-ink, #0B1F2E);
+      border-radius: 8px;
+      box-shadow: 3px 3px 0 var(--pp-ink, #0B1F2E);
+      font-size: 0.82rem;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .pp-dropdown-rect-feature.is-active {
+      background: var(--pp-yellow, #FFE033);
+    }
+          `;
+          document.head.appendChild(style);
+        }
+      }
+
       const existingBackButton = document.querySelector("[data-pp-back]");
       if (existingBackButton) {
+        addStewardQaLink(document.getElementById("ppDropdownList"), path);
         if (window.self === window.top) {
           existingBackButton.hidden = false;
           bindBackButton(existingBackButton);
@@ -128,6 +175,7 @@
 
       const menuToggle = document.getElementById("ppMenuToggle");
       const dropdownList = document.getElementById("ppDropdownList");
+      addStewardQaLink(dropdownList, activeHref);
 
       menuToggle.addEventListener("click", (e) => {
         e.stopPropagation();
@@ -149,6 +197,7 @@
           e.preventDefault();
           activeHref = link.dataset.hubHref;
           dropdownList.innerHTML = renderDropdownLinks(activeHref);
+          addStewardQaLink(dropdownList, activeHref);
           dropdownList.classList.remove("is-open");
           menuToggle.setAttribute("aria-expanded", "false");
           const heading = document.getElementById("previewPageHeading");

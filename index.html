@@ -565,6 +565,129 @@
         display: none !important;
       }
     }
+
+    .pp-home-qa-row {
+      grid-column: 1 / -1;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 22px auto 26px;
+      padding: 0 16px;
+    }
+
+    .pp-home-qa-rect-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 13px 26px;
+      border-radius: 22px;
+      text-decoration: none;
+      color: #0B1F2E;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      font-weight: 800;
+      background:
+        radial-gradient(ellipse 85% 48% at 50% 14%, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0) 75%),
+        linear-gradient(180deg, #FFF066 0%, #FFE033 48%, #EAB308 100%);
+      border: 4px solid #CA8A04;
+      box-shadow:
+        inset 0 2px 3px rgba(255, 255, 255, 0.9),
+        inset 0 -3px 5px rgba(161, 98, 7, 0.45),
+        0 6px 14px rgba(11, 31, 46, 0.24),
+        0 0 0 2px #854D0E;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.14s ease;
+    }
+
+    .pp-home-qa-rect-btn:hover {
+      transform: translateY(-2px) scale(1.02);
+      filter: brightness(1.03);
+      box-shadow:
+        inset 0 2px 4px rgba(255, 255, 255, 0.95),
+        inset 0 -3px 5px rgba(161, 98, 7, 0.45),
+        0 9px 18px rgba(11, 31, 46, 0.28),
+        0 0 0 2px #854D0E;
+    }
+
+    .pp-home-qa-rect-btn:active {
+      transform: translateY(1px) scale(0.99);
+    }
+
+    .pp-home-qa-qmark-badge {
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 12px;
+      background: linear-gradient(180deg, #FACC15 0%, #CA8A04 100%);
+      border: 2px solid #A16207;
+      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.65);
+    }
+
+    .pp-home-qa-qmark-badge svg {
+      width: 30px;
+      height: 30px;
+      display: block;
+      filter: drop-shadow(0 2px 2px rgba(11, 31, 46, 0.35));
+    }
+
+    .pp-home-qa-text {
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+      line-height: 1.2;
+      min-width: 0;
+    }
+
+    .pp-home-qa-title {
+      font-size: clamp(1rem, 2.2vw, 1.18rem);
+      font-weight: 800;
+      color: #0B1F2E;
+    }
+
+    .pp-home-qa-sub {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #422006;
+      margin-top: 2px;
+    }
+
+    @media (max-width: 540px) {
+      .pp-home-qa-row {
+        margin: 18px auto 22px;
+        padding: 0 12px;
+      }
+
+      .pp-home-qa-rect-btn {
+        width: 100%;
+        max-width: 360px;
+        min-height: 62px;
+        padding: 12px 16px;
+        gap: 11px;
+        border-radius: 20px;
+      }
+
+      .pp-home-qa-qmark-badge {
+        width: 40px;
+        height: 40px;
+        border-radius: 11px;
+      }
+
+      .pp-home-qa-qmark-badge svg {
+        width: 26px;
+        height: 26px;
+      }
+
+      .pp-home-qa-title {
+        font-size: 0.98rem;
+      }
+
+      .pp-home-qa-sub {
+        font-size: 0.74rem;
+      }
+    }
   </style>
   <link rel="stylesheet" href="/assets/page-header.css?v=20261202-2">
 </head>
@@ -765,6 +888,27 @@
           <span class="hub-label">The Pantry Playbook</span>
           <span class="hub-desc">Promoting your pantry, donor support, kitchen hacks, rebate codes &amp; couponing guides.</span>
         </a>
+
+        <div class="pp-home-qa-row">
+          <a class="pp-home-qa-rect-btn" href="https://pantrypeeps.org/steward-qa/" aria-label="Starting a Pantry? Q&amp;A, Laws &amp; Protections">
+            <span class="pp-home-qa-qmark-badge" aria-hidden="true">
+              <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path
+                  d="M16.5 17.5C16.5 13.1 19.9 10 24.3 10C28.8 10 32 13 32 17.1C32 20.1 30.3 21.9 27.6 23.6C25.5 24.9 24.6 26.1 24.6 28.4V29.5"
+                  stroke="#FFFFFF"
+                  stroke-width="5.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <circle cx="24.6" cy="36.5" r="3.1" fill="#FFFFFF" />
+              </svg>
+            </span>
+            <span class="pp-home-qa-text">
+              <span class="pp-home-qa-title">Starting a Pantry? Q&amp;A</span>
+              <span class="pp-home-qa-sub">Laws, Nonprofits &amp; Steward Protections &rarr;</span>
+            </span>
+          </a>
+        </div>
 
         <a class="hub-item" href="/storefront/">
           <div class="hub-badge-wrap">
