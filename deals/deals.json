@@ -2,6 +2,28 @@
   {
     "week": "2026-11-30",
     "retailer": "Amazon",
+    "category": "Hygiene",
+    "affiliate": true,
+    "deal_type": "subscribe-save",
+    "deal_badge": "SUBSCRIBE & SAVE",
+    "deal_info": "Subscribe & Save was shown for this item. Check the product page for current availability.",
+    "title": "Funwares Travel Tissues – Dog Design",
+    "size": "216 pocket packs · 1,944 3-ply tissues",
+    "note": "great for care kits and pantries",
+    "image": "https://m.media-amazon.com/images/I/81QX0bStCaL.jpg",
+    "slug": "funwares-travel-tissues-dog-design-216-pack",
+    "search_terms": [
+      "Funwares",
+      "travel tissues",
+      "pocket tissues",
+      "care kits",
+      "hygiene"
+    ],
+    "url": "https://link.amazon/B0aX14QkH"
+  },
+  {
+    "week": "2026-11-30",
+    "retailer": "Amazon",
     "category": "Pets",
     "affiliate": true,
     "deal_type": "stacked",
