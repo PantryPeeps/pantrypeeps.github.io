@@ -2,6 +2,27 @@
   {
     "week": "2026-11-30",
     "retailer": "Amazon",
+    "category": "Pantry Food",
+    "affiliate": true,
+    "deal_type": "stacked",
+    "deal_badge": "COUPON + SUBSCRIBE & SAVE",
+    "deal_info": "Check Amazon for current pricing, clippable coupon availability, and Subscribe & Save eligibility.",
+    "title": "Pop Secret Microwave Popcorn – Movie Theater Butter",
+    "size": "30 count",
+    "note": "great item to break up into separate offerings.",
+    "image": "https://mobileimages.lowes.com/productimages/54ecf02d-37e1-4e58-9ad4-caa9c7012755/41563795.jpg",
+    "slug": "pop-secret-movie-theater-butter-popcorn-30-pack",
+    "search_terms": [
+      "Pop Secret",
+      "microwave popcorn",
+      "movie theater butter",
+      "snacks"
+    ],
+    "url": "https://link.amazon/B0iCREOgC"
+  },
+  {
+    "week": "2026-11-30",
+    "retailer": "Amazon",
     "category": "Hygiene",
     "affiliate": true,
     "deal_type": "subscribe-save",
