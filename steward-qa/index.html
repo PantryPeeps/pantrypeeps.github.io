@@ -1,0 +1,3104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Plain-English Q&A for anyone thinking about starting or caring for a Little Free Pantry: legality, nonprofit status, Bill Emerson Good Samaritan Act, New York State food donation law, and personal liability protections.">
+  <title>Starting a Pantry? Q&amp;A, Laws &amp; Protections | Pantry Peeps</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+    :root {
+      --pp-bg: #FAF7F2;
+      --pp-ink: #0B1F2E;
+      --pp-cyan: #00B4E6;
+      --pp-yellow: #FFE033;
+      --pp-orange: #D97736;
+      --pp-mint: #2E5A44;
+      --pp-pink: #FCE7F3;
+      --pp-purple: #7C3AED;
+      --pp-white: #FFFFFF;
+      --pp-cream: #FAF7F2;
+      --pp-muted: #334155;
+      --pp-yt: #FF0000;
+      --pp-fb: #1877F2;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      overflow-x: hidden;
+      background: var(--pp-bg);
+      color: var(--pp-ink);
+      line-height: 1.62;
+    }
+
+    h1, h2, h3, h4, .pp-display-font {
+      font-family: 'Outfit', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    /* ==========================================================================
+       SHARED STICKY HEADER & NAVIGATION
+       ========================================================================== */
+    .pp-sub-header {
+      background: var(--pp-cyan);
+      border-bottom: 3px solid var(--pp-ink);
+      color: var(--pp-ink);
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      width: 100%;
+    }
+
+    .pp-sub-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .pp-sub-left {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 10px;
+    }
+
+    .pp-back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 14px;
+      background: var(--pp-yellow);
+      color: var(--pp-ink);
+      border: 3px solid var(--pp-ink);
+      border-radius: 999px;
+      box-shadow: 4px 4px 0 var(--pp-ink);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 800;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .pp-back-btn:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 5px 5px 0 var(--pp-ink);
+    }
+
+    .pp-sub-center {
+      display: flex;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .pp-brand-link {
+      font-family: 'Outfit', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      font-size: clamp(1.6rem, 3vw, 2.15rem);
+      font-weight: 900;
+      letter-spacing: -0.025em;
+      line-height: 1;
+      color: var(--pp-ink);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .pp-sub-right {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .pp-nav-dropdown {
+      position: relative;
+    }
+
+    .pp-menu-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 14px;
+      background: var(--pp-white);
+      color: var(--pp-ink);
+      border: 3px solid var(--pp-ink);
+      border-radius: 999px;
+      box-shadow: 4px 4px 0 var(--pp-ink);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .pp-menu-toggle:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 5px 5px 0 var(--pp-ink);
+    }
+
+    .pp-menu-caret {
+      font-size: 0.65rem;
+      transition: transform 0.18s ease;
+    }
+
+    .pp-menu-toggle[aria-expanded="true"] .pp-menu-caret {
+      transform: rotate(180deg);
+    }
+
+    .pp-dropdown-list {
+      display: none;
+      position: absolute;
+      left: 0;
+      top: calc(100% + 10px);
+      width: 290px;
+      background: var(--pp-white);
+      border: 3px solid var(--pp-ink);
+      border-radius: 14px;
+      box-shadow: 6px 6px 0 var(--pp-ink);
+      padding: 8px;
+      z-index: 1100;
+    }
+
+    .pp-dropdown-list.is-open {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .pp-dropdown-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--pp-ink);
+      text-decoration: none;
+      transition: background-color 0.12s ease;
+    }
+
+    .pp-dropdown-link:hover {
+      background: #eef2f6;
+    }
+
+    .pp-dropdown-link.is-active {
+      background: var(--pp-yellow);
+      border: 2px solid var(--pp-ink);
+    }
+
+    .pp-dropdown-rect-feature {
+      display: block;
+      text-align: center;
+      padding: 9px 12px;
+      margin-bottom: 4px;
+      background: #EDE9FE;
+      color: var(--pp-ink);
+      border: 2.5px solid var(--pp-ink);
+      border-radius: 8px;
+      box-shadow: 3px 3px 0 var(--pp-ink);
+      font-size: 0.82rem;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .pp-dropdown-rect-feature.is-active {
+      background: var(--pp-yellow);
+    }
+
+    .pp-sub-socials {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pp-social-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border: 3px solid var(--pp-ink);
+      border-radius: 999px;
+      box-shadow: 4px 4px 0 var(--pp-ink);
+      text-decoration: none;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--pp-white);
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .pp-social-pill:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 5px 5px 0 var(--pp-ink);
+    }
+
+    .pp-social-pill.yt { background: var(--pp-yt); }
+    .pp-social-pill.fb { background: var(--pp-fb); }
+
+    .pp-social-pill svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+      display: block;
+    }
+
+    /* ==========================================================================
+       MAIN PAGE CONTAINER & HERO
+       ========================================================================== */
+    .qa-page {
+      width: min(1020px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 30px 0 64px;
+    }
+
+    .qa-hero {
+      background: var(--pp-cyan);
+      border: 3px solid var(--pp-ink);
+      box-shadow: 4px 4px 0 var(--pp-ink);
+      border-radius: 20px;
+      padding: 26px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 22px;
+    }
+
+    .qa-hero-copy {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .qa-hero-kicker {
+      display: inline-block;
+      margin-bottom: 8px;
+      padding: 3px 11px;
+      background: var(--pp-yellow);
+      border: 2px solid var(--pp-ink);
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--pp-ink);
+    }
+
+    .qa-hero-title {
+      margin: 0 0 10px;
+      font-family: 'Outfit', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      font-size: clamp(1.95rem, 4vw, 2.75rem);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.03;
+      color: var(--pp-ink);
+    }
+
+    .qa-hero-desc {
+      margin: 0;
+      font-size: 0.96rem;
+      font-weight: 600;
+      line-height: 1.54;
+      color: var(--pp-ink);
+    }
+
+    .qa-hero-art {
+      flex-shrink: 0;
+      width: 345px;
+      max-width: 100%;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.16s ease;
+    }
+
+    .qa-hero-art:hover {
+      transform: translateY(-2px) scale(1.015);
+    }
+
+    .qa-hero-art:focus-visible {
+      outline: 3px solid var(--pp-yellow);
+      outline-offset: 4px;
+      border-radius: 16px;
+    }
+
+    .qa-hero-art svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      filter: drop-shadow(4px 4px 0 #0B1F2E);
+      border-radius: 16px;
+    }
+
+    .jp-contestants-group {
+      transform: translateX(0);
+      opacity: 1;
+      transition: transform 0.35s ease;
+    }
+
+    .qa-hero-art.is-jeopardy-open .jp-contestants-group {
+      animation: jpContestantsCheer 0.42s ease-in-out 2;
+    }
+
+    @keyframes jpContestantsCheer {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+
+    .jp-cell-1000,
+    .jp-cell-tales200 {
+      transition: fill 0.2s ease;
+    }
+
+    .qa-hero-art.is-jeopardy-open[data-jp-clue="0"] .jp-cell-1000,
+    .qa-hero-art.is-jeopardy-open[data-jp-clue="1"] .jp-cell-tales200 {
+      fill: #FFE033;
+    }
+
+    .jp-clue-card {
+      opacity: 0;
+      transform: scale(0.75) translateY(8px);
+      transform-origin: 185px 76px;
+      transition: opacity 0.32s ease 0.25s, transform 0.42s cubic-bezier(0.34, 1.56, 0.64, 1) 0.25s;
+      pointer-events: none;
+    }
+
+    .qa-hero-art.is-jeopardy-open .jp-clue-card {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+
+    /* ==========================================================================
+       JUMP TO: PILL NAVIGATION BAR
+       ========================================================================== */
+    .qa-nav-cluster {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .qa-pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .qa-jump-label {
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--pp-ink);
+    }
+
+    .qa-pill-btn {
+      padding: 8px 15px;
+      background: var(--pp-white);
+      color: var(--pp-ink);
+      border: 3px solid var(--pp-ink);
+      border-radius: 999px;
+      box-shadow: 4px 4px 0 var(--pp-ink);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.12s ease, background-color 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .qa-pill-btn:hover,
+    .qa-pill-btn.is-active {
+      background: var(--pp-yellow);
+      transform: translate(-1px, -1px);
+      box-shadow: 5px 5px 0 var(--pp-ink);
+    }
+
+    .qa-expand-all-btn {
+      padding: 7px 14px;
+      background: #E0F2FE;
+      color: var(--pp-ink);
+      border: 2.5px solid var(--pp-ink);
+      border-radius: 999px;
+      box-shadow: 3px 3px 0 var(--pp-ink);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.12s ease, background-color 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .qa-expand-all-btn:hover {
+      background: var(--pp-yellow);
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0 var(--pp-ink);
+    }
+
+    /* ==========================================================================
+       "WHAT IS A PANTRY STEWARD?" DEFINITION CALLOUT + LEGAL DISCLAIMER BANNER
+       ========================================================================== */
+    .steward-def-card {
+      background: var(--pp-pink);
+      border: 3px solid var(--pp-ink);
+      box-shadow: 4px 4px 0 var(--pp-ink);
+      border-radius: 18px;
+      padding: 20px 24px;
+      margin-bottom: 18px;
+    }
+
+    .steward-def-kicker {
+      display: inline-block;
+      padding: 2px 10px;
+      background: var(--pp-white);
+      border: 2px solid var(--pp-ink);
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 6px;
+    }
+
+    .steward-def-card h2 {
+      margin: 0 0 8px;
+      font-size: clamp(1.35rem, 2.6vw, 1.7rem);
+      font-weight: 800;
+      color: var(--pp-ink);
+    }
+
+    .steward-def-card p {
+      margin: 0;
+      font-size: 0.94rem;
+      font-weight: 500;
+      color: var(--pp-ink);
+      line-height: 1.58;
+    }
+
+    .legal-disclaimer-box {
+      background: #FFFBEB;
+      border: 3px solid var(--pp-ink);
+      border-left: 8px solid #D97736;
+      box-shadow: 4px 4px 0 var(--pp-ink);
+      border-radius: 16px;
+      padding: 18px 22px;
+      margin-bottom: 28px;
+    }
+
+    .legal-disclaimer-box h3 {
+      margin: 0 0 8px;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--pp-ink);
+    }
+
+    .legal-disclaimer-box p {
+      margin: 0 0 10px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--pp-ink);
+    }
+
+    .attorney-specialist-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+      align-items: stretch;
+    }
+
+    @media (max-width: 680px) {
+      .attorney-specialist-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .specialist-chip {
+      background: var(--pp-white);
+      border: 2.5px solid var(--pp-ink);
+      box-shadow: 3px 3px 0 var(--pp-ink);
+      border-radius: 12px;
+      padding: 13px 15px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--pp-muted);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 4px;
+    }
+
+    .specialist-chip strong {
+      display: block;
+      color: var(--pp-ink);
+      font-size: 0.92rem;
+      font-weight: 800;
+    }
+
+    /* ==========================================================================
+       Q&A SECTION BANNERS & ACCORDION CARDS
+       ========================================================================== */
+    .qa-section {
+      margin-bottom: 34px;
+    }
+
+    .qa-section-banner {
+      background: var(--pp-white);
+      border: 3px solid var(--pp-ink);
+      box-shadow: 4px 4px 0 var(--pp-ink);
+      border-radius: 18px;
+      padding: 18px 22px;
+      margin-bottom: 18px;
+    }
+
+    .qa-section-banner.theme-mint {
+      background: linear-gradient(135deg, #DCFCE7 0%, #BBF7D0 100%);
+    }
+
+    .qa-section-banner.theme-purple {
+      background: linear-gradient(135deg, #F5F3FF 0%, #DDD6FE 100%);
+    }
+
+    .qa-section-banner.theme-amber {
+      background: linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%);
+    }
+
+    .qa-section-banner.theme-sky {
+      background: linear-gradient(135deg, #E0F2FE 0%, #BAE6FD 100%);
+    }
+
+    .qa-section-num {
+      display: inline-block;
+      padding: 2px 10px;
+      background: var(--pp-ink);
+      color: var(--pp-yellow);
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 6px;
+    }
+
+    .qa-section-banner h2 {
+      margin: 0 0 4px;
+      font-size: clamp(1.4rem, 2.8vw, 1.85rem);
+      font-weight: 800;
+      color: var(--pp-ink);
+    }
+
+    .qa-section-banner p {
+      margin: 0;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--pp-muted);
+    }
+
+    .qa-observation-blue-box {
+      margin-top: 12px;
+      padding: 12px 15px;
+      background: #E0F2FE;
+      border: 2.5px solid #0284C7;
+      border-left: 7px solid #0284C7;
+      border-radius: 12px;
+      font-size: 0.91rem;
+      font-weight: 600;
+      color: #0C4A6E;
+      line-height: 1.54;
+    }
+
+    .qa-observation-blue-box strong {
+      color: #075985;
+      font-weight: 800;
+    }
+
+    .qa-sublaw-header {
+      margin: 22px 0 12px;
+      padding: 10px 16px;
+      background: var(--pp-white);
+      border: 2.5px solid var(--pp-ink);
+      border-left: 7px solid var(--pp-purple);
+      border-radius: 12px;
+      box-shadow: 3px 3px 0 var(--pp-ink);
+    }
+
+    .qa-sublaw-header h3 {
+      margin: 0;
+      font-size: 1.24rem;
+      font-weight: 800;
+      color: var(--pp-ink);
+    }
+
+    .qa-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .qa-card {
+      background: var(--pp-white);
+      border: 3px solid var(--pp-ink);
+      box-shadow: 4px 4px 0 var(--pp-ink);
+      border-radius: 16px;
+      padding: 0;
+      overflow: hidden;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .qa-card:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 5px 5px 0 var(--pp-ink);
+    }
+
+    .qa-accordion-trigger {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 16px 20px;
+      background: var(--pp-white);
+      border: 0;
+      text-align: left;
+      cursor: pointer;
+      transition: background-color 0.14s ease;
+    }
+
+    .qa-accordion-trigger:hover {
+      background: #FEF9E7;
+    }
+
+    .qa-card.is-open .qa-accordion-trigger {
+      background: var(--pp-yellow);
+      border-bottom: 3px solid var(--pp-ink);
+    }
+
+    .qa-card-q {
+      margin: 0;
+      font-family: 'Outfit', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      font-size: clamp(1.12rem, 2.3vw, 1.38rem);
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      color: var(--pp-ink);
+      line-height: 1.24;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .qa-accordion-icon {
+      flex-shrink: 0;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--pp-yellow);
+      border: 2.5px solid var(--pp-ink);
+      box-shadow: 2px 2px 0 var(--pp-ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 900;
+      line-height: 1;
+      color: var(--pp-ink);
+      transition: transform 0.18s ease, background-color 0.15s ease;
+    }
+
+    .qa-card.is-open .qa-accordion-icon {
+      background: var(--pp-white);
+      transform: rotate(180deg);
+    }
+
+    .qa-card-body {
+      display: none;
+      padding: 18px 22px 20px;
+      background: var(--pp-white);
+    }
+
+    .qa-card.is-open .qa-card-body {
+      display: block;
+    }
+
+    .qa-short-answer {
+      display: block;
+      width: 100%;
+      margin-bottom: 12px;
+      padding: 8px 14px;
+      background: #E0F2FE;
+      border: 2px solid var(--pp-ink);
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--pp-ink);
+      line-height: 1.45;
+    }
+
+    .qa-short-answer.green {
+      background: #DCFCE7;
+    }
+
+    .qa-short-answer.amber {
+      background: #FEF3C7;
+    }
+
+    .qa-red-guardrail-box {
+      margin-top: 12px;
+      padding: 12px 15px;
+      background: #FEE2E2;
+      border: 2.5px solid #DC2626;
+      border-left: 7px solid #DC2626;
+      border-radius: 12px;
+      font-size: 0.91rem;
+      font-weight: 600;
+      color: #7F1D1D;
+      line-height: 1.54;
+    }
+
+    .qa-red-guardrail-box strong {
+      color: #991B1B;
+      font-weight: 800;
+    }
+
+    .qa-card-body p {
+      margin: 0 0 10px;
+      font-size: 0.93rem;
+      font-weight: 500;
+      color: #1E293B;
+    }
+
+    .qa-card-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    .qa-card-body ul,
+    .qa-card-body ol {
+      margin: 6px 0 10px;
+      padding-left: 20px;
+      font-size: 0.91rem;
+      font-weight: 500;
+      color: #1E293B;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .qa-card-body ul:last-child,
+    .qa-card-body ol:last-child {
+      margin-bottom: 0;
+    }
+
+    .filing-steps-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    @media (max-width: 720px) {
+      .filing-steps-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .filing-step-box {
+      background: var(--pp-cream);
+      border: 2.5px solid var(--pp-ink);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .filing-step-box h4 {
+      margin: 0 0 8px;
+      font-size: 1.04rem;
+      font-weight: 800;
+      color: var(--pp-ink);
+    }
+
+    .filing-step-box ol {
+      margin: 0;
+      padding-left: 20px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: #1E293B;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .filing-step-box ol li::marker {
+      font-weight: 800;
+      color: var(--pp-ink);
+    }
+
+    /* Buffalo Jane Table */
+    .buffalo-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 14px 0;
+      border: 2.5px solid var(--pp-ink);
+      border-radius: 12px;
+      box-shadow: 3px 3px 0 var(--pp-ink);
+    }
+
+    .buffalo-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      background: var(--pp-white);
+    }
+
+    .buffalo-table th {
+      background: var(--pp-ink);
+      color: var(--pp-yellow);
+      text-align: left;
+      padding: 10px 14px;
+      font-weight: 800;
+      border-bottom: 2.5px solid var(--pp-ink);
+    }
+
+    .buffalo-table th:first-child {
+      border-right: 2px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .buffalo-table td {
+      padding: 10px 14px;
+      border-bottom: 1.5px solid var(--pp-ink);
+      font-weight: 500;
+      color: var(--pp-ink);
+      vertical-align: top;
+    }
+
+    .buffalo-table td:first-child {
+      border-right: 2px solid var(--pp-ink);
+      width: 56%;
+    }
+
+    .buffalo-table tr:nth-child(even) td {
+      background: var(--pp-cream);
+    }
+
+    .buffalo-table tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .buffalo-takeaway {
+      background: #FEF9C3;
+      border: 2.5px solid var(--pp-ink);
+      border-radius: 12px;
+      padding: 13px 16px;
+      margin-top: 12px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--pp-ink);
+    }
+
+    /* ==========================================================================
+       INTERACTIVE GAME SHOW STAGE: "WHAT IS YOUR PANTRY CONSIDERED?"
+       ========================================================================== */
+    .gameshow-stage {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(180deg, #1E1B4B 0%, #312E81 100%);
+      border: 3px solid var(--pp-ink);
+      box-shadow: 5px 5px 0 var(--pp-ink);
+      border-radius: 18px;
+      padding: 20px;
+      color: var(--pp-white);
+      margin-top: 14px;
+      transition: background 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .gameshow-stage > * {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* 70s Disco Mode Stage Overhaul ("Me & My Cats") */
+    .gameshow-stage.mode-cats {
+      background: linear-gradient(135deg, #4C1D95 0%, #BE185D 34%, #EA580C 68%, #0284C7 100%);
+      background-size: 300% 300%;
+      animation: discoFloorShift 1.4s ease-in-out infinite alternate;
+      box-shadow: 0 0 28px rgba(255, 224, 51, 0.85), 5px 5px 0 var(--pp-ink);
+    }
+
+    @keyframes discoFloorShift {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 100% 50%; }
+    }
+
+    .gs-disco-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      overflow: hidden;
+    }
+
+    .gameshow-stage.mode-cats .gs-disco-overlay {
+      opacity: 1;
+    }
+
+    .gs-disco-ball {
+      position: absolute;
+      top: -6px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 68px;
+      height: 82px;
+      animation: discoBallSwing 1.2s ease-in-out infinite alternate;
+      transform-origin: top center;
+    }
+
+    @keyframes discoBallSwing {
+      0% { transform: translateX(-50%) rotate(-8deg); }
+      100% { transform: translateX(-50%) rotate(8deg); }
+    }
+
+    .gs-disco-beam {
+      position: absolute;
+      top: 42px;
+      left: 50%;
+      width: 340px;
+      height: 360px;
+      transform-origin: top center;
+      opacity: 0.32;
+      mix-blend-mode: screen;
+      animation: discoBeamSweep 1.6s ease-in-out infinite alternate;
+    }
+
+    .gs-disco-beam.b1 {
+      background: conic-gradient(from 150deg at 50% 0%, transparent 0deg, #FFE033 18deg, transparent 36deg, #38BDF8 54deg, transparent 72deg);
+    }
+
+    .gs-disco-beam.b2 {
+      background: conic-gradient(from 165deg at 50% 0%, transparent 0deg, #F472B6 20deg, transparent 40deg, #4ADE80 60deg, transparent 80deg);
+      animation-direction: alternate-reverse;
+    }
+
+    @keyframes discoBeamSweep {
+      0% { transform: translateX(-50%) rotate(-24deg); }
+      100% { transform: translateX(-50%) rotate(24deg); }
+    }
+
+    /* Colorful 70s Disco Dancing Cats Across the Game Show Block */
+    .gs-disco-dancers {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 10px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-around;
+      padding: 0 24px;
+    }
+
+    .gs-disco-dancer {
+      width: 56px;
+      height: auto;
+      filter: drop-shadow(3px 3px 0 #0B1F2E);
+      animation: cat70sGroove 0.55s cubic-bezier(0.36, 0, 0.66, 1) infinite alternate;
+      transform-origin: bottom center;
+    }
+
+    .gs-disco-dancer:nth-child(2) {
+      animation-delay: 0.14s;
+      animation-duration: 0.5s;
+    }
+
+    .gs-disco-dancer:nth-child(3) {
+      animation-delay: 0.28s;
+      animation-duration: 0.6s;
+    }
+
+    .gs-disco-dancer:nth-child(4) {
+      animation-delay: 0.08s;
+      animation-duration: 0.52s;
+    }
+
+    .gs-disco-dancer:nth-child(5) {
+      animation-delay: 0.22s;
+      animation-duration: 0.58s;
+    }
+
+    .gs-disco-dancer .disco-arm-up {
+      transform-origin: 42px 58px;
+      animation: travoltaPoint 0.55s ease-in-out infinite alternate;
+    }
+
+    .gs-disco-dancer:nth-child(even) .disco-arm-up {
+      animation-direction: alternate-reverse;
+    }
+
+    @keyframes cat70sGroove {
+      0% { transform: translateY(0) rotate(-7deg) scaleY(0.96); }
+      50% { transform: translateY(-14px) rotate(0deg) scaleY(1.04); }
+      100% { transform: translateY(-3px) rotate(7deg) scaleY(0.98); }
+    }
+
+    @keyframes travoltaPoint {
+      0% { transform: rotate(-18deg) translateY(3px); }
+      100% { transform: rotate(16deg) translateY(-4px); }
+    }
+
+    @media (max-width: 640px) {
+      .gs-disco-dancers {
+        top: 14px;
+        padding: 0 12px;
+      }
+      .gs-disco-dancer {
+        width: 46px;
+      }
+      .gs-disco-dancer:nth-child(4),
+      .gs-disco-dancer:nth-child(5) {
+        display: none;
+      }
+    }
+
+    .gameshow-marquee {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #0B1F2E;
+      border: 2.5px solid var(--pp-yellow);
+      border-radius: 12px;
+      padding: 10px 16px;
+      margin-bottom: 16px;
+    }
+
+    .gameshow-marquee-title {
+      font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(1.05rem, 2.3vw, 1.32rem);
+      font-weight: 900;
+      color: var(--pp-yellow);
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+    }
+
+    .gameshow-bulbs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .gs-bulb {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--pp-yellow);
+      border: 1.5px solid #0B1F2E;
+      box-shadow: 0 0 8px #FFE033;
+    }
+
+    .gs-bulb.alt {
+      background: #00B4E6;
+      box-shadow: 0 0 8px #00B4E6;
+    }
+
+    .gameshow-stage.is-buzzing .gs-bulb {
+      animation: bulbFlash 0.25s ease-in-out 3;
+    }
+
+    @keyframes bulbFlash {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.4); opacity: 0.45; }
+    }
+
+    .gameshow-top-row {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: 18px;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 720px) {
+      .gameshow-top-row {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .gameshow-host-box {
+        max-width: 180px;
+        margin: 0 auto;
+      }
+    }
+
+    .gameshow-host-box {
+      position: relative;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.1);
+      border: 2.5px solid rgba(255, 224, 51, 0.65);
+      border-radius: 14px;
+      padding: 8px 10px 4px;
+      transition: background 0.3s ease, border-color 0.3s ease;
+    }
+
+    .gameshow-host-box svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .gs-host-cat {
+      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+
+    .gameshow-stage.is-buzzing:not(.mode-business) .gs-host-cat {
+      animation: hostBounce 0.35s ease-in-out 2;
+      transform-origin: 90px 130px;
+    }
+
+    @keyframes hostBounce {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-6px) rotate(-3deg); }
+    }
+
+    /* Host Cat Unique Buzzer Animations */
+    .gs-fx-layer {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    /* 1. JUST ME: Falling Stars in Host Cat Background */
+    .gameshow-stage.mode-solo .gs-fx-solo-stars {
+      opacity: 1;
+    }
+
+    .gameshow-stage.mode-solo .gs-star-fall {
+      animation: starDrop 1.35s ease-in infinite;
+    }
+
+    .gameshow-stage.mode-solo .gs-star-fall.s2 { animation-delay: 0.25s; }
+    .gameshow-stage.mode-solo .gs-star-fall.s3 { animation-delay: 0.52s; }
+    .gameshow-stage.mode-solo .gs-star-fall.s4 { animation-delay: 0.78s; }
+    .gameshow-stage.mode-solo .gs-star-fall.s5 { animation-delay: 1.05s; }
+
+    @keyframes starDrop {
+      0% { transform: translateY(-22px) rotate(0deg) scale(0.7); opacity: 0; }
+      20% { opacity: 1; }
+      85% { opacity: 1; }
+      100% { transform: translateY(108px) rotate(160deg) scale(1.05); opacity: 0; }
+    }
+
+    /* 2. ME & MY CATS: Host Cat Dances Too */
+    .gameshow-stage.mode-cats .gs-host-cat {
+      animation: hostDiscoDance 0.45s ease-in-out infinite alternate;
+      transform-origin: 90px 92px;
+    }
+
+    @keyframes hostDiscoDance {
+      0% { transform: translateY(0) rotate(-6deg); }
+      100% { transform: translateY(-7px) rotate(6deg); }
+    }
+
+    /* 3. ME & MY SPOUSE (OR BFF): Floating Hearts + Co-Host Cat Pops Up */
+    .gameshow-stage.mode-spouse .gs-fx-spouse {
+      opacity: 1;
+    }
+
+    .gameshow-stage.mode-spouse .gs-bff-cat {
+      animation: bffPopIn 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    .gameshow-stage.mode-spouse .gs-heart-float {
+      animation: heartRise 1.4s ease-out infinite;
+    }
+
+    .gameshow-stage.mode-spouse .gs-heart-float.h2 { animation-delay: 0.35s; }
+    .gameshow-stage.mode-spouse .gs-heart-float.h3 { animation-delay: 0.7s; }
+
+    @keyframes bffPopIn {
+      0% { transform: translateY(28px); }
+      100% { transform: translateY(0); }
+    }
+
+    @keyframes heartRise {
+      0% { transform: translateY(8px) scale(0.7); opacity: 0; }
+      25% { opacity: 1; }
+      100% { transform: translateY(-34px) scale(1.15); opacity: 0; }
+    }
+
+    /* 4. MY NEIGHBORHOOD GROUP: Confetti Shower + Cheering Paws */
+    .gameshow-stage.mode-neighbors .gs-fx-neighbors {
+      opacity: 1;
+    }
+
+    .gameshow-stage.mode-neighbors .gs-confetti {
+      animation: confettiRain 1.25s linear infinite;
+    }
+
+    .gameshow-stage.mode-neighbors .gs-confetti.c2 { animation-delay: 0.3s; }
+    .gameshow-stage.mode-neighbors .gs-confetti.c3 { animation-delay: 0.6s; }
+    .gameshow-stage.mode-neighbors .gs-confetti.c4 { animation-delay: 0.9s; }
+
+    @keyframes confettiRain {
+      0% { transform: translateY(-18px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(115px) rotate(260deg); opacity: 0; }
+    }
+
+    /* 4. MY NEIGHBORHOOD GROUP: Marshmallow Peeps Pile Up Covering Host Cat */
+    .gameshow-stage.mode-neighbors .gs-fx-peeps-pile {
+      opacity: 1;
+    }
+
+    .gameshow-stage.mode-neighbors .gs-peep-drop {
+      animation: peepPileDrop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    .gameshow-stage.mode-neighbors .gs-peep-drop.p2 { animation-delay: 0.06s; }
+    .gameshow-stage.mode-neighbors .gs-peep-drop.p3 { animation-delay: 0.12s; }
+    .gameshow-stage.mode-neighbors .gs-peep-drop.p4 { animation-delay: 0.18s; }
+    .gameshow-stage.mode-neighbors .gs-peep-drop.p5 { animation-delay: 0.24s; }
+    .gameshow-stage.mode-neighbors .gs-peep-drop.p6 { animation-delay: 0.30s; }
+    .gameshow-stage.mode-neighbors .gs-peep-drop.p7 { animation-delay: 0.36s; }
+    .gameshow-stage.mode-neighbors .gs-peep-drop.p8 { animation-delay: 0.42s; }
+    .gameshow-stage.mode-neighbors .gs-peep-drop.p9 { animation-delay: 0.48s; }
+
+    @keyframes peepPileDrop {
+      0% { transform: translateY(-95px) scale(0.85); opacity: 0; }
+      70% { opacity: 1; }
+      100% { transform: translateY(0) scale(1); opacity: 1; }
+    }
+
+    /* 5. MY OWN 501(c)(3): Emoji Smiley Faces Falling Behind Host Cat */
+    .gameshow-stage.mode-my501 .gs-fx-smileys {
+      opacity: 1;
+    }
+
+    .gameshow-stage.mode-my501 .gs-smiley-fall {
+      animation: smileyDrop 1.45s ease-in infinite;
+    }
+
+    .gameshow-stage.mode-my501 .gs-smiley-fall.sm2 { animation-delay: 0.28s; }
+    .gameshow-stage.mode-my501 .gs-smiley-fall.sm3 { animation-delay: 0.56s; }
+    .gameshow-stage.mode-my501 .gs-smiley-fall.sm4 { animation-delay: 0.84s; }
+    .gameshow-stage.mode-my501 .gs-smiley-fall.sm5 { animation-delay: 1.12s; }
+
+    @keyframes smileyDrop {
+      0% { transform: translateY(-26px) rotate(-12deg) scale(0.8); opacity: 0; }
+      20% { opacity: 1; }
+      85% { opacity: 1; }
+      100% { transform: translateY(112px) rotate(14deg) scale(1.05); opacity: 0; }
+    }
+
+    /* 6. MY CHURCH OR NONPROFIT: Stained Glass Window Backdrop */
+    .gameshow-stage.mode-church .gs-fx-stained-glass {
+      opacity: 1;
+    }
+
+    .gameshow-stage.mode-church .gs-stained-glow {
+      animation: stainedGlassShimmer 2.4s ease-in-out infinite alternate;
+    }
+
+    @keyframes stainedGlassShimmer {
+      0% { filter: brightness(0.96) saturate(1); }
+      100% { filter: brightness(1.16) saturate(1.22); }
+    }
+
+    /* 7. MY BUSINESS: Business Register Pops Up With WELCOME Sign + Host Cat Slides Over */
+    .gameshow-stage.mode-business .gs-host-cat {
+      transform: translateX(34px);
+    }
+
+    .gameshow-stage.mode-business .gs-fx-business {
+      opacity: 1;
+    }
+
+    .gameshow-stage.mode-business .gs-biz-register {
+      animation: registerPopUp 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    .gameshow-stage.mode-business .gs-welcome-flag {
+      animation: welcomeFlagPop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) 0.18s backwards;
+    }
+
+    @keyframes registerPopUp {
+      0% { transform: translateY(42px) scale(0.8); opacity: 0; }
+      100% { transform: translateY(0) scale(1); opacity: 1; }
+    }
+
+    @keyframes welcomeFlagPop {
+      0% { transform: translateY(18px) scale(0.6); opacity: 0; }
+      100% { transform: translateY(0) scale(1); opacity: 1; }
+    }
+
+    .gameshow-prompt-label {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #BAE6FD;
+      margin-bottom: 8px;
+    }
+
+    .gameshow-buzzer-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+
+    @media (max-width: 720px) {
+      .gameshow-buzzer-grid {
+        justify-content: center;
+      }
+    }
+
+    .gs-buzzer-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 10px 15px;
+      background: linear-gradient(180deg, #FFFFFF 0%, #F1F5F9 100%);
+      color: var(--pp-ink);
+      border: 3px solid var(--pp-ink);
+      border-bottom-width: 6px;
+      border-radius: 14px;
+      box-shadow: 0 3px 0 #0B1F2E;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.08s ease, background 0.12s ease, border-bottom-width 0.08s ease, box-shadow 0.08s ease;
+    }
+
+    .gs-buzzer-dome {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #FCA5A5 0%, #EF4444 45%, #B91C1C 100%);
+      border: 2.5px solid #0B1F2E;
+      box-shadow: 0 2px 0 #0B1F2E;
+      flex-shrink: 0;
+      transition: transform 0.08s ease, background 0.12s ease, box-shadow 0.08s ease;
+    }
+
+    .gs-buzzer-btn:hover {
+      background: linear-gradient(180deg, #FEF9C3 0%, #FEF08A 100%);
+      transform: translateY(-1px);
+    }
+
+    .gs-buzzer-btn.is-selected {
+      background: linear-gradient(180deg, #FFE033 0%, #FACC15 100%);
+      border-bottom-width: 3px;
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #0B1F2E;
+    }
+
+    .gs-buzzer-btn.is-selected .gs-buzzer-dome {
+      background: radial-gradient(circle at 35% 30%, #86EFAC 0%, #22C55E 45%, #15803D 100%);
+      box-shadow: 0 0 8px #22C55E;
+      transform: scale(0.92);
+    }
+
+    .gameshow-answer-board {
+      background: var(--pp-cream);
+      color: var(--pp-ink);
+      border: 3px solid var(--pp-ink);
+      box-shadow: 4px 4px 0 #0B1F2E;
+      border-radius: 14px;
+      padding: 18px 20px;
+    }
+
+    .gs-board-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      border-bottom: 2.5px dashed var(--pp-ink);
+    }
+
+    .gs-contestant-quote {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--pp-muted);
+      font-style: italic;
+    }
+
+    .gs-status-badge {
+      padding: 4px 12px;
+      background: var(--pp-cyan);
+      color: var(--pp-ink);
+      border: 2px solid var(--pp-ink);
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 800;
+    }
+
+    .gs-status-badge.is-group {
+      background: #BBF7D0;
+    }
+
+    .gs-status-badge.is-org {
+      background: #DDD6FE;
+    }
+
+    .gs-status-badge.is-biz {
+      background: #FED7AA;
+    }
+
+    .gs-facts-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    @media (max-width: 640px) {
+      .gs-facts-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .gs-fact-tile {
+      background: var(--pp-white);
+      border: 2px solid var(--pp-ink);
+      border-radius: 10px;
+      padding: 11px 13px;
+    }
+
+    .gs-fact-tile strong {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #0369A1;
+      margin-bottom: 3px;
+    }
+
+    .gs-fact-tile span {
+      display: block;
+      font-size: 0.87rem;
+      font-weight: 500;
+      color: var(--pp-ink);
+      line-height: 1.48;
+    }
+
+    /* Official Resources Grid */
+    .resources-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+    }
+
+    .resource-link-card {
+      background: var(--pp-white);
+      border: 3px solid var(--pp-ink);
+      box-shadow: 4px 4px 0 var(--pp-ink);
+      border-radius: 14px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .resource-link-card h4 {
+      margin: 0 0 4px;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--pp-ink);
+    }
+
+    .resource-link-card p {
+      margin: 0;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--pp-muted);
+    }
+
+    .resource-ext-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 14px;
+      background: var(--pp-yellow);
+      color: var(--pp-ink);
+      border: 2.5px solid var(--pp-ink);
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      text-decoration: none;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .resource-ext-btn:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 3px 3px 0 var(--pp-ink);
+    }
+
+    /* Footer & Top Button */
+    .pp-sub-footer {
+      margin-top: 38px;
+      background: var(--pp-white);
+      color: var(--pp-ink);
+      border-top: 3px solid var(--pp-ink);
+      padding: 18px 16px;
+      text-align: center;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .pp-sub-footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 14px 22px;
+      margin-bottom: 6px;
+    }
+
+    .pp-sub-footer-links a {
+      color: var(--pp-ink);
+      text-decoration: none;
+      font-weight: 800;
+    }
+
+    .pp-sub-footer-links a:hover {
+      text-decoration: underline;
+    }
+
+    .pp-sub-top-btn {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 850;
+      background: var(--pp-yellow);
+      color: var(--pp-ink);
+      border: 3px solid var(--pp-ink);
+      box-shadow: 4px 4px 0 var(--pp-ink);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    @media (max-width: 760px) {
+      .pp-sub-inner {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        padding: 10px 12px;
+        gap: 8px;
+      }
+
+      .pp-sub-center {
+        order: -1;
+        width: 100%;
+        justify-content: center;
+        padding-bottom: 4px;
+      }
+
+      .pp-social-pill span {
+        display: none;
+      }
+
+      .qa-hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 20px 18px;
+      }
+
+      .qa-hero-art {
+        width: 100%;
+        max-width: 340px;
+      }
+    }
+
+    @media print {
+      .qa-card-body {
+        display: block !important;
+      }
+      .qa-accordion-icon,
+      .qa-expand-all-btn {
+        display: none !important;
+      }
+    }
+  </style>
+  <script defer src="../nav.js?v=20261130-1"></script>
+</head>
+<body id="top">
+  <!-- Shared Sticky Header -->
+  <header class="pp-sub-header">
+    <div class="pp-sub-inner">
+      <div class="pp-sub-left">
+        <button type="button" class="pp-back-btn" id="ppBackBtn" data-pp-back aria-label="Go back to previous page">← Back</button>
+        <div class="pp-nav-dropdown">
+          <button type="button" class="pp-menu-toggle" id="ppMenuToggle" aria-expanded="false" aria-controls="ppDropdownList">
+            <span aria-hidden="true">☰</span>
+            <span>All Pages</span>
+            <span class="pp-menu-caret" aria-hidden="true">▼</span>
+          </button>
+          <nav class="pp-dropdown-list" id="ppDropdownList" aria-label="Pantry Peeps Pages">
+            <a class="pp-dropdown-rect-feature is-active" href="https://pantrypeeps.org/steward-qa/">Starting a Pantry? Q&amp;A, Laws &amp; Protections</a>
+            <a class="pp-dropdown-link" href="https://pantrypeeps.org/deals/"><span>Deals</span></a>
+            <a class="pp-dropdown-link" href="https://pantrypeeps.org/map/"><span>Pantry Map</span></a>
+            <a class="pp-dropdown-link" href="https://pantrypeeps.org/how-to-give/"><span>How to Give</span></a>
+            <a class="pp-dropdown-link" href="https://pantrypeeps.org/recipes/"><span>Recipes</span></a>
+            <a class="pp-dropdown-link" href="https://pantrypeeps.org/playbook/"><span>The Pantry Playbook</span></a>
+            <a class="pp-dropdown-link" href="https://pantrypeeps.org/storefront/"><span>Storefront</span></a>
+            <a class="pp-dropdown-link" href="https://pantrypeeps.org/resources/"><span>Community Resources</span></a>
+            <a class="pp-dropdown-link" href="https://pantrypeeps.org/food-insecurity/"><span>Understanding Food Insecurity</span></a>
+            <a class="pp-dropdown-link" href="https://pantrypeeps.org/builds/"><span>Pantry Builds</span></a>
+            <a class="pp-dropdown-link" href="https://pantrypeeps.org/stories/"><span>Steward Stories</span></a>
+          </nav>
+        </div>
+      </div>
+
+      <div class="pp-sub-center">
+        <a class="pp-brand-link" href="https://pantrypeeps.org/">Pantry Peeps</a>
+      </div>
+
+      <div class="pp-sub-right">
+        <div class="pp-sub-socials">
+          <a class="pp-social-pill yt" href="https://www.youtube.com/@PantryPeeps" target="_blank" rel="noopener noreferrer" aria-label="YouTube @PantryPeeps">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"></path>
+            </svg>
+            <span>@PantryPeeps</span>
+          </a>
+          <a class="pp-social-pill fb" href="https://www.facebook.com/profile.php?id=100069055890254" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M22.675 0H1.325C.593 0 0 .593 0 1.325v21.351C0 23.407.593 24 1.325 24H12.82v-9.294H9.692v-3.622h3.128V8.413c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12V24h6.116c.73 0 1.323-.593 1.323-1.325V1.325C24 .593 23.407 0 22.675 0z"></path>
+            </svg>
+            <span>Facebook</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="qa-page">
+    <!-- ===================================================================
+         HERO BANNER + MINI JEOPARDY CAT STUDIO
+         =================================================================== -->
+    <section class="qa-hero">
+      <div class="qa-hero-copy">
+        <span class="qa-hero-kicker">Steward Q&amp;A &bull; Plain-English Guide</span>
+        <h1 class="qa-hero-title">Thinking About Starting a Pantry?</h1>
+        <p class="qa-hero-desc">
+          Starting a Little Free Pantry raises plenty of practical questions. Click any question below to open its plain-English answer—so you can read just what you need without scrolling through walls of text.
+        </p>
+      </div>
+
+      <!-- Interactive Mini Jeopardy Cat Stage -->
+      <div class="qa-hero-art" id="qaHeroJeopardyEgg" role="button" tabindex="0" aria-label="Mini Jeopardy game board with categories Cats Rule, 9 Lives, and Cat Tales hosted by Alec Cat with three contestant cats at podiums. Click to open Cats Rule for 1000 and reveal the question: Who is Tabby?">
+        <svg viewBox="0 0 370 218" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <clipPath id="jpHeroStageClip">
+              <rect x="2" y="2" width="366" height="214" rx="14"></rect>
+            </clipPath>
+          </defs>
+
+          <g clip-path="url(#jpHeroStageClip)">
+            <!-- Studio Backdrop -->
+            <rect x="2" y="2" width="366" height="214" rx="14" fill="#1E1B4B"></rect>
+            <rect x="2" y="168" width="366" height="48" fill="#0B1F2E"></rect>
+            <line x1="2" y1="168" x2="368" y2="168" stroke="#00B4E6" stroke-width="2.5"></line>
+
+            <!-- MINI JEOPARDY 3-CATEGORY BOARD -->
+            <g class="jp-board">
+              <rect x="78" y="8" width="214" height="126" rx="8" fill="#0B1F2E" stroke="#FFE033" stroke-width="2.6"></rect>
+
+              <!-- Column Headers -->
+              <rect x="83" y="13" width="66" height="22" rx="3" fill="#1D4ED8" stroke="#0B1F2E" stroke-width="1.5"></rect>
+              <text x="116" y="27" text-anchor="middle" font-family="'Outfit', 'Plus Jakarta Sans', sans-serif" font-size="8.2" font-weight="900" fill="#FFFFFF">CATS RULE</text>
+
+              <rect x="152" y="13" width="66" height="22" rx="3" fill="#1D4ED8" stroke="#0B1F2E" stroke-width="1.5"></rect>
+              <text x="185" y="27" text-anchor="middle" font-family="'Outfit', 'Plus Jakarta Sans', sans-serif" font-size="8.5" font-weight="900" fill="#FFFFFF">9 LIVES</text>
+
+              <rect x="221" y="13" width="66" height="22" rx="3" fill="#1D4ED8" stroke="#0B1F2E" stroke-width="1.5"></rect>
+              <text x="254" y="27" text-anchor="middle" font-family="'Outfit', 'Plus Jakarta Sans', sans-serif" font-size="8.2" font-weight="900" fill="#FFFFFF">CAT TALES</text>
+
+              <!-- Row 1: $200 -->
+              <rect x="83" y="38" width="66" height="16" rx="2" fill="#2563EB"></rect>
+              <text x="116" y="49.5" text-anchor="middle" font-family="'Outfit', sans-serif" font-size="9.5" font-weight="900" fill="#FFE033">$200</text>
+              <rect x="152" y="38" width="66" height="16" rx="2" fill="#2563EB"></rect>
+              <text x="185" y="49.5" text-anchor="middle" font-family="'Outfit', sans-serif" font-size="9.5" font-weight="900" fill="#FFE033">$200</text>
+              <rect class="jp-cell-tales200" x="221" y="38" width="66" height="16" rx="2" fill="#2563EB"></rect>
+              <text x="254" y="49.5" text-anchor="middle" font-family="'Outfit', sans-serif" font-size="9.5" font-weight="900" fill="#FFE033">$200</text>
+
+              <!-- Row 2: $400 -->
+              <rect x="83" y="57" width="66" height="16" rx="2" fill="#2563EB"></rect>
+              <text x="116" y="68.5" text-anchor="middle" font-family="'Outfit', sans-serif" font-size="9.5" font-weight="900" fill="#FFE033">$400</text>
+              <rect x="152" y="57" width="66" height="16" rx="2" fill="#2563EB"></rect>
+              <text x="185" y="68.5" text-anchor="middle" font-family="'Outfit', sans-serif" font-size="9.5" font-weight="900" fill="#FFE033">$400</text>
+              <rect x="221" y="57" width="66" height="16" rx="2" fill="#2563EB"></rect>
+              <text x="254" y="68.5" text-anchor="middle" font-family="'Outfit', sans-serif" font-size="9.5" font-weight="900" fill="#FFE033">$400</text>
+
+              <!-- Row 3: $600 -->
+              <rect x="83" y="76" width="66" height="16" rx="2" fill="#2563EB"></rect>
+              <text x="116" y="87.5" text-anchor="middle" font-family="'Outfit', sans-serif" font-size="9.5" font-weight="900" fill="#FFE033">$600</text>
+              <rect x="152" y="76" width="66" height="16" rx="2" fill="#2563EB"></rect>
+              <text x="185" y="87.5" text-anchor="middle" font-family="'Outfit', sans-serif" font-size="9.5" font-weight="900" fill="#FFE033">$600</text>
+              <rect x="221" y="76" width="66" height="16" rx="2" fill="#2563EB"></rect>
+              <text x="254" y="87.5" text-anchor="middle" font-family="'Outfit', sans-serif" font-size="9.5" font-weight="900" fill="#FFE033">$600</text>
+
+              <!-- Row 4: $800 -->
+              <rect x="83" y="95" width="66" height="16" rx="2" fill="#2563EB"></rect>
+              <text x="116" y="106.5" text-anchor="middle" font-family="'Outfit', sans-serif" font-size="9.5" font-weight="900" fill="#FFE033">$800</text>
+              <rect x="152" y="95" width="66" height="16" rx="2" fill="#2563EB"></rect>
+              <text x="185" y="106.5" text-anchor="middle" font-family="'Outfit', sans-serif" font-size="9.5" font-weight="900" fill="#FFE033">$800</text>
+              <rect x="221" y="95" width="66" height="16" rx="2" fill="#2563EB"></rect>
+              <text x="254" y="106.5" text-anchor="middle" font-family="'Outfit', sans-serif" font-size="9.5" font-weight="900" fill="#FFE033">$800</text>
+
+              <!-- Row 5: $1000 (CATS RULE $1000 Highlight Cell) -->
+              <rect class="jp-cell-1000" x="83" y="114" width="66" height="16" rx="2" fill="#2563EB"></rect>
+              <text x="116" y="125.5" text-anchor="middle" font-family="'Outfit', sans-serif" font-size="9.5" font-weight="900" fill="#FFE033">$1000</text>
+              <rect x="152" y="114" width="66" height="16" rx="2" fill="#2563EB"></rect>
+              <text x="185" y="125.5" text-anchor="middle" font-family="'Outfit', sans-serif" font-size="9.5" font-weight="900" fill="#FFE033">$1000</text>
+              <rect x="221" y="114" width="66" height="16" rx="2" fill="#2563EB"></rect>
+              <text x="254" y="125.5" text-anchor="middle" font-family="'Outfit', sans-serif" font-size="9.5" font-weight="900" fill="#FFE033">$1000</text>
+            </g>
+
+            <!-- HOST CAT LOOKING LIKE ALEC (LEFT LECTERN) -->
+            <g class="jp-alec-host">
+              <!-- Suit Shoulders & Tie -->
+              <path d="M16 164 C16 144 66 144 66 164 Z" fill="#1E293B" stroke="#0B1F2E" stroke-width="2.4"></path>
+              <polygon points="36,148 46,148 41,164" fill="#FFFFFF"></polygon>
+              <polygon points="39,149 43,149 44,163 41,166 38,163" fill="#DC2626"></polygon>
+
+              <!-- Cat Ears & Head -->
+              <polygon points="21,116 23,97 34,109" fill="#CBD5E1" stroke="#0B1F2E" stroke-width="2.4" stroke-linejoin="round"></polygon>
+              <polygon points="48,109 59,97 61,116" fill="#CBD5E1" stroke="#0B1F2E" stroke-width="2.4" stroke-linejoin="round"></polygon>
+              <ellipse cx="41" cy="126" rx="21" ry="17" fill="#E2E8F0" stroke="#0B1F2E" stroke-width="2.4"></ellipse>
+
+              <!-- Alec Silver-Grey Swooped Hair -->
+              <path d="M22 115 C24 103 44 101 58 111 C53 107 40 107 28 114 Z" fill="#94A3B8" stroke="#0B1F2E" stroke-width="1.6" stroke-linejoin="round"></path>
+
+              <!-- Eyes & Alec Mustache -->
+              <circle cx="34" cy="123" r="2.7" fill="#0B1F2E"></circle>
+              <circle cx="48" cy="123" r="2.7" fill="#0B1F2E"></circle>
+              <circle cx="33.2" cy="122" r="0.9" fill="#FFFFFF"></circle>
+              <circle cx="47.2" cy="122" r="0.9" fill="#FFFFFF"></circle>
+              <polygon points="41,127 38.5,129.5 43.5,129.5" fill="#FB7185"></polygon>
+              <!-- Signature Alec Mustache -->
+              <path d="M31 133 Q41 128 51 133 Q46 136 41 133.5 Q36 136 31 133 Z" fill="#64748B" stroke="#0B1F2E" stroke-width="1.4" stroke-linejoin="round"></path>
+
+              <!-- Clue Card Held in Paw -->
+              <rect x="56" y="136" width="14" height="18" rx="2" transform="rotate(-12 56 136)" fill="#00B4E6" stroke="#0B1F2E" stroke-width="1.8"></rect>
+              <circle cx="58" cy="147" r="4.5" fill="#FFFDF7" stroke="#0B1F2E" stroke-width="1.8"></circle>
+
+              <!-- Alec Host Lectern -->
+              <polygon points="12,162 70,162 65,212 17,212" fill="#0369A1" stroke="#0B1F2E" stroke-width="2.5" stroke-linejoin="round"></polygon>
+              <rect x="9" y="157" width="64" height="7" rx="3" fill="#FFE033" stroke="#0B1F2E" stroke-width="2"></rect>
+              <text x="41" y="188" text-anchor="middle" font-family="'Outfit', sans-serif" font-size="9.5" font-weight="900" fill="#FFE033">ALEC CAT</text>
+            </g>
+
+            <!-- 3 CONTESTANT CATS AT PODIUMS (ALREADY IN FRAME) -->
+            <g class="jp-contestants-group">
+              <!-- Contestant 1: Orange Tabby Cat -->
+              <g>
+                <polygon points="106,126 108,111 117,121" fill="#F97316" stroke="#0B1F2E" stroke-width="2"></polygon>
+                <polygon points="127,121 136,111 138,126" fill="#F97316" stroke="#0B1F2E" stroke-width="2"></polygon>
+                <ellipse cx="122" cy="134" rx="16" ry="13" fill="#F97316" stroke="#0B1F2E" stroke-width="2.2"></ellipse>
+                <circle cx="116.5" cy="132" r="2.2" fill="#0B1F2E"></circle>
+                <circle cx="127.5" cy="132" r="2.2" fill="#0B1F2E"></circle>
+                <polygon points="122,135.5 120,137.5 124,137.5" fill="#FB7185"></polygon>
+                <!-- Podium 1 -->
+                <rect x="96" y="148" width="52" height="64" rx="4" fill="#1D4ED8" stroke="#0B1F2E" stroke-width="2.3"></rect>
+                <rect x="93" y="144" width="58" height="6" rx="2.5" fill="#00B4E6" stroke="#0B1F2E" stroke-width="1.8"></rect>
+                <rect x="103" y="158" width="38" height="15" rx="3" fill="#0B1F2E" stroke="#FFE033" stroke-width="1.4"></rect>
+                <text x="122" y="168.5" text-anchor="middle" font-family="'Outfit', sans-serif" font-size="8.5" font-weight="900" fill="#FFE033">$1,200</text>
+              </g>
+
+              <!-- Contestant 2: Tuxedo Cat (Buzzed In!) -->
+              <g>
+                <polygon points="184,126 186,111 195,121" fill="#1E293B" stroke="#0B1F2E" stroke-width="2"></polygon>
+                <polygon points="205,121 214,111 216,126" fill="#1E293B" stroke="#0B1F2E" stroke-width="2"></polygon>
+                <ellipse cx="200" cy="134" rx="16" ry="13" fill="#1E293B" stroke="#0B1F2E" stroke-width="2.2"></ellipse>
+                <path d="M191 139 Q200 132 209 139 Q207 145 200 145 Q193 145 191 139 Z" fill="#FFFFFF"></path>
+                <circle cx="194.5" cy="132" r="2.2" fill="#FFE033"></circle>
+                <circle cx="205.5" cy="132" r="2.2" fill="#FFE033"></circle>
+                <polygon points="200,135.5 198,137.5 202,137.5" fill="#FB7185"></polygon>
+                <!-- Podium 2 (Glowing Yellow Winner Trim) -->
+                <rect x="174" y="148" width="52" height="64" rx="4" fill="#1D4ED8" stroke="#0B1F2E" stroke-width="2.3"></rect>
+                <rect x="171" y="144" width="58" height="6" rx="2.5" fill="#FFE033" stroke="#0B1F2E" stroke-width="1.8"></rect>
+                <rect x="181" y="158" width="38" height="15" rx="3" fill="#0B1F2E" stroke="#FFE033" stroke-width="1.4"></rect>
+                <text x="200" y="168.5" text-anchor="middle" font-family="'Outfit', sans-serif" font-size="8.5" font-weight="900" fill="#4ADE80">$2,400</text>
+              </g>
+
+              <!-- Contestant 3: Calico Cat -->
+              <g>
+                <polygon points="262,126 264,111 273,121" fill="#F97316" stroke="#0B1F2E" stroke-width="2"></polygon>
+                <polygon points="283,121 292,111 294,126" fill="#334155" stroke="#0B1F2E" stroke-width="2"></polygon>
+                <ellipse cx="278" cy="134" rx="16" ry="13" fill="#FEF3C7" stroke="#0B1F2E" stroke-width="2.2"></ellipse>
+                <path d="M264 129 Q270 124 273 132 Q267 135 264 129 Z" fill="#F97316"></path>
+                <circle cx="272.5" cy="132" r="2.2" fill="#0B1F2E"></circle>
+                <circle cx="283.5" cy="132" r="2.2" fill="#0B1F2E"></circle>
+                <polygon points="278,135.5 276,137.5 280,137.5" fill="#FB7185"></polygon>
+                <!-- Podium 3 -->
+                <rect x="252" y="148" width="52" height="64" rx="4" fill="#1D4ED8" stroke="#0B1F2E" stroke-width="2.3"></rect>
+                <rect x="249" y="144" width="58" height="6" rx="2.5" fill="#00B4E6" stroke="#0B1F2E" stroke-width="1.8"></rect>
+                <rect x="259" y="158" width="38" height="15" rx="3" fill="#0B1F2E" stroke="#FFE033" stroke-width="1.4"></rect>
+                <text x="278" y="168.5" text-anchor="middle" font-family="'Outfit', sans-serif" font-size="8.5" font-weight="900" fill="#FFE033">$800</text>
+              </g>
+            </g>
+
+            <!-- ZOOMED-IN CLUE & QUESTION-FORM ANSWER CARD -->
+            <g class="jp-clue-card">
+              <rect x="74" y="12" width="222" height="122" rx="12" fill="#1D4ED8" stroke="#FFE033" stroke-width="3.5"></rect>
+              <rect x="86" y="20" width="198" height="20" rx="5" fill="#0B1F2E"></rect>
+              <text id="jpClueHeader" x="185" y="33.5" text-anchor="middle" font-family="'Outfit', sans-serif" font-size="10.5" font-weight="900" fill="#FFE033" letter-spacing="0.04em">CATS RULE &bull; $1,000</text>
+
+              <text id="jpClueLine1" x="185" y="56" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="9.5" font-weight="700" fill="#DBEAFE">Abe Lincoln's calico cat, the first</text>
+              <text id="jpClueLine2" x="185" y="69" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="9.5" font-weight="700" fill="#DBEAFE">feline to dine at the White House:</text>
+
+              <rect x="86" y="80" width="198" height="44" rx="8" fill="#FFE033" stroke="#0B1F2E" stroke-width="2.4"></rect>
+              <text x="185" y="96" text-anchor="middle" font-family="'Outfit', sans-serif" font-size="8.5" font-weight="900" fill="#0369A1" letter-spacing="0.05em">CONTESTANT RESPONSE:</text>
+              <text id="jpClueQuestion" x="185" y="115" text-anchor="middle" font-family="'Outfit', sans-serif" font-size="15" font-weight="900" fill="#0B1F2E">Who is Tabby?</text>
+            </g>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         JUMP TO: SECTION PILL NAVIGATION + EXPAND/COLLAPSE ALL
+         =================================================================== -->
+    <nav class="qa-nav-cluster" aria-label="Steward Q&amp;A Navigation">
+      <div class="qa-pill-row">
+        <span class="qa-jump-label">JUMP TO:</span>
+        <button type="button" class="qa-pill-btn" data-jump-target="section-starting-lfp">1. Starting an LFP</button>
+        <button type="button" class="qa-pill-btn" data-jump-target="section-legal-protections">2. Legal Protections</button>
+        <button type="button" class="qa-pill-btn" data-jump-target="section-protecting-yourself">3. Protecting Yourself</button>
+        <button type="button" class="qa-pill-btn" data-jump-target="section-helpful-resources">4. Helpful Resources</button>
+      </div>
+    </nav>
+
+    <!-- ===================================================================
+         CLEAR DEFINITION OF "PANTRY STEWARD"
+         =================================================================== -->
+    <section class="steward-def-card" aria-labelledby="stewardDefHeading">
+      <span class="steward-def-kicker">Plain-English Definition</span>
+      <h2 id="stewardDefHeading">What Is a "Pantry Steward"?</h2>
+      <p>
+        A <strong>pantry steward</strong> is simply the person, or small group of neighbors, who cares for a Little Free Pantry. Being a steward means keeping an eye on the box, wiping down shelves, checking expiration dates, clearing out damaged items, and helping keep the space safe, welcoming, and stocked for your community. <strong>You do not need a special title, a government license, or a nonprofit organization to be a steward.</strong> If you start or look after a pantry, that's you!
+      </p>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 1: STARTING A LITTLE FREE PANTRY
+         =================================================================== -->
+    <section class="qa-section" id="section-starting-lfp" aria-labelledby="sec1Heading">
+      <div class="qa-section-banner theme-mint">
+        <span class="qa-section-num">Part 1 of 4</span>
+        <h2 id="sec1Heading">Starting a Little Free Pantry</h2>
+        <p>Click any question below to open its answer on legality, nonprofit status, and everyday choices.</p>
+        <p style="margin-top: 10px; color: #B91C1C; font-weight: 800;">
+          The vast majority of LFPs are run by a person that decided to help. Don't let the following info scare you out of doing it. It's just important to be as well informed as you want to be while still following your passion project. These are my personal opinions and research, not legal advice, and they are not meant to replace talking with a lawyer, government official, or other licensed professional about your specific setup.
+        </p>
+        <div class="qa-observation-blue-box" role="note">
+          <strong>What I've seen happen:</strong> In the real world, plenty of people start a pantry on their own property with an <em>"ask for forgiveness rather than permission"</em> mindset and only look into details if a question ever comes up. Meanwhile, people placing a pantry on a business lot, church grounds, or public park usually end up getting permission upfront, since structures put on someone else's property without an okay often get removed.
+        </div>
+      </div>
+
+      <div class="qa-stack">
+        <!-- Q1.1 -->
+        <article class="qa-card">
+          <button type="button" class="qa-accordion-trigger" aria-expanded="false">
+            <h3 class="qa-card-q">Is it legal to start a Little Free Pantry?</h3>
+            <span class="qa-accordion-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="qa-card-body">
+            <span class="qa-short-answer green">Short Answer: Yes. Sharing free, shelf-stable food with neighbors is legal across the United States.</span>
+            <p>
+              There is no federal or state law banning neighbors from placing a free food box on private property or sharing prepackaged, shelf-stable groceries with their community. Where local rules come into play is <strong>placement and property permission</strong>, not the act of sharing food itself:
+            </p>
+            <ul>
+              <li><strong>On your own residential property:</strong> Generally allowed, though it is smart to check local municipal setback rules (keeping the box out of the public sidewalk right-of-way) and any neighborhood HOA rules.</li>
+              <li><strong>On someone else's property (business, church, school, or park):</strong> You must have permission from the property owner, landlord, or city/town parks department before installing the pantry.</li>
+              <li><strong>Food safety basics:</strong> Stick to commercially packaged, unopened, shelf-stable foods and hygiene items rather than home-cooked meals or temperature-sensitive perishables, which can trigger local health-department permitting rules.</li>
+            </ul>
+            <div class="qa-red-guardrail-box" role="note">
+              <strong>⚠️ Food Safety Guardrails (Even If Your LFP Includes a Fridge):</strong> Even if your Little Free Pantry setup includes a refrigerator, steering clear of home-cooked or previously prepared meals is one of the easiest ways to maintain simple guardrails that protect both you and your neighbors. Homemade dishes come with real unknowns—hidden food allergens, cross-contamination (even from household pets), no way to verify how long ago a meal was cooked or how it was stored, and potential local health-department rules. While some established 501(c)(3) organizations have formal systems and approvals to accept individually packaged prepared meals, sticking to commercially sealed, unopened items keeps things straightforward when you are starting out on your own. If you ever want to expand beyond prepackaged goods, check with your local health department or a legal professional first so you can decide what guardrails you are comfortable setting.
+            </div>
+          </div>
+        </article>
+
+        <!-- Q1.2 -->
+        <article class="qa-card">
+          <button type="button" class="qa-accordion-trigger" aria-expanded="false">
+            <h3 class="qa-card-q">Do I need to form a nonprofit or partner with an existing organization?</h3>
+            <span class="qa-accordion-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="qa-card-body">
+            <span class="qa-short-answer">Short Answer: No. Most Little Free Pantries are started and run by independent neighbors.</span>
+            <p>
+              You do <strong>not</strong> need to incorporate a nonprofit, hire a lawyer, or attach your pantry to a church or charity to get started. Thousands of grassroots pantries operate independently on porches, front lawns, and outside local businesses.
+            </p>
+            <p>
+              However, forming a nonprofit or partnering with an existing organization does change two practical things: <strong>whether donors can claim a tax deduction</strong> for cash/goods they give you, and <strong>which layer of legal and insurance protection applies</strong> to your setup.
+            </p>
+          </div>
+        </article>
+
+        <!-- Q1.3: BUFFALO JANE EXAMPLE TABLE + INTERACTIVE GAME SHOW CAT -->
+        <article class="qa-card" id="buffalo-jane-example">
+          <button type="button" class="qa-accordion-trigger" aria-expanded="false">
+            <h3 class="qa-card-q">What makes a Little Free Pantry a nonprofit?</h3>
+            <span class="qa-accordion-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="qa-card-body">
+            <p>
+              Meet <strong>Buffalo Jane.</strong> She wants to put a Little Free Pantry on her porch to help her neighbors. Let's look at how the choices she makes can change the status of her pantry.
+            </p>
+
+            <div class="buffalo-table-wrap">
+              <table class="buffalo-table">
+                <thead>
+                  <tr>
+                    <th>What Buffalo Jane does</th>
+                    <th>What that makes her pantry</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Puts a pantry on her porch.</td>
+                    <td>Independent pantry.</td>
+                  </tr>
+                  <tr>
+                    <td>Gives her pantry a name.</td>
+                    <td>Still independent.</td>
+                  </tr>
+                  <tr>
+                    <td>Creates a Facebook page for her pantry.</td>
+                    <td>Still independent.</td>
+                  </tr>
+                  <tr>
+                    <td>Accepts food and financial donations.</td>
+                    <td>Still not automatically a nonprofit.</td>
+                  </tr>
+                  <tr>
+                    <td>Gets neighbors to help restock her pantry.</td>
+                    <td>Still not automatically a nonprofit.</td>
+                  </tr>
+                  <tr>
+                    <td>Organizes a group of neighbors who share responsibilities and work together to help the community without personal financial gain.</td>
+                    <td>May qualify as an informal nonprofit organization under federal food donation law.</td>
+                  </tr>
+                  <tr>
+                    <td>Officially forms a nonprofit corporation with New York State.</td>
+                    <td>A legally established nonprofit corporation.</td>
+                  </tr>
+                  <tr>
+                    <td>Obtains 501(c)(3) status from the IRS.</td>
+                    <td>A federally tax-exempt nonprofit.</td>
+                  </tr>
+                  <tr>
+                    <td>Receives food donations from a local church or nonprofit.</td>
+                    <td>Still independent.</td>
+                  </tr>
+                  <tr>
+                    <td>Officially partners with a church or nonprofit that takes responsibility for her pantry.</td>
+                    <td>A pantry operating under an existing organization.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="buffalo-takeaway">
+              <p style="margin: 0 0 8px;">
+                <strong>Giving away food for free is charitable work, but it does not automatically make you a nonprofit organization.</strong>
+              </p>
+              <p style="margin: 0;">
+                You do not need to become a nonprofit, obtain 501(c)(3) status or join an existing organization to start a Little Free Pantry. However, how your pantry is organized may affect the legal protections available to you and your donors.
+              </p>
+            </div>
+
+            <!-- INTERACTIVE GAME SHOW HOST CAT: "WHAT IS YOUR PANTRY CONSIDERED?" -->
+            <div class="gameshow-stage mode-solo" id="pantryGameShow" aria-labelledby="gameShowTitle">
+              <!-- Full-Stage 70s Disco Overlay (Triggered by "Me & My Cats") -->
+              <div class="gs-disco-overlay" aria-hidden="true">
+                <div class="gs-disco-beam b1"></div>
+                <div class="gs-disco-beam b2"></div>
+                <svg class="gs-disco-ball" viewBox="0 0 70 85" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <line x1="35" y1="0" x2="35" y2="24" stroke="#FFE033" stroke-width="3"></line>
+                  <circle cx="35" cy="48" r="24" fill="#E2E8F0" stroke="#0B1F2E" stroke-width="2.6"></circle>
+                  <ellipse cx="35" cy="48" rx="16" ry="24" stroke="#64748B" stroke-width="1.4"></ellipse>
+                  <ellipse cx="35" cy="48" rx="8" ry="24" stroke="#64748B" stroke-width="1.4"></ellipse>
+                  <line x1="11" y1="48" x2="59" y2="48" stroke="#64748B" stroke-width="1.4"></line>
+                  <line x1="14" y1="36" x2="56" y2="36" stroke="#64748B" stroke-width="1.4"></line>
+                  <line x1="14" y1="60" x2="56" y2="60" stroke="#64748B" stroke-width="1.4"></line>
+                  <circle cx="27" cy="40" r="3" fill="#FFFFFF"></circle>
+                  <circle cx="43" cy="54" r="2.6" fill="#FFE033"></circle>
+                  <circle cx="29" cy="56" r="2.4" fill="#38BDF8"></circle>
+                </svg>
+
+                <!-- 70s Disco Cats in Every Color Dancing Across the Game Show Block -->
+                <div class="gs-disco-dancers">
+                  <!-- Dancer 1: Hot Pink Disco Cat -->
+                  <svg class="gs-disco-dancer" viewBox="0 0 90 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M22 86 C8 80 8 62 18 56" stroke="#0B1F2E" stroke-width="5" stroke-linecap="round"></path>
+                    <path d="M22 86 C8 80 8 62 18 56" stroke="#F472B6" stroke-width="2.6" stroke-linecap="round"></path>
+                    <ellipse cx="45" cy="74" rx="16" ry="19" fill="#F472B6" stroke="#0B1F2E" stroke-width="2.5"></ellipse>
+                    <polygon points="28,36 30,18 42,30" fill="#F472B6" stroke="#0B1F2E" stroke-width="2.5"></polygon>
+                    <polygon points="48,30 60,18 62,36" fill="#F472B6" stroke="#0B1F2E" stroke-width="2.5"></polygon>
+                    <ellipse cx="45" cy="44" rx="18" ry="14" fill="#F472B6" stroke="#0B1F2E" stroke-width="2.5"></ellipse>
+                    <rect x="31" y="39" width="12" height="7" rx="2" fill="#0B1F2E"></rect>
+                    <rect x="47" y="39" width="12" height="7" rx="2" fill="#0B1F2E"></rect>
+                    <line x1="43" y1="42" x2="47" y2="42" stroke="#FFE033" stroke-width="2"></line>
+                    <path d="M41 49 Q45 53 49 49" stroke="#0B1F2E" stroke-width="2" stroke-linecap="round"></path>
+                    <g class="disco-arm-up">
+                      <path d="M56 62 L76 34" stroke="#0B1F2E" stroke-width="6.5" stroke-linecap="round"></path>
+                      <path d="M56 62 L76 34" stroke="#F472B6" stroke-width="3.5" stroke-linecap="round"></path>
+                      <circle cx="77" cy="32" r="4.5" fill="#FFE033" stroke="#0B1F2E" stroke-width="2"></circle>
+                    </g>
+                    <path d="M33 66 L20 78" stroke="#0B1F2E" stroke-width="6" stroke-linecap="round"></path>
+                    <rect x="34" y="90" width="7" height="14" rx="3" fill="#F472B6" stroke="#0B1F2E" stroke-width="2.2"></rect>
+                    <rect x="49" y="90" width="7" height="14" rx="3" fill="#F472B6" stroke="#0B1F2E" stroke-width="2.2"></rect>
+                  </svg>
+
+                  <!-- Dancer 2: Electric Cyan Disco Cat -->
+                  <svg class="gs-disco-dancer" viewBox="0 0 90 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M68 86 C82 80 82 62 72 56" stroke="#0B1F2E" stroke-width="5" stroke-linecap="round"></path>
+                    <path d="M68 86 C82 80 82 62 72 56" stroke="#00B4E6" stroke-width="2.6" stroke-linecap="round"></path>
+                    <ellipse cx="45" cy="74" rx="16" ry="19" fill="#00B4E6" stroke="#0B1F2E" stroke-width="2.5"></ellipse>
+                    <polygon points="28,36 30,18 42,30" fill="#00B4E6" stroke="#0B1F2E" stroke-width="2.5"></polygon>
+                    <polygon points="48,30 60,18 62,36" fill="#00B4E6" stroke="#0B1F2E" stroke-width="2.5"></polygon>
+                    <ellipse cx="45" cy="44" rx="18" ry="14" fill="#00B4E6" stroke="#0B1F2E" stroke-width="2.5"></ellipse>
+                    <circle cx="38" cy="42" r="5" fill="#FFE033" stroke="#0B1F2E" stroke-width="2"></circle>
+                    <circle cx="52" cy="42" r="5" fill="#FFE033" stroke="#0B1F2E" stroke-width="2"></circle>
+                    <path d="M41 49 Q45 53 49 49" stroke="#0B1F2E" stroke-width="2" stroke-linecap="round"></path>
+                    <g class="disco-arm-up">
+                      <path d="M34 62 L14 34" stroke="#0B1F2E" stroke-width="6.5" stroke-linecap="round"></path>
+                      <path d="M34 62 L14 34" stroke="#00B4E6" stroke-width="3.5" stroke-linecap="round"></path>
+                      <circle cx="13" cy="32" r="4.5" fill="#FFE033" stroke="#0B1F2E" stroke-width="2"></circle>
+                    </g>
+                    <path d="M57 66 L70 78" stroke="#0B1F2E" stroke-width="6" stroke-linecap="round"></path>
+                    <rect x="34" y="90" width="7" height="14" rx="3" fill="#00B4E6" stroke="#0B1F2E" stroke-width="2.2"></rect>
+                    <rect x="49" y="90" width="7" height="14" rx="3" fill="#00B4E6" stroke="#0B1F2E" stroke-width="2.2"></rect>
+                  </svg>
+
+                  <!-- Dancer 3: Lime Green Disco Cat -->
+                  <svg class="gs-disco-dancer" viewBox="0 0 90 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <ellipse cx="45" cy="74" rx="16" ry="19" fill="#4ADE80" stroke="#0B1F2E" stroke-width="2.5"></ellipse>
+                    <polygon points="28,36 30,18 42,30" fill="#4ADE80" stroke="#0B1F2E" stroke-width="2.5"></polygon>
+                    <polygon points="48,30 60,18 62,36" fill="#4ADE80" stroke="#0B1F2E" stroke-width="2.5"></polygon>
+                    <ellipse cx="45" cy="44" rx="18" ry="14" fill="#4ADE80" stroke="#0B1F2E" stroke-width="2.5"></ellipse>
+                    <rect x="31" y="39" width="12" height="7" rx="2" fill="#7C3AED" stroke="#0B1F2E" stroke-width="1.8"></rect>
+                    <rect x="47" y="39" width="12" height="7" rx="2" fill="#7C3AED" stroke="#0B1F2E" stroke-width="1.8"></rect>
+                    <path d="M41 49 Q45 53 49 49" stroke="#0B1F2E" stroke-width="2" stroke-linecap="round"></path>
+                    <g class="disco-arm-up">
+                      <path d="M56 62 L76 34" stroke="#0B1F2E" stroke-width="6.5" stroke-linecap="round"></path>
+                      <path d="M56 62 L76 34" stroke="#4ADE80" stroke-width="3.5" stroke-linecap="round"></path>
+                      <circle cx="77" cy="32" r="4.5" fill="#FFE033" stroke="#0B1F2E" stroke-width="2"></circle>
+                    </g>
+                    <rect x="34" y="90" width="7" height="14" rx="3" fill="#4ADE80" stroke="#0B1F2E" stroke-width="2.2"></rect>
+                    <rect x="49" y="90" width="7" height="14" rx="3" fill="#4ADE80" stroke="#0B1F2E" stroke-width="2.2"></rect>
+                  </svg>
+
+                  <!-- Dancer 4: Sunny Orange Disco Cat -->
+                  <svg class="gs-disco-dancer" viewBox="0 0 90 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <ellipse cx="45" cy="74" rx="16" ry="19" fill="#FB923C" stroke="#0B1F2E" stroke-width="2.5"></ellipse>
+                    <polygon points="28,36 30,18 42,30" fill="#FB923C" stroke="#0B1F2E" stroke-width="2.5"></polygon>
+                    <polygon points="48,30 60,18 62,36" fill="#FB923C" stroke="#0B1F2E" stroke-width="2.5"></polygon>
+                    <ellipse cx="45" cy="44" rx="18" ry="14" fill="#FB923C" stroke="#0B1F2E" stroke-width="2.5"></ellipse>
+                    <circle cx="38" cy="42" r="5" fill="#00B4E6" stroke="#0B1F2E" stroke-width="2"></circle>
+                    <circle cx="52" cy="42" r="5" fill="#00B4E6" stroke="#0B1F2E" stroke-width="2"></circle>
+                    <path d="M41 49 Q45 53 49 49" stroke="#0B1F2E" stroke-width="2" stroke-linecap="round"></path>
+                    <g class="disco-arm-up">
+                      <path d="M34 62 L14 34" stroke="#0B1F2E" stroke-width="6.5" stroke-linecap="round"></path>
+                      <path d="M34 62 L14 34" stroke="#FB923C" stroke-width="3.5" stroke-linecap="round"></path>
+                      <circle cx="13" cy="32" r="4.5" fill="#FFE033" stroke="#0B1F2E" stroke-width="2"></circle>
+                    </g>
+                    <rect x="34" y="90" width="7" height="14" rx="3" fill="#FB923C" stroke="#0B1F2E" stroke-width="2.2"></rect>
+                    <rect x="49" y="90" width="7" height="14" rx="3" fill="#FB923C" stroke="#0B1F2E" stroke-width="2.2"></rect>
+                  </svg>
+
+                  <!-- Dancer 5: Lavender Purple Disco Cat -->
+                  <svg class="gs-disco-dancer" viewBox="0 0 90 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <ellipse cx="45" cy="74" rx="16" ry="19" fill="#C084FC" stroke="#0B1F2E" stroke-width="2.5"></ellipse>
+                    <polygon points="28,36 30,18 42,30" fill="#C084FC" stroke="#0B1F2E" stroke-width="2.5"></polygon>
+                    <polygon points="48,30 60,18 62,36" fill="#C084FC" stroke="#0B1F2E" stroke-width="2.5"></polygon>
+                    <ellipse cx="45" cy="44" rx="18" ry="14" fill="#C084FC" stroke="#0B1F2E" stroke-width="2.5"></ellipse>
+                    <rect x="31" y="39" width="12" height="7" rx="2" fill="#0B1F2E"></rect>
+                    <rect x="47" y="39" width="12" height="7" rx="2" fill="#0B1F2E"></rect>
+                    <path d="M41 49 Q45 53 49 49" stroke="#0B1F2E" stroke-width="2" stroke-linecap="round"></path>
+                    <g class="disco-arm-up">
+                      <path d="M56 62 L76 34" stroke="#0B1F2E" stroke-width="6.5" stroke-linecap="round"></path>
+                      <path d="M56 62 L76 34" stroke="#C084FC" stroke-width="3.5" stroke-linecap="round"></path>
+                      <circle cx="77" cy="32" r="4.5" fill="#FFE033" stroke="#0B1F2E" stroke-width="2"></circle>
+                    </g>
+                    <rect x="34" y="90" width="7" height="14" rx="3" fill="#C084FC" stroke="#0B1F2E" stroke-width="2.2"></rect>
+                    <rect x="49" y="90" width="7" height="14" rx="3" fill="#C084FC" stroke="#0B1F2E" stroke-width="2.2"></rect>
+                  </svg>
+                </div>
+              </div>
+
+              <div class="gameshow-marquee">
+                <div class="gameshow-marquee-title" id="gameShowTitle">🎙️ Game Show: What Is Your Pantry Considered?</div>
+                <div class="gameshow-bulbs" aria-hidden="true">
+                  <span class="gs-bulb"></span>
+                  <span class="gs-bulb alt"></span>
+                  <span class="gs-bulb"></span>
+                </div>
+              </div>
+
+              <div class="gameshow-top-row">
+                <!-- Game Show Host Cat in Bowtie Behind Podium -->
+                <div class="gameshow-host-box" aria-hidden="true">
+                  <svg viewBox="0 0 180 155" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- BACKGROUND FX LAYER 1: JUST ME (FALLING STARS BEHIND HOST CAT) -->
+                    <g class="gs-fx-layer gs-fx-solo-stars">
+                      <polygon class="gs-star-fall s1" points="24,14 27,21 35,21 29,26 31,33 24,29 17,33 19,26 13,21 21,21" fill="#FFE033" stroke="#0B1F2E" stroke-width="1.3"></polygon>
+                      <polygon class="gs-star-fall s2" points="50,8 52,14 58,14 53,18 55,24 50,20 45,24 47,18 42,14 48,14" fill="#38BDF8" stroke="#0B1F2E" stroke-width="1.2"></polygon>
+                      <polygon class="gs-star-fall s3" points="132,10 135,17 143,17 137,22 139,29 132,25 125,29 127,22 121,17 129,17" fill="#FFE033" stroke="#0B1F2E" stroke-width="1.3"></polygon>
+                      <polygon class="gs-star-fall s4" points="158,18 160,24 166,24 161,28 163,34 158,30 153,34 155,28 150,24 156,24" fill="#F472B6" stroke="#0B1F2E" stroke-width="1.2"></polygon>
+                      <polygon class="gs-star-fall s5" points="92,6 94,11 100,11 95,15 97,20 92,17 87,20 89,15 84,11 90,11" fill="#4ADE80" stroke="#0B1F2E" stroke-width="1.2"></polygon>
+                    </g>
+
+                    <!-- BACKGROUND FX LAYER 3: ME & MY SPOUSE / BFF (ORANGE CO-HOST CAT + HEARTS) -->
+                    <g class="gs-fx-layer gs-fx-spouse">
+                      <g class="gs-bff-cat">
+                        <polygon points="18,62 20,44 32,56" fill="#F97316" stroke="#0B1F2E" stroke-width="2.2"></polygon>
+                        <polygon points="44,56 56,44 58,62" fill="#F97316" stroke="#0B1F2E" stroke-width="2.2"></polygon>
+                        <ellipse cx="38" cy="70" rx="20" ry="16" fill="#F97316" stroke="#0B1F2E" stroke-width="2.2"></ellipse>
+                        <circle cx="31" cy="68" r="2.8" fill="#0B1F2E"></circle>
+                        <circle cx="45" cy="68" r="2.8" fill="#0B1F2E"></circle>
+                        <polygon points="38,72 35,75 41,75" fill="#FB7185"></polygon>
+                      </g>
+                      <path class="gs-heart-float h1" d="M24 38 C24 34 18 34 18 38 C18 42 24 46 24 46 C24 46 30 42 30 38 C30 34 24 34 24 38 Z" fill="#FB7185" stroke="#0B1F2E" stroke-width="1.3"></path>
+                      <path class="gs-heart-float h2" d="M150 34 C150 30 144 30 144 34 C144 38 150 42 150 42 C150 42 156 38 156 34 C156 30 150 30 150 34 Z" fill="#F472B6" stroke="#0B1F2E" stroke-width="1.3"></path>
+                      <path class="gs-heart-float h3" d="M52 26 C52 23 47 23 47 26 C47 29 52 32 52 32 C52 32 57 29 57 26 C57 23 52 23 52 26 Z" fill="#FFE033" stroke="#0B1F2E" stroke-width="1.2"></path>
+                    </g>
+
+                    <!-- BACKGROUND FX LAYER 4: MY NEIGHBORHOOD GROUP (CONFETTI RAIN) -->
+                    <g class="gs-fx-layer gs-fx-neighbors">
+                      <rect class="gs-confetti c1" x="22" y="12" width="8" height="5" rx="1" fill="#4ADE80" stroke="#0B1F2E" stroke-width="1"></rect>
+                      <rect class="gs-confetti c2" x="48" y="18" width="8" height="5" rx="1" fill="#FFE033" stroke="#0B1F2E" stroke-width="1"></rect>
+                      <rect class="gs-confetti c3" x="134" y="14" width="8" height="5" rx="1" fill="#38BDF8" stroke="#0B1F2E" stroke-width="1"></rect>
+                      <rect class="gs-confetti c4" x="154" y="20" width="8" height="5" rx="1" fill="#FB7185" stroke="#0B1F2E" stroke-width="1"></rect>
+                    </g>
+
+                    <!-- BACKGROUND FX LAYER 5: MY OWN 501(c)(3) (EMOJI SMILEY FACES FALLING BEHIND HOST CAT) -->
+                    <g class="gs-fx-layer gs-fx-smileys">
+                      <g class="gs-smiley-fall sm1">
+                        <circle cx="26" cy="14" r="9.5" fill="#FFE033" stroke="#0B1F2E" stroke-width="1.6"></circle>
+                        <circle cx="22.9" cy="12" r="1.4" fill="#0B1F2E"></circle>
+                        <circle cx="29.1" cy="12" r="1.4" fill="#0B1F2E"></circle>
+                        <path d="M21.7 16.1 Q26 20.3 30.3 16.1" stroke="#0B1F2E" stroke-width="1.6" stroke-linecap="round" fill="none"></path>
+                      </g>
+                      <g class="gs-smiley-fall sm2">
+                        <circle cx="58" cy="14" r="9.5" fill="#FFE033" stroke="#0B1F2E" stroke-width="1.6"></circle>
+                        <circle cx="54.9" cy="12" r="1.4" fill="#0B1F2E"></circle>
+                        <circle cx="61.1" cy="12" r="1.4" fill="#0B1F2E"></circle>
+                        <path d="M53.7 16.1 Q58 20.3 62.3 16.1" stroke="#0B1F2E" stroke-width="1.6" stroke-linecap="round" fill="none"></path>
+                      </g>
+                      <g class="gs-smiley-fall sm3">
+                        <circle cx="90" cy="14" r="9.5" fill="#FFE033" stroke="#0B1F2E" stroke-width="1.6"></circle>
+                        <circle cx="86.9" cy="12" r="1.4" fill="#0B1F2E"></circle>
+                        <circle cx="93.1" cy="12" r="1.4" fill="#0B1F2E"></circle>
+                        <path d="M85.7 16.1 Q90 20.3 94.3 16.1" stroke="#0B1F2E" stroke-width="1.6" stroke-linecap="round" fill="none"></path>
+                      </g>
+                      <g class="gs-smiley-fall sm4">
+                        <circle cx="122" cy="14" r="9.5" fill="#FFE033" stroke="#0B1F2E" stroke-width="1.6"></circle>
+                        <circle cx="118.9" cy="12" r="1.4" fill="#0B1F2E"></circle>
+                        <circle cx="125.1" cy="12" r="1.4" fill="#0B1F2E"></circle>
+                        <path d="M117.7 16.1 Q122 20.3 126.3 16.1" stroke="#0B1F2E" stroke-width="1.6" stroke-linecap="round" fill="none"></path>
+                      </g>
+                      <g class="gs-smiley-fall sm5">
+                        <circle cx="154" cy="14" r="9.5" fill="#FFE033" stroke="#0B1F2E" stroke-width="1.6"></circle>
+                        <circle cx="150.9" cy="12" r="1.4" fill="#0B1F2E"></circle>
+                        <circle cx="157.1" cy="12" r="1.4" fill="#0B1F2E"></circle>
+                        <path d="M149.7 16.1 Q154 20.3 158.3 16.1" stroke="#0B1F2E" stroke-width="1.6" stroke-linecap="round" fill="none"></path>
+                      </g>
+                    </g>
+
+                    <!-- BACKGROUND FX LAYER 6: MY CHURCH OR NONPROFIT (STAINED GLASS ARCH BACKDROP) -->
+                    <g class="gs-fx-layer gs-fx-stained-glass">
+                      <g class="gs-stained-glow" stroke="#0B1F2E" stroke-width="2">
+                        <!-- Gothic Arch Stained Glass Panes -->
+                        <path d="M12 96 L12 46 Q12 10 90 6 Q168 10 168 46 L168 96 Z" fill="#3B82F6" fill-opacity="0.72"></path>
+                        <path d="M26 96 L26 50 Q26 20 90 16 Q154 20 154 50 L154 96 Z" fill="#A855F7" fill-opacity="0.75"></path>
+                        <polygon points="90,16 54,54 90,94 126,54" fill="#FACC15" fill-opacity="0.82"></polygon>
+                        <polygon points="12,54 54,54 34,94 12,94" fill="#EC4899" fill-opacity="0.78"></polygon>
+                        <polygon points="168,54 126,54 146,94 168,94" fill="#10B981" fill-opacity="0.78"></polygon>
+                        <polygon points="54,18 90,16 54,54 26,48" fill="#38BDF8" fill-opacity="0.8"></polygon>
+                        <polygon points="126,18 90,16 126,54 154,48" fill="#FB923C" fill-opacity="0.8"></polygon>
+                        <!-- Lead Came Lines -->
+                        <line x1="90" y1="6" x2="90" y2="96"></line>
+                        <line x1="12" y1="54" x2="168" y2="54"></line>
+                        <line x1="32" y1="26" x2="148" y2="86"></line>
+                        <line x1="148" y1="26" x2="32" y2="86"></line>
+                      </g>
+                    </g>
+
+                    <g class="gs-host-cat">
+                      <!-- White Cat Ears & Head -->
+                      <polygon points="58,50 60,24 78,41" fill="#FFFDF7" stroke="#0B1F2E" stroke-width="2.8" stroke-linejoin="round"></polygon>
+                      <polygon points="62,46 64,31 74,41" fill="#FDA4AF"></polygon>
+                      <polygon points="102,41 120,24 122,50" fill="#FFFDF7" stroke="#0B1F2E" stroke-width="2.8" stroke-linejoin="round"></polygon>
+                      <polygon points="106,41 116,31 118,46" fill="#FDA4AF"></polygon>
+                      <ellipse cx="90" cy="60" rx="30" ry="23" fill="#FFFDF7" stroke="#0B1F2E" stroke-width="2.8"></ellipse>
+                      <!-- Soft Cream Cheek Fur -->
+                      <path d="M74 69 Q90 57 106 69 Q103 79 90 79 Q77 79 74 69 Z" fill="#F8FAFC"></path>
+                      <!-- Bright Blue Eyes -->
+                      <ellipse cx="79" cy="57" rx="4.8" ry="5.5" fill="#00B4E6" stroke="#0B1F2E" stroke-width="1.3"></ellipse>
+                      <ellipse cx="101" cy="57" rx="4.8" ry="5.5" fill="#00B4E6" stroke="#0B1F2E" stroke-width="1.3"></ellipse>
+                      <circle cx="79" cy="57" r="2.2" fill="#0B1F2E"></circle>
+                      <circle cx="101" cy="57" r="2.2" fill="#0B1F2E"></circle>
+                      <circle cx="77.8" cy="55.3" r="1.2" fill="#FFFFFF"></circle>
+                      <circle cx="99.8" cy="55.3" r="1.2" fill="#FFFFFF"></circle>
+
+                      <polygon points="90,63 86.5,66.5 93.5,66.5" fill="#FB7185"></polygon>
+                      <path d="M90 66.5 V69 M90 69 Q86 73 83 71 M90 69 Q94 73 97 71" stroke="#0B1F2E" stroke-width="2" stroke-linecap="round"></path>
+                      <!-- Red Host Bowtie -->
+                      <polygon points="90,85 77,78 77,92" fill="#EF4444" stroke="#0B1F2E" stroke-width="2" stroke-linejoin="round"></polygon>
+                      <polygon points="90,85 103,78 103,92" fill="#EF4444" stroke="#0B1F2E" stroke-width="2" stroke-linejoin="round"></polygon>
+                      <circle cx="90" cy="85" r="3.5" fill="#FFE033" stroke="#0B1F2E" stroke-width="1.8"></circle>
+                      <!-- White Paw Holding Microphone -->
+                      <path d="M116 92 Q132 84 138 72" stroke="#0B1F2E" stroke-width="8.5" stroke-linecap="round"></path>
+                      <path d="M116 92 Q132 84 138 72" stroke="#FFFDF7" stroke-width="5" stroke-linecap="round"></path>
+                      <circle cx="139" cy="70" r="6" fill="#FFFDF7" stroke="#0B1F2E" stroke-width="2.2"></circle>
+                      <line x1="139" y1="70" x2="147" y2="54" stroke="#CBD5E1" stroke-width="3.5" stroke-linecap="round"></line>
+                      <circle cx="149" cy="50" r="6" fill="#94A3B8" stroke="#0B1F2E" stroke-width="2.2"></circle>
+                    </g>
+
+                    <!-- FOREGROUND FX LAYER 7: MY BUSINESS (CASH REGISTER + WELCOME SIGN ON DESK) -->
+                    <g class="gs-fx-layer gs-fx-business">
+                      <g class="gs-biz-register">
+                        <!-- Welcome Sign Flag Popping Out of Register Top -->
+                        <g class="gs-welcome-flag">
+                          <rect x="46" y="16" width="8" height="22" fill="#CBD5E1" stroke="#0B1F2E" stroke-width="2"></rect>
+                          <rect x="16" y="6" width="68" height="18" rx="4" fill="#FFE033" stroke="#0B1F2E" stroke-width="2.2"></rect>
+                          <text x="50" y="18.5" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="9.5" font-weight="900" fill="#0B1F2E">WELCOME</text>
+                        </g>
+                        <!-- Register Upper Screen Hood -->
+                        <rect x="28" y="34" width="44" height="16" rx="4" fill="#334155" stroke="#0B1F2E" stroke-width="2.2"></rect>
+                        <rect x="34" y="38" width="32" height="8" rx="2" fill="#4ADE80" stroke="#0B1F2E" stroke-width="1.4"></rect>
+                        <!-- Register Main Body & Keypad -->
+                        <polygon points="24,50 76,50 82,72 18,72" fill="#64748B" stroke="#0B1F2E" stroke-width="2.4" stroke-linejoin="round"></polygon>
+                        <rect x="28" y="54" width="44" height="13" rx="2" fill="#E2E8F0" stroke="#0B1F2E" stroke-width="1.6"></rect>
+                        <circle cx="35" cy="58" r="1.6" fill="#0B1F2E"></circle>
+                        <circle cx="42" cy="58" r="1.6" fill="#0B1F2E"></circle>
+                        <circle cx="49" cy="58" r="1.6" fill="#0B1F2E"></circle>
+                        <circle cx="56" cy="58" r="1.6" fill="#0B1F2E"></circle>
+                        <circle cx="63" cy="58" r="1.6" fill="#0B1F2E"></circle>
+                        <circle cx="35" cy="63" r="1.6" fill="#0B1F2E"></circle>
+                        <circle cx="42" cy="63" r="1.6" fill="#0B1F2E"></circle>
+                        <circle cx="49" cy="63" r="1.6" fill="#0B1F2E"></circle>
+                        <circle cx="56" cy="63" r="1.6" fill="#0B1F2E"></circle>
+                        <circle cx="63" cy="63" r="1.6" fill="#0B1F2E"></circle>
+                        <!-- Cash Drawer Base Sitting on Podium Desk -->
+                        <rect x="16" y="72" width="68" height="16" rx="3" fill="#475569" stroke="#0B1F2E" stroke-width="2.4"></rect>
+                        <line x1="50" y1="72" x2="50" y2="88" stroke="#0B1F2E" stroke-width="1.8"></line>
+                        <circle cx="33" cy="80" r="2.2" fill="#FFE033" stroke="#0B1F2E" stroke-width="1.2"></circle>
+                        <circle cx="67" cy="80" r="2.2" fill="#FFE033" stroke="#0B1F2E" stroke-width="1.2"></circle>
+                      </g>
+                    </g>
+
+                    <!-- FOREGROUND FX LAYER 4B: MARSHMALLOW PEEPS PILING ON DESK COVERING HOST CAT -->
+                    <g class="gs-fx-layer gs-fx-peeps-pile">
+                      <!-- Bottom Row of Marshmallow Peeps Chicks on Desk -->
+                      <g class="gs-peep-drop p1">
+                        <path d="M36 86 C36 76 47 73 51 66 C53 62 61 62 62 68 C63 72 67 74 67 76 L62 78 C64 81 66 86 60 88 L38 88 C36 88 36 87 36 86 Z" fill="#FFE033" stroke="#0B1F2E" stroke-width="2"></path>
+                        <circle cx="57" cy="68" r="1.4" fill="#0B1F2E"></circle>
+                      </g>
+                      <g class="gs-peep-drop p2">
+                        <path d="M62 86 C62 76 73 73 77 66 C79 62 87 62 88 68 C89 72 93 74 93 76 L88 78 C90 81 92 86 86 88 L64 88 C62 88 62 87 62 86 Z" fill="#F472B6" stroke="#0B1F2E" stroke-width="2"></path>
+                        <circle cx="83" cy="68" r="1.4" fill="#0B1F2E"></circle>
+                      </g>
+                      <g class="gs-peep-drop p3">
+                        <path d="M88 86 C88 76 99 73 103 66 C105 62 113 62 114 68 C115 72 119 74 119 76 L114 78 C116 81 118 86 112 88 L90 88 C88 88 88 87 88 86 Z" fill="#38BDF8" stroke="#0B1F2E" stroke-width="2"></path>
+                        <circle cx="109" cy="68" r="1.4" fill="#0B1F2E"></circle>
+                      </g>
+                      <g class="gs-peep-drop p4">
+                        <path d="M114 86 C114 76 125 73 129 66 C131 62 139 62 140 68 C141 72 145 74 145 76 L140 78 C142 81 144 86 138 88 L116 88 C114 88 114 87 114 86 Z" fill="#C084FC" stroke="#0B1F2E" stroke-width="2"></path>
+                        <circle cx="135" cy="68" r="1.4" fill="#0B1F2E"></circle>
+                      </g>
+                      <!-- Middle Layer Piling Higher Over Host Cat -->
+                      <g class="gs-peep-drop p5">
+                        <path d="M48 70 C48 60 59 57 63 50 C65 46 73 46 74 52 C75 56 79 58 79 60 L74 62 C76 65 78 70 72 72 L50 72 C48 72 48 71 48 70 Z" fill="#4ADE80" stroke="#0B1F2E" stroke-width="2"></path>
+                        <circle cx="69" cy="52" r="1.4" fill="#0B1F2E"></circle>
+                      </g>
+                      <g class="gs-peep-drop p6">
+                        <path d="M74 69 C74 59 85 56 89 49 C91 45 99 45 100 51 C101 55 105 57 105 59 L100 61 C102 64 104 69 98 71 L76 71 C74 71 74 70 74 69 Z" fill="#FFE033" stroke="#0B1F2E" stroke-width="2"></path>
+                        <circle cx="95" cy="51" r="1.4" fill="#0B1F2E"></circle>
+                      </g>
+                      <g class="gs-peep-drop p7">
+                        <path d="M100 70 C100 60 111 57 115 50 C117 46 125 46 126 52 C127 56 131 58 131 60 L126 62 C128 65 130 70 124 72 L102 72 C100 72 100 71 100 70 Z" fill="#FB923C" stroke="#0B1F2E" stroke-width="2"></path>
+                        <circle cx="121" cy="52" r="1.4" fill="#0B1F2E"></circle>
+                      </g>
+                      <!-- Top Mound Covering Host Cat's Face -->
+                      <g class="gs-peep-drop p8">
+                        <path d="M62 54 C62 44 73 41 77 34 C79 30 87 30 88 36 C89 40 93 42 93 44 L88 46 C90 49 92 54 86 56 L64 56 C62 56 62 55 62 54 Z" fill="#F472B6" stroke="#0B1F2E" stroke-width="2"></path>
+                        <circle cx="83" cy="36" r="1.4" fill="#0B1F2E"></circle>
+                      </g>
+                      <g class="gs-peep-drop p9">
+                        <path d="M88 53 C88 43 99 40 103 33 C105 29 113 29 114 35 C115 39 119 41 119 43 L114 45 C116 48 118 53 112 55 L90 55 C88 55 88 54 88 53 Z" fill="#38BDF8" stroke="#0B1F2E" stroke-width="2"></path>
+                        <circle cx="109" cy="35" r="1.4" fill="#0B1F2E"></circle>
+                      </g>
+                    </g>
+
+                    <!-- Glossy Game Show Podium -->
+                    <polygon points="34,94 146,94 136,148 44,148" fill="#0B1F2E" stroke="#00B4E6" stroke-width="3" stroke-linejoin="round"></polygon>
+                    <rect x="28" y="88" width="124" height="10" rx="4" fill="#FFE033" stroke="#0B1F2E" stroke-width="2.6"></rect>
+                    <rect x="47" y="104" width="86" height="22" rx="6" fill="#FFE033" stroke="#00B4E6" stroke-width="1.8"></rect>
+                    <text x="90" y="119" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="12.5" font-weight="800" fill="#0B1F2E">HOST CAT</text>
+                    <text x="90" y="139" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="9.5" font-weight="800" fill="#38BDF8">HIT A BUZZER!</text>
+                  </svg>
+                </div>
+
+                <div>
+                  <span class="gameshow-prompt-label">Hit a buzzer to see what your pantry is considered:</span>
+                  <div class="gameshow-buzzer-grid" role="tablist" aria-label="Choose who is starting your pantry">
+                    <button type="button" class="gs-buzzer-btn is-selected" data-gs-key="solo" aria-selected="true"><span class="gs-buzzer-dome" aria-hidden="true"></span><span>Just Me</span></button>
+                    <button type="button" class="gs-buzzer-btn" data-gs-key="cats" aria-selected="false"><span class="gs-buzzer-dome" aria-hidden="true"></span><span>Me &amp; My Cats</span></button>
+                    <button type="button" class="gs-buzzer-btn" data-gs-key="spouse" aria-selected="false"><span class="gs-buzzer-dome" aria-hidden="true"></span><span>Me &amp; My Spouse (or a BFF)</span></button>
+                    <button type="button" class="gs-buzzer-btn" data-gs-key="neighbors" aria-selected="false"><span class="gs-buzzer-dome" aria-hidden="true"></span><span>My Neighborhood Group</span></button>
+                    <button type="button" class="gs-buzzer-btn" data-gs-key="my501" aria-selected="false"><span class="gs-buzzer-dome" aria-hidden="true"></span><span>My Own 501(c)(3)</span></button>
+                    <button type="button" class="gs-buzzer-btn" data-gs-key="church" aria-selected="false"><span class="gs-buzzer-dome" aria-hidden="true"></span><span>My Church or Nonprofit</span></button>
+                    <button type="button" class="gs-buzzer-btn" data-gs-key="business" aria-selected="false"><span class="gs-buzzer-dome" aria-hidden="true"></span><span>My Business (FCU, Store, Cafe)</span></button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Live Game Show Answer Board -->
+              <div class="gameshow-answer-board" id="gsAnswerBoard" aria-live="polite">
+                <div class="gs-board-header">
+                  <span class="gs-contestant-quote" id="gsQuote">"I'm putting up and stocking the pantry myself, or neighbors help stock it with donations."</span>
+                  <span class="gs-status-badge" id="gsBadge">Considered: Independent Pantry</span>
+                </div>
+                <div class="gs-facts-grid">
+                  <div class="gs-fact-tile">
+                    <strong>What Your Pantry Is Considered</strong>
+                    <span id="gsWhatYouAre">An independent pantry run by one person, including when neighbors drop off food to help stock it.</span>
+                  </div>
+                  <div class="gs-fact-tile">
+                    <strong>Structure</strong>
+                    <span id="gsPaperwork">Individual setup cared for by one steward.</span>
+                  </div>
+                  <div class="gs-fact-tile">
+                    <strong>Food Law Coverage</strong>
+                    <span id="gsProtection">Covered as an individual food donor under federal law and covered for free food sharing under state Good Samaritan laws like New York's.</span>
+                  </div>
+                  <div class="gs-fact-tile">
+                    <strong>Tax Treatment</strong>
+                    <span id="gsTax">Standard individual rules apply.</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Q1.4 -->
+        <article class="qa-card">
+          <button type="button" class="qa-accordion-trigger" aria-expanded="false">
+            <h3 class="qa-card-q">What is a 501(c)(3)?</h3>
+            <span class="qa-accordion-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="qa-card-body">
+            <span class="qa-short-answer">Short Answer: A federal IRS tax-exempt status granted to qualifying charitable organizations.</span>
+            <p>
+              <strong>501(c)(3)</strong> refers to a section of the U.S. Internal Revenue Code. When an incorporated nonprofit applies to the IRS and is approved as a 501(c)(3) public charity:
+            </p>
+            <ul>
+              <li>The organization is exempt from federal corporate income tax on mission-related funds.</li>
+              <li>Donors who give money or supplies can generally deduct those contributions on their federal tax returns.</li>
+              <li>The organization becomes eligible for certain corporate grants, foundation funding, and discounted bulk food programs.</li>
+            </ul>
+            <p>
+              Because 501(c)(3) status requires state incorporation, bylaws, a board of directors, filing fees, and annual IRS reporting (such as Form 990-N), most single-box neighborhood pantries skip forming their own 501(c)(3) unless they are running a large multi-pantry network or fundraising major grants.
+            </p>
+          </div>
+        </article>
+
+        <!-- Q1.4B: WHAT IS A NEW YORK STATE CHARITY + HOW FILING WORKS -->
+        <article class="qa-card" id="nys-charity-guide">
+          <button type="button" class="qa-accordion-trigger" aria-expanded="false">
+            <h3 class="qa-card-q">What is a New York State Charity, and how do NYS &amp; 501(c)(3) filings work?</h3>
+            <span class="qa-accordion-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="qa-card-body">
+            <span class="qa-short-answer amber">Short Answer: Being a New York State nonprofit or registered charity is a state-level status, separate from IRS 501(c)(3) federal tax exemption.</span>
+            <p>
+              People often mix up state nonprofit registration with IRS 501(c)(3) approval, so here is how they differ in plain English:
+            </p>
+            <ul>
+              <li><strong>New York Not-for-Profit Corporation:</strong> An organization formed under New York State law (through the NYS Department of State) to serve a charitable or community purpose without paying profits to owners or members.</li>
+              <li><strong>New York Registered Charity (Charities Bureau):</strong> A formal nonprofit organization that holds charitable property or solicits donations in New York State registers with the <strong>NYS Attorney General's Charities Bureau</strong> (using Form CHAR410) and files annual reports (Form CHAR500), unless it qualifies for a specific statutory exemption. Individual stewards running a neighborhood food drive to restock their own independent pantry are not a charitable organization required to register.</li>
+              <li><strong>NYS Sales Tax Exemption (Form ST-119.2):</strong> Even after you get IRS 501(c)(3) approval, New York stores still charge sales tax at checkout until you separately apply to the NYS Department of Taxation and Finance (Form ST-119.2) for a New York Exempt Organization Certificate.</li>
+            </ul>
+            <p>
+              The paperwork can feel overwhelming at first, so here is the exact step-by-step order from start to finish:
+            </p>
+
+            <div class="filing-step-box" style="margin-top: 14px;">
+              <h4>Step-by-Step Filing Order (New York State &amp; IRS 501(c)(3))</h4>
+              <ol>
+                <li><strong>Step 1 — Pick a Name &amp; Recruit 3+ Board Directors (State):</strong> Choose a unique organization name and recruit at least three unrelated adults to serve as your initial board of directors.</li>
+                <li><strong>Step 2 — Incorporate in New York State First (State):</strong> Submit a Not-for-Profit Certificate of Incorporation (Form DOS-1511-f) with the NYS Department of State ($75 filing fee) using IRS-approved charitable purpose and dissolution wording, then adopt written bylaws at your first board meeting.</li>
+                <li><strong>Step 3 — Get a Free Federal EIN (Federal):</strong> Apply online at IRS.gov for an Employer Identification Number (EIN) for your new nonprofit corporation (free and instant).</li>
+                <li><strong>Step 4 — Apply to the IRS for 501(c)(3) Status (Federal):</strong> Smaller grassroots groups expecting under $50,000 a year in gross receipts and under $250,000 in assets can usually file the streamlined <strong>Form 1023-EZ</strong> ($275 fee) online via Pay.gov instead of the full Form 1023 ($600 fee), then save your IRS Determination Letter once approved.</li>
+                <li><strong>Step 5 — Register With the NYS Charities Bureau (State):</strong> File <strong>Form CHAR410</strong> online with the NYS Attorney General's Charities Bureau ($25 fee) before fundraising or soliciting donations in New York.</li>
+                <li><strong>Step 6 — Apply for NYS Sales Tax Exemption (State, Optional):</strong> <em>After</em> receiving your IRS 501(c)(3) approval letter, submit <strong>Form ST-119.2</strong> (along with your IRS Determination Letter) to the NYS Department of Taxation and Finance so New York stores do not charge you sales tax on pantry supplies.</li>
+                <li><strong>Step 7 — File Simple Annual Reports Every Year (Federal &amp; State):</strong> Keep your nonprofit in good standing by filing the free annual <strong>IRS Form 990-N</strong> e-Postcard (for groups under $50,000/year) plus your annual NYS <strong>CHAR500</strong> report.</li>
+              </ol>
+            </div>
+          </div>
+        </article>
+
+        <!-- Q1.5 -->
+        <article class="qa-card">
+          <button type="button" class="qa-accordion-trigger" aria-expanded="false">
+            <h3 class="qa-card-q">Can I receive help from an organization and still remain independent?</h3>
+            <span class="qa-accordion-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="qa-card-body">
+            <span class="qa-short-answer green">Short Answer: Yes. Accepting food, supplies, or mini-grants does not hand over ownership of your pantry.</span>
+            <p>
+              Just like in the <strong>Buffalo Jane</strong> example above, receiving surplus shelf-stable food from a local church, school food drive, Rotary club, or regional food bank keeps your pantry <strong>100% independent</strong> as long as you maintain the box and make the day-to-day decisions.
+            </p>
+            <p>
+              Your pantry only becomes an official program of another organization if you enter a formal agreement where that church or nonprofit takes legal ownership, governance, or operational responsibility for the pantry.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 2: UNDERSTANDING YOUR LEGAL PROTECTIONS
+         =================================================================== -->
+    <section class="qa-section" id="section-legal-protections" aria-labelledby="sec2Heading">
+      <div class="qa-section-banner theme-purple">
+        <span class="qa-section-num">Part 2 of 4</span>
+        <h2 id="sec2Heading">Understanding Your Legal Protections</h2>
+        <p>Click any question below to see how federal Good Samaritan law and New York State food donation law work.</p>
+      </div>
+
+      <!-- SUBSECTION 2A: BILL EMERSON ACT -->
+      <div class="qa-sublaw-header">
+        <h3>Federal Law: The Bill Emerson Good Samaritan Food Donation Act (42 U.S.C. § 1791)</h3>
+      </div>
+
+      <div class="qa-stack">
+        <article class="qa-card">
+          <button type="button" class="qa-accordion-trigger" aria-expanded="false">
+            <h3 class="qa-card-q">What is this law, and why was it created?</h3>
+            <span class="qa-accordion-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="qa-card-body">
+            <p>
+              The <strong>Bill Emerson Good Samaritan Food Donation Act</strong> is a federal law enacted in 1996 to encourage people, businesses, and organizations to donate safe, wholesome food instead of throwing it away or holding back out of fear of lawsuits. It creates a uniform national shield against civil and criminal liability when food or grocery products are donated and distributed in good faith to people in need.
+            </p>
+          </div>
+        </article>
+
+        <article class="qa-card">
+          <button type="button" class="qa-accordion-trigger" aria-expanded="false">
+            <h3 class="qa-card-q">Who does the law protect?</h3>
+            <span class="qa-accordion-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="qa-card-body">
+            <p>
+              When food or grocery items are donated or distributed in good faith, the law protects:
+            </p>
+            <ul>
+              <li><strong>Everyday people and community volunteers</strong> who donate food or grocery products in good faith, including people who rescue leftover crops from farms or orchards to share.</li>
+              <li><strong>Nonprofit organizations</strong> that receive, store, or distribute donated food or grocery products to people in need.</li>
+              <li><strong>Qualified direct donors</strong> (added in the 2023 update, see below) who give food directly to individuals at zero cost.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="qa-card">
+          <button type="button" class="qa-accordion-trigger" aria-expanded="false">
+            <h3 class="qa-card-q">Am I protected if I operate an independent pantry?</h3>
+            <span class="qa-accordion-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="qa-card-body">
+            <span class="qa-short-answer amber">Important Nuance: How you organize your pantry affects which part of the federal law covers you.</span>
+            <p>
+              Under the Bill Emerson Act, protection for distributing donated food specifically applies to a <strong>"nonprofit organization,"</strong> which the statute defines broadly as an incorporated <em>or unincorporated</em> entity that operates for religious, charitable, or educational purposes and <strong>does not provide net earnings to, or operate in any other manner that inures to the benefit of, any officer, employee, or shareholder</strong>.
+            </p>
+            <ul>
+              <li><strong>If you organize as a community group (2 or more people, like Buffalo Jane teaming up with neighbors, a spouse, or a BFF without personal financial gain):</strong> Legal scholars and food-law guides note that an unincorporated community group operating purely for charitable benefit may qualify as an informal nonprofit organization under the federal definition.</li>
+              <li><strong>If you act purely as one solo individual donating your own groceries directly:</strong> You are protected as an individual donor when donating food in good faith, though state Good Samaritan laws (such as New York's law below) often provide even clearer, broader protection for solo individuals.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="qa-card">
+          <button type="button" class="qa-accordion-trigger" aria-expanded="false">
+            <h3 class="qa-card-q">Do I need to be a 501(c)(3) to qualify for protection?</h3>
+            <span class="qa-accordion-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="qa-card-body">
+            <span class="qa-short-answer green">Short Answer: No. The federal statute does NOT require IRS 501(c)(3) tax-exempt status.</span>
+            <p>
+              The Bill Emerson Act's definition of a nonprofit organization explicitly includes <strong>both incorporated and unincorporated entities</strong> operating for charitable purposes without personal profit. It never requires IRS 501(c)(3) recognition as a condition for liability protection.
+            </p>
+          </div>
+        </article>
+
+        <article class="qa-card">
+          <button type="button" class="qa-accordion-trigger" aria-expanded="false">
+            <h3 class="qa-card-q">Are people who donate to my pantry protected?</h3>
+            <span class="qa-accordion-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="qa-card-body">
+            <span class="qa-short-answer green">Short Answer: Yes, when donating in good faith to a qualifying nonprofit or community pantry, or under state Good Samaritan law.</span>
+            <p>
+              Neighbors, grocery stores, and community members who donate apparently wholesome food or grocery products in good faith to a qualifying nonprofit organization (including an informal charitable community pantry group) are shielded from civil and criminal liability under the Bill Emerson Act. In states like New York, state law adds parallel donor protection as well.
+            </p>
+          </div>
+        </article>
+
+        <article class="qa-card">
+          <button type="button" class="qa-accordion-trigger" aria-expanded="false">
+            <h3 class="qa-card-q">What changed in 2023?</h3>
+            <span class="qa-accordion-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="qa-card-body">
+            <p>
+              In January 2023, Congress passed the <strong>Food Donation Improvement Act (FDIA)</strong> to modernize and expand the Bill Emerson Act in two major ways:
+            </p>
+            <ul>
+              <li><strong>Direct-to-Individual Donations Covered:</strong> Previously, businesses and institutional donors only got federal protection if they routed food through a middleman nonprofit. The 2023 update extended protection to <em>qualified direct donors</em> (such as retail grocers, restaurants, schools, and food manufacturers) giving free food directly to individuals.</li>
+              <li><strong>Low-Cost / Sliding-Scale Protection:</strong> It expanded protections to cover food distributed at a deeply discounted "good Samaritan reduced price" (no greater than the cost of handling, administering, harvesting, processing, packaging, transporting, and distributing the food), in addition to completely free distribution.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="qa-card">
+          <button type="button" class="qa-accordion-trigger" aria-expanded="false">
+            <h3 class="qa-card-q">What does the law NOT protect against?</h3>
+            <span class="qa-accordion-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="qa-card-body">
+            <span class="qa-short-answer amber">Short Answer: It does NOT protect against gross negligence, intentional misconduct, or physical property hazards.</span>
+            <ul>
+              <li><strong>Gross Negligence or Intentional Misconduct:</strong> Knowingly putting out spoiled, recalled, tampered-with, or hazardous food, or acting with conscious disregard for people's health and safety, is never protected.</li>
+              <li><strong>Physical Injuries From the Pantry Structure:</strong> The Bill Emerson Act covers <em>food and grocery product liability</em>. It does <strong>not</strong> cover someone tripping over an unanchored post, getting cut by broken window glass, or a heavy box tipping over in the wind, which is why sturdy building and homeowners insurance matter.</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+
+      <!-- SUBSECTION 2B: NEW YORK STATE FOOD DONATION LAW -->
+      <div class="qa-sublaw-header" style="margin-top: 26px;">
+        <h3>State Law Spotlight: New York State Food Donation Law (N.Y. Agric. &amp; Mkts. Law § 71-z &amp; Public Health Law § 1352-b)</h3>
+      </div>
+
+      <div class="qa-stack">
+        <article class="qa-card">
+          <button type="button" class="qa-accordion-trigger" aria-expanded="false">
+            <h3 class="qa-card-q">What additional protections does New York State provide?</h3>
+            <span class="qa-accordion-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="qa-card-body">
+            <p>
+              Every U.S. state has its own food donation Good Samaritan statute alongside federal law, and <strong>New York State provides strong, broad protections</strong> under <strong>Agriculture &amp; Markets Law § 71-z</strong> (and parallel provisions in Public Health Law).
+            </p>
+            <p>
+              Under New York law, a good-faith donor of apparently wholesome food (including canned or perishable food fit for human consumption) is <strong>not liable for civil damages or criminal penalties</strong> resulting from the condition of the food, unless the injury or illness resulted from <strong>gross negligence, recklessness, or intentional misconduct</strong>. New York also explicitly protects food donated past a manufacturer's quality or sell-by date so long as the donor makes a good-faith determination that the food remains wholesome and safe to eat.
+            </p>
+          </div>
+        </article>
+
+        <article class="qa-card">
+          <button type="button" class="qa-accordion-trigger" aria-expanded="false">
+            <h3 class="qa-card-q">Does New York State protect independent pantry stewards?</h3>
+            <span class="qa-accordion-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="qa-card-body">
+            <span class="qa-short-answer green">Short Answer: Yes. New York's statute protects good-faith individual donors and free distribution efforts without requiring 501(c)(3) status.</span>
+            <p>
+              Unlike the federal law's focus on "nonprofit organizations" for distribution, New York Agriculture &amp; Markets Law § 71-z broadly protects <strong>any individual person, volunteer, or organization</strong> that donates or distributes apparently wholesome food in good faith for free charitable use, giving independent New York stewards an important extra layer of state-level protection.
+            </p>
+          </div>
+        </article>
+
+        <article class="qa-card">
+          <button type="button" class="qa-accordion-trigger" aria-expanded="false">
+            <h3 class="qa-card-q">Are people who donate to my pantry protected under state law?</h3>
+            <span class="qa-accordion-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="qa-card-body">
+            <span class="qa-short-answer green">Short Answer: Yes. Good-faith food donors are protected under New York State law as long as they act without gross negligence or intentional harm.</span>
+            <p>
+              Neighbors, local farms, bakeries, and community members who place safe, wholesome food into your Little Free Pantry in good faith are shielded from civil and criminal liability for the condition of that food under New York's Good Samaritan food donation law.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 3: PROTECTING YOURSELF AS A PANTRY STEWARD
+         =================================================================== -->
+    <section class="qa-section" id="section-protecting-yourself" aria-labelledby="sec3Heading">
+      <div class="qa-section-banner theme-amber">
+        <span class="qa-section-num">Part 3 of 4</span>
+        <h2 id="sec3Heading">Protecting Yourself as a Pantry Steward</h2>
+        <p>Click any question below for practical steps on physical safety, homeowners insurance, and partnerships.</p>
+      </div>
+
+      <div class="qa-stack">
+        <article class="qa-card">
+          <button type="button" class="qa-accordion-trigger" aria-expanded="false">
+            <h3 class="qa-card-q">Can I be held responsible if someone gets sick or injured?</h3>
+            <span class="qa-accordion-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="qa-card-body">
+            <p>
+              It helps to separate <strong>food-related illness</strong> from <strong>physical injury on the property</strong>:
+            </p>
+            <ul>
+              <li><strong>Food-related illness:</strong> Federal and state Good Samaritan laws are specifically designed to shield good-faith donors and pantries from liability unless there is gross negligence or intentional misconduct (such as leaving out visibly spoiled, recalled, or unsealed or homemade food).</li>
+              <li><strong>Physical injury at the pantry:</strong> General premises and property liability rules still apply. If someone trips over a protruding stake, gets cut by shattered window glass, or is hurt by a pantry that tips over in the wind, a property owner or builder could face a standard premises claim, which is why safe construction and insurance review are so important.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="qa-card">
+          <button type="button" class="qa-accordion-trigger" aria-expanded="false">
+            <h3 class="qa-card-q">Will my homeowners insurance cover my pantry?</h3>
+            <span class="qa-accordion-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="qa-card-body">
+            <span class="qa-short-answer amber">Short Answer: Maybe. Many standard policies cover small yard structures and personal liability, but you should verify with your agent first.</span>
+            <p>
+              Standard homeowners policies typically include <strong>Personal Liability (Coverage E)</strong> for accidental injuries on your property, as well as coverage for small detached yard structures. However, insurers vary widely. Some treat a Little Free Pantry just like a Little Free Library or birdhouse, while others may want it noted on your policy or could view high foot traffic near the curb differently.
+            </p>
+            <p>
+              Calling your licensed insurance agent before installation (and getting their confirmation in writing or email) ensures there are no surprises if you ever need to rely on your policy.
+            </p>
+          </div>
+        </article>
+
+        <article class="qa-card">
+          <button type="button" class="qa-accordion-trigger" aria-expanded="false">
+            <h3 class="qa-card-q">Will partnering with a church or nonprofit provide insurance coverage?</h3>
+            <span class="qa-accordion-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="qa-card-body">
+            <span class="qa-short-answer">Short Answer: Only if the organization formally adopts the pantry and adds it to their general liability policy.</span>
+            <p>
+              Simply placing a pantry outside a church or accepting occasional food donations from a nonprofit does <strong>not</strong> automatically cover you under their insurance. If you partner with a church, school, or 501(c)(3) nonprofit:
+            </p>
+            <ul>
+              <li>Ask for a simple written Memorandum of Understanding (MOU) stating who owns the box, who maintains it, and whose property or general liability insurance covers the site.</li>
+              <li>If the organization officially adopts the pantry on its grounds, they can usually include it under their existing commercial general liability policy.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="qa-card">
+          <button type="button" class="qa-accordion-trigger" aria-expanded="false">
+            <h3 class="qa-card-q">What can I do to reduce my personal risk?</h3>
+            <span class="qa-accordion-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="qa-card-body">
+            <p>
+              Smart design and simple weekly habits eliminate almost every preventable hazard:
+            </p>
+            <ul>
+              <li><strong>Use Shatterproof Polycarbonate (Never Glass):</strong> Replace any real window glass with 1/4" or 3/16" clear polycarbonate so freeze-thaw swings or slammed doors never create broken glass.</li>
+              <li><strong>Anchor Against Wind &amp; Frost Heave:</strong> Set posts below the frost line, pin ground skids flush (never leave rebar sticking up!), or enclose 100–150 lbs of sandbag ballast inside freestanding bases.</li>
+              <li><strong>Keep Walkways Level &amp; Well-Lit:</strong> Place the pantry off the public sidewalk right-of-way with a flat, slip-resistant landing pad and solar lighting for safe nighttime footing.</li>
+              <li><strong>Post Clear "What to Give" Guidelines:</strong> Display a laminated sign asking donors to share only commercially sealed, unexpired, non-perishable items, and never homemade dishes, open packages, alcohol, medications, or sharp items.</li>
+              <li><strong>Do Quick Regular Checks:</strong> Check the pantry a few times a week to remove dented or leaking cans, expired items, or weather-damaged packaging, and keep a simple photo or maintenance log showing consistent good-faith care.</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 4: HELPFUL RESOURCES
+         =================================================================== -->
+    <section class="qa-section" id="section-helpful-resources" aria-labelledby="sec4Heading">
+      <div class="qa-section-banner theme-sky">
+        <span class="qa-section-num">Part 4 of 4</span>
+        <h2 id="sec4Heading">Helpful Resources</h2>
+        <p>Official statutory texts and university food-law guides for readers who want to read the actual laws.</p>
+      </div>
+
+      <div class="resources-grid">
+        <div class="resource-link-card">
+          <div>
+            <h4>Bill Emerson Good Samaritan Food Donation Act (42 U.S.C. § 1791)</h4>
+            <p>Full federal statutory text on Cornell Legal Information Institute, including the 2023 Food Donation Improvement Act updates.</p>
+          </div>
+          <a class="resource-ext-btn" href="https://www.law.cornell.edu/uscode/text/42/1791" target="_blank" rel="noopener noreferrer">
+            <span>Read Federal Statute (42 U.S.C. § 1791)</span>
+            <span>↗</span>
+          </a>
+        </div>
+
+        <div class="resource-link-card">
+          <div>
+            <h4>USDA Good Samaritan Food Donation FAQ</h4>
+            <p>Official U.S. Department of Agriculture overview explaining federal food donation protections and the 2023 expansion.</p>
+          </div>
+          <a class="resource-ext-btn" href="https://www.usda.gov/foodlossandwaste/donating" target="_blank" rel="noopener noreferrer">
+            <span>View USDA Donation Guidance</span>
+            <span>↗</span>
+          </a>
+        </div>
+
+        <div class="resource-link-card">
+          <div>
+            <h4>New York State Food Donation Law (N.Y. Agric. &amp; Mkts. Law § 71-z)</h4>
+            <p>Official New York State Senate statutory text covering liability protections for good-faith food donors and distribution.</p>
+          </div>
+          <a class="resource-ext-btn" href="https://www.nysenate.gov/legislation/laws/AGM/71-Z" target="_blank" rel="noopener noreferrer">
+            <span>Read NY Law (§ 71-z)</span>
+            <span>↗</span>
+          </a>
+        </div>
+
+        <div class="resource-link-card">
+          <div>
+            <h4>Harvard Food Law &amp; Policy Clinic (FLPC) Liability Guides</h4>
+            <p>Plain-English legal fact sheets analyzing federal and state Good Samaritan protections, date labels, and direct food sharing.</p>
+          </div>
+          <a class="resource-ext-btn" href="https://chlpi.org/project/food-law-and-policy-clinic/" target="_blank" rel="noopener noreferrer">
+            <span>Explore Harvard FLPC Guides</span>
+            <span>↗</span>
+          </a>
+        </div>
+
+        <div class="resource-link-card">
+          <div>
+            <h4>IRS Charity &amp; Nonprofit 501(c)(3) Basics</h4>
+            <p>Official IRS overview of tax-exempt status, incorporation requirements, and charitable organization rules.</p>
+          </div>
+          <a class="resource-ext-btn" href="https://www.irs.gov/charities-non-profits/charitable-organizations" target="_blank" rel="noopener noreferrer">
+            <span>Read IRS 501(c)(3) Overview</span>
+            <span>↗</span>
+          </a>
+        </div>
+
+        <div class="resource-link-card">
+          <div>
+            <h4>NYS Charities Bureau Registration &amp; Guidance</h4>
+            <p>Official New York State Attorney General guide for registering a charity (Form CHAR410) and annual reporting (CHAR500).</p>
+          </div>
+          <a class="resource-ext-btn" href="https://www.charitiesnys.com/" target="_blank" rel="noopener noreferrer">
+            <span>Visit NYS Charities Bureau</span>
+            <span>↗</span>
+          </a>
+        </div>
+
+        <div class="resource-link-card">
+          <div>
+            <h4>Pantry Peeps Builds &amp; Safety Schematics</h4>
+            <p>Ready to build or upcycle? View our 3D blueprints, anchoring options, shatterproof glazing specs, and pre-launch checklist.</p>
+          </div>
+          <a class="resource-ext-btn" href="https://pantrypeeps.org/builds/">
+            <span>Go to Pantry Builds Guide</span>
+            <span>→</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         PERSONAL OPINIONS & PROFESSIONAL DISCLAIMER (BOTTOM OF PAGE)
+         =================================================================== -->
+    <aside class="legal-disclaimer-box" role="note" aria-labelledby="disclaimerHeading" style="margin-top: 28px; margin-bottom: 0;">
+      <h3 id="disclaimerHeading">⚖️ Personal Opinions &amp; Community Information Only (Not Legal, Tax, or Insurance Advice)</h3>
+      <p>
+        Pantry Peeps is a grassroots community resource, not a law firm, CPA, or insurance agency. Everything written on this page reflects my <strong>personal opinions, research, and grassroots experience</strong>—and because laws, local ordinances, and individual setups vary, the information shared here could be interpreted or applied differently depending on your situation. We are not here to give legal advice or tell you how the law applies to you, and we assume no liability for how you use this information. Instead, this page points you to publicly available laws, common questions neighbors ask, and official sources you can read for yourself. Please consult the appropriate licensed professional if you want formal advice for your pantry:
+      </p>
+      <div class="attorney-specialist-grid">
+        <div class="specialist-chip">
+          <strong>Nonprofit &amp; Tax-Exempt Attorney (or CPA)</strong>
+          <span>For forming a nonprofit corporation, applying for 501(c)(3) tax-exempt status, or setting up fiscal sponsorship.</span>
+        </div>
+        <div class="specialist-chip">
+          <strong>Local Land Use / Municipal Attorney</strong>
+          <span>For city zoning codes, sidewalk right-of-way rules, HOA covenants, and public park permits.</span>
+        </div>
+        <div class="specialist-chip">
+          <strong>General Counsel, Liability, or Food Law Attorney</strong>
+          <span>For formal liability questions and food donation statutes (local legal aid clinics also offer free nonprofit consults).</span>
+        </div>
+        <div class="specialist-chip">
+          <strong>Licensed Homeowners or Commercial Insurance Agent</strong>
+          <span>For reviewing your existing property policy or adding coverage for a pantry on your land.</span>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Shared Pantry Peeps Footer -->
+  <footer class="pp-sub-footer">
+    <div class="pp-sub-footer-links">
+      <a href="https://pantrypeeps.org/">Home</a>
+      <a href="https://pantrypeeps.org/privacy/">Privacy Policy</a>
+      <a href="https://pantrypeeps.org/privacy/#affiliate-disclosure">Affiliate Disclosure</a>
+    </div>
+    <div>Pantry Peeps • Little Free Pantry Community Resource</div>
+  </footer>
+
+  <a class="pp-sub-top-btn" href="#top">↑ Top</a>
+
+  <script>
+    (function () {
+      const menuToggle = document.getElementById("ppMenuToggle");
+      const dropdownList = document.getElementById("ppDropdownList");
+      if (menuToggle && dropdownList) {
+        menuToggle.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const isOpen = dropdownList.classList.toggle("is-open");
+          menuToggle.setAttribute("aria-expanded", String(isOpen));
+        });
+        document.addEventListener("click", (e) => {
+          if (!dropdownList.contains(e.target) && !menuToggle.contains(e.target)) {
+            dropdownList.classList.remove("is-open");
+            menuToggle.setAttribute("aria-expanded", "false");
+          }
+        });
+      }
+
+      /* Accordion Q&A Toggle Logic */
+      const qaCards = document.querySelectorAll(".qa-card");
+
+      function setCardOpen(card, open) {
+        const trigger = card.querySelector(".qa-accordion-trigger");
+        const icon = card.querySelector(".qa-accordion-icon");
+        card.classList.toggle("is-open", open);
+        if (trigger) trigger.setAttribute("aria-expanded", String(open));
+        if (icon) icon.textContent = open ? "−" : "+";
+      }
+
+      qaCards.forEach((card) => {
+        const trigger = card.querySelector(".qa-accordion-trigger");
+        if (!trigger) return;
+        trigger.addEventListener("click", () => {
+          const willOpen = !card.classList.contains("is-open");
+          setCardOpen(card, willOpen);
+        });
+      });
+
+      /* Mini Jeopardy Hero Cat Easter Egg */
+      const heroJeopardyEgg = document.getElementById("qaHeroJeopardyEgg");
+      const jpClueHeader = document.getElementById("jpClueHeader");
+      const jpClueLine1 = document.getElementById("jpClueLine1");
+      const jpClueLine2 = document.getElementById("jpClueLine2");
+      const jpClueQuestion = document.getElementById("jpClueQuestion");
+      const jpClues = [
+        {
+          header: "CATS RULE \u2022 $1,000",
+          line1: "Abe Lincoln's calico cat, the first",
+          line2: "feline to dine at the White House:",
+          question: "Who is Tabby?"
+        },
+        {
+          header: "CAT TALES \u2022 $200",
+          line1: "Andrew Lloyd Webber debuted this",
+          line2: "play on Broadway in 1982:",
+          question: "What is Cats?"
+        }
+      ];
+      let jpClickCount = 0;
+      let jpResetTimer = null;
+
+      if (heroJeopardyEgg) {
+        function triggerHeroJeopardy() {
+          if (jpResetTimer) {
+            clearTimeout(jpResetTimer);
+            jpResetTimer = null;
+          }
+          const clueIdx = jpClickCount % jpClues.length;
+          const activeClue = jpClues[clueIdx];
+          jpClickCount += 1;
+
+          if (jpClueHeader) jpClueHeader.textContent = activeClue.header;
+          if (jpClueLine1) jpClueLine1.textContent = activeClue.line1;
+          if (jpClueLine2) jpClueLine2.textContent = activeClue.line2;
+          if (jpClueQuestion) jpClueQuestion.textContent = activeClue.question;
+
+          heroJeopardyEgg.setAttribute("data-jp-clue", String(clueIdx));
+          heroJeopardyEgg.classList.remove("is-jeopardy-open");
+          void heroJeopardyEgg.offsetWidth;
+          heroJeopardyEgg.classList.add("is-jeopardy-open");
+          heroJeopardyEgg.setAttribute("aria-expanded", "true");
+
+          jpResetTimer = setTimeout(() => {
+            heroJeopardyEgg.classList.remove("is-jeopardy-open");
+            heroJeopardyEgg.removeAttribute("data-jp-clue");
+            heroJeopardyEgg.setAttribute("aria-expanded", "false");
+            jpResetTimer = null;
+          }, 5000);
+        }
+        heroJeopardyEgg.addEventListener("click", triggerHeroJeopardy);
+        heroJeopardyEgg.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            triggerHeroJeopardy();
+          }
+        });
+      }
+
+      const jumpButtons = document.querySelectorAll("[data-jump-target]");
+      jumpButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const targetId = btn.getAttribute("data-jump-target");
+          const targetSection = targetId ? document.getElementById(targetId) : null;
+          if (!targetSection) return;
+
+          jumpButtons.forEach((b) => b.classList.toggle("is-active", b === btn));
+          const headerOffset = 78;
+          const topPos = targetSection.getBoundingClientRect().top + window.scrollY - headerOffset;
+          window.scrollTo({ top: Math.max(0, topPos), behavior: "smooth" });
+        });
+      });
+
+      /* Game Show Host Cat Interactive Buzzer Logic */
+      const gameShowData = {
+        solo: {
+          quote: "\"I'm putting up and stocking the pantry myself, or neighbors help stock it with donations.\"",
+          badge: "Considered: Independent Pantry",
+          badgeClass: "",
+          whatYouAre: "An independent pantry run by one person, including when neighbors drop off food to help stock it.",
+          paperwork: "Individual setup cared for by one steward.",
+          protection: "Covered as an individual food donor under federal law and covered for free food sharing under state Good Samaritan laws like New York's.",
+          tax: "Standard individual rules apply."
+        },
+        cats: {
+          quote: "\"Me and my 3 cats are running this pantry from our front porch!\"",
+          badge: "Considered: Independent Pantry",
+          badgeClass: "",
+          whatYouAre: "An independent pantry run by one person with feline supervisors on duty.",
+          paperwork: "Individual setup cared for by one steward and likely very bossy cats.",
+          protection: "Covered as an individual food donor under federal law and covered for free food sharing under state Good Samaritan laws like New York's.",
+          tax: "Standard individual rules apply and the cat tax of 2 empty boxes, some crinkle brown paper and a bag a treats a month."
+        },
+        spouse: {
+          quote: "\"My spouse (or my BFF) and I are teaming up to run this pantry together.\"",
+          badge: "Considered: Informal Nonprofit Group Pantry",
+          badgeClass: "is-group",
+          whatYouAre: "An informal nonprofit group pantry shared by two people working together for the community without personal profit.",
+          paperwork: "Unincorporated group of two or more people.",
+          protection: "Eligible to meet the federal Bill Emerson Act's definition of an unincorporated nonprofit organization sharing food in good faith.",
+          tax: "Standard individual rules apply."
+        },
+        neighbors: {
+          quote: "\"Our block club or group of neighbors shares restocking and upkeep duties.\"",
+          badge: "Considered: Informal Nonprofit Group Pantry",
+          badgeClass: "is-group",
+          whatYouAre: "An informal nonprofit group pantry shared by neighbors working together for the community without personal profit.",
+          paperwork: "Unincorporated group of neighbors.",
+          protection: "Eligible to meet the federal Bill Emerson Act's definition of an unincorporated nonprofit organization sharing food in good faith.",
+          tax: "Standard individual rules apply."
+        },
+        my501: {
+          quote: "\"I have my own incorporated nonprofit and IRS 501(c)(3) status for this work.\"",
+          badge: "Considered: 501(c)(3) Charity Pantry",
+          badgeClass: "is-org",
+          whatYouAre: "A pantry operated by your own formal 501(c)(3) charity organization.",
+          paperwork: "Incorporated nonprofit with IRS 501(c)(3) status.",
+          protection: "Covered as an established nonprofit organization under federal and state food donation laws.",
+          tax: "Federal income tax applies to 501(c)(3) filing, and store sales tax depends on state exemption paperwork."
+        },
+        church: {
+          quote: "\"Our church or existing 501(c)(3) charity is hosting and overseeing the pantry.\"",
+          badge: "Considered: Existing Organization Pantry",
+          badgeClass: "is-org",
+          whatYouAre: "A pantry operated under an existing church or nonprofit organization.",
+          paperwork: "Program or ministry under an existing church or nonprofit.",
+          protection: "Covered as an established nonprofit organization under federal and state food donation laws.",
+          tax: "Federal income tax applies to 501(c)(3) filing, and store sales tax depends on state exemption paperwork."
+        },
+        business: {
+          quote: "\"Our local credit union, shop, or cafe wants to host a pantry outside.\"",
+          badge: "Considered: Business-Hosted Pantry",
+          badgeClass: "is-biz",
+          whatYouAre: "A community pantry hosted by a business.",
+          paperwork: "Hosted by an existing business entity.",
+          protection: "Covered under the 2023 federal Food Donation Improvement Act for businesses giving free food directly to individuals, alongside state food laws.",
+          tax: "Standard business and state sales tax rules apply."
+        }
+      };
+
+      const gameShowStage = document.getElementById("pantryGameShow");
+      const gsBuzzers = document.querySelectorAll(".gs-buzzer-btn");
+      const gsQuote = document.getElementById("gsQuote");
+      const gsBadge = document.getElementById("gsBadge");
+      const gsWhatYouAre = document.getElementById("gsWhatYouAre");
+      const gsPaperwork = document.getElementById("gsPaperwork");
+      const gsProtection = document.getElementById("gsProtection");
+      const gsTax = document.getElementById("gsTax");
+      let buzzTimer = null;
+
+      gsBuzzers.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const key = btn.getAttribute("data-gs-key");
+          const info = key && gameShowData[key];
+          if (!info) return;
+
+          gsBuzzers.forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle("is-selected", active);
+            b.setAttribute("aria-selected", String(active));
+          });
+
+          if (gsQuote) gsQuote.textContent = info.quote;
+          if (gsBadge) {
+            gsBadge.textContent = info.badge;
+            gsBadge.className = "gs-status-badge" + (info.badgeClass ? " " + info.badgeClass : "");
+          }
+          if (gsWhatYouAre) gsWhatYouAre.textContent = info.whatYouAre;
+          if (gsPaperwork) gsPaperwork.textContent = info.paperwork;
+          if (gsProtection) gsProtection.textContent = info.protection;
+          if (gsTax) gsTax.textContent = info.tax;
+
+          if (gameShowStage) {
+            if (buzzTimer) clearTimeout(buzzTimer);
+            gameShowStage.classList.remove(
+              "is-buzzing",
+              "mode-solo",
+              "mode-cats",
+              "mode-spouse",
+              "mode-neighbors",
+              "mode-my501",
+              "mode-church",
+              "mode-business"
+            );
+            void gameShowStage.offsetWidth;
+            gameShowStage.classList.add("is-buzzing", "mode-" + key);
+            buzzTimer = setTimeout(() => {
+              gameShowStage.classList.remove("is-buzzing");
+              buzzTimer = null;
+            }, 850);
+          }
+        });
+      });
+    })();
+  </script>
+
+</body>
+</html>
