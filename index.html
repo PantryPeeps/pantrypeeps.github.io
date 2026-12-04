@@ -483,6 +483,11 @@
 
     /* Mobile Layout (Baked-In Descriptions) */
     @media (max-width: 780px) {
+      .hub-stage {
+        align-items: flex-start;
+        padding-top: 14px;
+      }
+
       .hub-grid {
         grid-template-columns: repeat(2, 1fr);
         gap: 16px 12px;
@@ -567,12 +572,11 @@
     }
 
     .pp-home-qa-row {
-      grid-column: 1 / -1;
       width: 100%;
       display: flex;
       justify-content: center;
       align-items: center;
-      margin: 22px auto 26px;
+      margin: 0 auto 26px;
       padding: 0 16px;
     }
 
@@ -656,7 +660,7 @@
 
     @media (max-width: 540px) {
       .pp-home-qa-row {
-        margin: 18px auto 22px;
+        margin: 0 auto 22px;
         padding: 0 12px;
       }
 
@@ -775,6 +779,27 @@
 
     <main class="hub-stage">
       <nav class="hub-nav" aria-label="Pantry Peeps Hubs">
+        <div class="pp-home-qa-row">
+          <a class="pp-home-qa-rect-btn" href="https://pantrypeeps.org/steward-qa/" aria-label="Starting a Pantry? Q&amp;A, Laws &amp; Protections">
+            <span class="pp-home-qa-qmark-badge" aria-hidden="true">
+              <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path
+                  d="M16.5 17.5C16.5 13.1 19.9 10 24.3 10C28.8 10 32 13 32 17.1C32 20.1 30.3 21.9 27.6 23.6C25.5 24.9 24.6 26.1 24.6 28.4V29.5"
+                  stroke="#FFFFFF"
+                  stroke-width="5.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <circle cx="24.6" cy="36.5" r="3.1" fill="#FFFFFF" />
+              </svg>
+            </span>
+            <span class="pp-home-qa-text">
+              <span class="pp-home-qa-title">Starting a Pantry? Q&amp;A</span>
+              <span class="pp-home-qa-sub">Laws, Nonprofits &amp; Steward Protections &rarr;</span>
+            </span>
+          </a>
+        </div>
+
         <div class="hub-grid">
         <a class="hub-item" href="/deals/">
           <div class="hub-badge-wrap">
@@ -888,27 +913,6 @@
           <span class="hub-label">The Pantry Playbook</span>
           <span class="hub-desc">Promoting your pantry, donor support, kitchen hacks, rebate codes &amp; couponing guides.</span>
         </a>
-
-        <div class="pp-home-qa-row">
-          <a class="pp-home-qa-rect-btn" href="https://pantrypeeps.org/steward-qa/" aria-label="Starting a Pantry? Q&amp;A, Laws &amp; Protections">
-            <span class="pp-home-qa-qmark-badge" aria-hidden="true">
-              <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path
-                  d="M16.5 17.5C16.5 13.1 19.9 10 24.3 10C28.8 10 32 13 32 17.1C32 20.1 30.3 21.9 27.6 23.6C25.5 24.9 24.6 26.1 24.6 28.4V29.5"
-                  stroke="#FFFFFF"
-                  stroke-width="5.2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                />
-                <circle cx="24.6" cy="36.5" r="3.1" fill="#FFFFFF" />
-              </svg>
-            </span>
-            <span class="pp-home-qa-text">
-              <span class="pp-home-qa-title">Starting a Pantry? Q&amp;A</span>
-              <span class="pp-home-qa-sub">Laws, Nonprofits &amp; Steward Protections &rarr;</span>
-            </span>
-          </a>
-        </div>
 
         <a class="hub-item" href="/storefront/">
           <div class="hub-badge-wrap">
