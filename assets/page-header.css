@@ -1,46 +1,46 @@
-/* Shared Pantry Peeps typography, based on the How to Give page. */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@800;900&family=Plus+Jakarta+Sans:wght@400..800&display=swap');
+
+:root {
+  --pp-text-font: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --pp-heading-font: 'Outfit', var(--pp-text-font);
+}
+
 html,
 body,
-button,
 input,
 select,
 textarea {
-  font-family: Inter, system-ui, sans-serif;
+  font-family: var(--pp-text-font);
 }
 
-.hero-title,
-.builds-hero-title,
-.deals-compact-title,
-.intro h1,
-.htg-hero-title,
-.crayon-title,
-.carekits-hero h1,
-.map-hero-title,
-.playbook-hero-title,
-main.shell > h1,
-.recipes-hero-title,
-.recipe-detail-header .recipe-detail-title,
-.resources-hero h1,
-.page-header h1,
-.storefront-hero-title,
-#ui-panel h1 {
-  font-family: Inter, system-ui, sans-serif;
+body {
+  font-weight: 400;
+}
+
+/* Apply the same title hierarchy to the shared and standalone headers. */
+h1,
+.pp-brand,
+.pp-brand-link,
+.pp-sub-center a {
+  font-family: var(--pp-heading-font) !important;
+  font-weight: 900 !important;
+}
+
+h2,
+h3,
+h4,
+h5,
+h6,
+.step-title,
+.season-title-bar {
+  font-family: var(--pp-heading-font) !important;
+  font-weight: 800 !important;
+}
+
+button,
+[role="button"],
+.pp-home-qa-rect-btn,
+.social-pill {
+  font-family: var(--pp-text-font) !important;
   font-weight: 800;
-}
-
-.hero-sub,
-.builds-hero-desc,
-.intro .lead,
-.htg-hero-desc,
-.crayon-note,
-.carekits-hero p,
-.map-hero-desc,
-.playbook-hero-desc,
-.recipes-hero-desc,
-.resources-hero p,
-.page-header .intro-text,
-.storefront-hero-desc,
-#ui-panel .subtitle {
-  font-family: Inter, system-ui, sans-serif;
-  font-weight: 700;
 }
