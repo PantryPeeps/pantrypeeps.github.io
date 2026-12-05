@@ -2,6 +2,28 @@
   {
     "week": "2026-11-30",
     "retailer": "Amazon",
+    "category": "Hygiene",
+    "affiliate": true,
+    "deal_type": "subscribe-save",
+    "deal_badge": "SUBSCRIBE & SAVE",
+    "deal_info": "Subscribe & Save was shown for this item. Check the product page for current availability.",
+    "title": "Amazon Essentials Liquid Hand Soap – Fresh Scent",
+    "size": "6 pack · 7.5 fl oz each",
+    "note": "Cleaning products are always appreciated.",
+    "image": "https://images.dealcatcher.com/offers/dd093382-3000-4987-913d-8f32c04f1dd1.jpeg",
+    "slug": "amazon-essentials-liquid-hand-soap-6-pack",
+    "search_terms": [
+      "Amazon Essentials",
+      "liquid hand soap",
+      "fresh scent",
+      "hygiene",
+      "cleaning"
+    ],
+    "url": "https://link.amazon/B08lMvt7L"
+  },
+  {
+    "week": "2026-11-30",
+    "retailer": "Amazon",
     "category": "Pantry Food",
     "affiliate": true,
     "deal_type": "stacked",
