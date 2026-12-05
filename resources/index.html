@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="More than just a directory, this space is built to help neighbors navigate support with clarity and dignity, breaking down eligibility myths and local assistance programs.">
   <title>Community Resources | Pantry Peeps</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="/nav.css?v=20261202-2">
   <style>
     
@@ -21,7 +23,7 @@
       --pp-muted: #334155;
       --pp-yt: #FF0000;
       --pp-fb: #1877F2;
-      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     }
 
     *, *::before, *::after {
@@ -35,12 +37,15 @@
       overflow-x: hidden;
       background: var(--pp-bg);
       color: var(--pp-ink);
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      font-weight: 400;
       line-height: 1.58;
     }
 
     h1, h2, h3, .pp-display-font {
-      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-      letter-spacing: -0.01em;
+      font-family: 'Outfit', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      font-weight: 900;
+      letter-spacing: -0.025em;
     }
 
     /* ==========================================================================
@@ -73,16 +78,29 @@
 
     .resources-hero h1 {
       margin: 0 0 10px;
-      font-size: clamp(1.75rem, 3.5vw, 2.4rem);
-      font-weight: 700;
-      line-height: 1.08;
+      font-family: 'Outfit', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      font-size: clamp(1.95rem, 3.8vw, 2.65rem);
+      font-weight: 900;
+      letter-spacing: -0.025em;
+      line-height: 1.05;
+      color: var(--pp-ink);
+    }
+
+    .resources-hero-subhead {
+      display: block;
+      margin-top: 4px;
+      font-family: 'Outfit', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      font-size: clamp(1.2rem, 2.3vw, 1.55rem);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1.18;
       color: var(--pp-ink);
     }
 
     .resources-hero p {
       margin: 0;
       font-size: 0.98rem;
-      font-weight: 700;
+      font-weight: 400;
       line-height: 1.52;
       color: var(--pp-ink);
     }
@@ -206,9 +224,9 @@
 
     .res-crisis-title {
       display: block;
-      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-      font-size: 1.08rem;
-      font-weight: 700;
+      font-family: 'Outfit', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      font-size: 1.12rem;
+      font-weight: 900;
       color: #881337;
       line-height: 1.2;
       margin-bottom: 2px;
@@ -216,8 +234,8 @@
 
     .res-crisis-sub {
       margin: 0;
-      font-size: 0.84rem;
-      font-weight: 700;
+      font-size: 0.86rem;
+      font-weight: 400;
       color: var(--pp-ink);
     }
 
@@ -352,6 +370,140 @@
       background: var(--pp-cyan);
     }
 
+    .res-jump-pill.is-hidden {
+      display: none;
+    }
+
+    /* ==========================================================================
+       716 COUNTY COLLAPSIBLE ACCORDION SEGMENTS (ERIE & NIAGARA + 3 OTHER 716 COUNTIES)
+       ========================================================================== */
+    .county-accordion-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+
+    .county-accordion-panel {
+      background: var(--pp-white);
+      border: 3px solid var(--pp-ink);
+      box-shadow: 6px 6px 0 var(--pp-ink);
+      border-radius: 18px;
+      overflow: hidden;
+      scroll-margin-top: 84px;
+    }
+
+    .county-accordion-trigger {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 18px 22px;
+      border: 0;
+      text-align: left;
+      cursor: pointer;
+      transition: background-color 0.14s ease, filter 0.14s ease;
+    }
+
+    .county-accordion-trigger:hover {
+      filter: brightness(0.98);
+    }
+
+    .county-accordion-panel.theme-metro .county-accordion-trigger {
+      background: linear-gradient(135deg, #E0F2FE 0%, #BAE6FD 100%);
+    }
+
+    .county-accordion-panel.theme-chautauqua .county-accordion-trigger {
+      background: linear-gradient(135deg, #DCFCE7 0%, #BBF7D0 100%);
+    }
+
+    .county-accordion-panel.theme-cattaraugus .county-accordion-trigger {
+      background: linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%);
+    }
+
+    .county-accordion-panel.theme-allegany .county-accordion-trigger {
+      background: linear-gradient(135deg, #F3E8FF 0%, #DDD6FE 100%);
+    }
+
+    .county-accordion-panel.is-open .county-accordion-trigger {
+      border-bottom: 3px solid var(--pp-ink);
+    }
+
+    .county-trigger-copy {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .county-trigger-kicker {
+      display: inline-block;
+      padding: 2px 10px;
+      background: var(--pp-ink);
+      color: var(--pp-yellow);
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 5px;
+    }
+
+    .county-trigger-title {
+      margin: 0 0 3px;
+      font-size: clamp(1.28rem, 2.7vw, 1.7rem);
+      font-weight: 900;
+      line-height: 1.15;
+      color: var(--pp-ink);
+    }
+
+    .county-trigger-sub {
+      margin: 0;
+      font-size: 0.86rem;
+      font-weight: 400;
+      color: var(--pp-muted);
+    }
+
+    .county-accordion-icon {
+      flex-shrink: 0;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--pp-yellow);
+      border: 2.5px solid var(--pp-ink);
+      box-shadow: 2px 2px 0 var(--pp-ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      font-weight: 900;
+      line-height: 1;
+      color: var(--pp-ink);
+      transition: transform 0.18s ease, background-color 0.15s ease;
+    }
+
+    .county-accordion-panel.is-open .county-accordion-icon {
+      background: var(--pp-white);
+      transform: rotate(180deg);
+    }
+
+    .county-accordion-body {
+      display: none;
+      padding: 20px 22px 24px;
+      background: var(--pp-bg);
+    }
+
+    .county-accordion-panel.is-open .county-accordion-body {
+      display: block;
+    }
+
+    .county-accordion-body .res-category-block:last-child {
+      margin-bottom: 0;
+    }
+
+    .res-county-tag.chautauqua { color: #15803D; border-bottom-color: #16A34A; }
+    .res-county-tag.cattaraugus { color: #B45309; border-bottom-color: #D97706; }
+    .res-county-tag.allegany { color: #6D28D9; border-bottom-color: #7C3AED; }
+
     /* ==========================================================================
        FEATURED SPOTLIGHT CARD (NEW YORK HEAP RENTER MYTH-BUSTER & FUTURE VIDEOS)
        ========================================================================== */
@@ -384,7 +536,7 @@
     .spotlight-card h2 {
       margin: 0 0 10px;
       font-size: clamp(1.5rem, 3vw, 2.05rem);
-      font-weight: 700;
+      font-weight: 900;
       line-height: 1.15;
       color: var(--pp-ink);
     }
@@ -392,7 +544,7 @@
     .spotlight-lead {
       margin: 0 0 20px;
       font-size: 0.96rem;
-      font-weight: 600;
+      font-weight: 400;
       color: var(--pp-muted);
     }
 
@@ -491,7 +643,7 @@
       flex-direction: column;
       gap: 11px;
       font-size: 0.9rem;
-      font-weight: 600;
+      font-weight: 400;
       line-height: 1.5;
       color: #1E293B;
     }
@@ -502,12 +654,38 @@
     }
 
     .resource-action-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
       margin-top: 18px;
       padding-top: 16px;
       border-top: 2px dashed rgba(11, 25, 44, 0.2);
+      align-items: stretch;
+    }
+
+    @media (max-width: 780px) {
+      .resource-action-group {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .resource-action-group .res-btn-primary,
+    .resource-action-group .res-btn-secondary,
+    .resource-action-group .res-hotline-pill {
+      width: 100%;
+      justify-content: center;
+      text-align: center;
+      min-height: 46px;
+      padding: 10px 14px;
+      line-height: 1.25;
+      box-shadow: 4px 4px 0 var(--pp-ink);
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .resource-action-group .res-hotline-pill:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 5px 5px 0 var(--pp-ink);
+      background: #FEF9C3;
     }
 
     .spotlight-card h2 {
@@ -728,9 +906,10 @@
       border: 3px solid var(--pp-ink);
       box-shadow: 6px 6px 0 var(--pp-ink);
       border-radius: 18px;
-      padding: 22px 24px;
-      margin-bottom: 26px;
+      padding: 0;
+      margin-bottom: 18px;
       scroll-margin-top: 84px;
+      overflow: hidden;
     }
 
     .res-category-block.is-hidden {
@@ -738,15 +917,65 @@
     }
 
     .res-cat-header {
+      width: 100%;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 12px 16px;
-      border: 2.5px solid var(--pp-ink);
-      border-radius: 14px;
-      margin-bottom: 18px;
+      padding: 14px 18px;
+      border: 0;
+      border-radius: 0;
+      margin-bottom: 0;
+      text-align: left;
+      cursor: pointer;
+      transition: filter 0.14s ease;
+    }
+
+    .res-cat-header:hover {
+      filter: brightness(0.97);
+    }
+
+    .res-category-block.is-open .res-cat-header {
+      border-bottom: 2.5px solid var(--pp-ink);
+    }
+
+    .res-cat-header-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .res-cat-toggle-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--pp-white);
+      border: 2px solid var(--pp-ink);
+      box-shadow: 2px 2px 0 var(--pp-ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      font-weight: 900;
+      line-height: 1;
+      color: var(--pp-ink);
+      transition: transform 0.16s ease, background-color 0.14s ease;
+    }
+
+    .res-category-block.is-open .res-cat-toggle-icon {
+      background: var(--pp-yellow);
+    }
+
+    .res-cat-body {
+      display: none;
+      padding: 18px 20px 20px;
+      background: var(--pp-white);
+    }
+
+    .res-category-block.is-open .res-cat-body {
+      display: block;
     }
 
     .res-cat-header.theme-food { background: #DCFCE7; }
@@ -761,7 +990,7 @@
     .res-cat-header h2 {
       margin: 0;
       font-size: clamp(1.3rem, 2.6vw, 1.65rem);
-      font-weight: 700;
+      font-weight: 900;
       color: var(--pp-ink);
     }
 
@@ -841,9 +1070,9 @@
 
     .res-org-name {
       margin: 0;
-      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-      font-size: 1.12rem;
-      font-weight: 700;
+      font-family: 'Outfit', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      font-size: 1.15rem;
+      font-weight: 900;
       line-height: 1.22;
       color: var(--pp-ink);
     }
@@ -873,8 +1102,8 @@
 
     .res-org-summary {
       margin: 0;
-      font-size: 0.86rem;
-      font-weight: 600;
+      font-size: 0.88rem;
+      font-weight: 400;
       line-height: 1.44;
       color: var(--pp-muted);
     }
@@ -941,8 +1170,8 @@
       margin-top: 0;
       padding-top: 0;
       border-top: 0 dashed rgba(11, 25, 44, 0.25);
-      font-size: 0.82rem;
-      font-weight: 600;
+      font-size: 0.84rem;
+      font-weight: 400;
       line-height: 1.48;
       color: #1E293B;
       transition: max-height 0.26s ease, opacity 0.2s ease, margin-top 0.2s ease, padding-top 0.2s ease;
@@ -1024,8 +1253,8 @@
     .res-reminders-banner ul {
       margin: 0;
       padding-left: 20px;
-      font-size: 0.88rem;
-      font-weight: 700;
+      font-size: 0.9rem;
+      font-weight: 400;
       color: var(--pp-ink);
       display: flex;
       flex-direction: column;
@@ -1116,13 +1345,16 @@
     <!-- Cyan Hero Banner + Interactive Towering Phone Books & Chunky Fluffy Tuxedo Cat -->
     <section class="resources-hero">
       <div class="resources-hero-copy">
-        <h1>Community Resources</h1>
+        <h1>
+          Community Resources
+          <span class="resources-hero-subhead">Help Across Five Western New York Counties</span>
+        </h1>
         <p>
-          More than just a directory, this space is built to help neighbors navigate support with clarity and dignity. We spotlight marginalized groups who may not realize they qualify for assistance, break down confusing eligibility rules and common misunderstandings, and highlight the full depth of what 211 and local Western New York programs actually offer.
+          More than just a directory, this space is built to help neighbors across Erie, Niagara, Chautauqua, Cattaraugus, and Allegany counties navigate support that can sometimes feel overwhelming with clarity and dignity. Look for spotlights on assistance options that break down confusing eligibility rules and explore what 211 and local programs actually offer, helping neighbors who might otherwise slip through the cracks find the support they qualify for and need.
         </p>
       </div>
 
-      <div class="phonebook-cat-art" id="phonebookCatEgg" role="button" tabindex="0" aria-label="Two towering stacks of old-school White Pages and Yellow Pages phone books with a chunky long-haired black-and-white cat peeking between them. Click to watch him barrel through the stacks holding a Ripples of Kindness sign.">
+      <div class="phonebook-cat-art" id="phonebookCatEgg" role="button" tabindex="0" aria-label="Two towering stacks of old-school White Pages and Yellow Pages phone books with a chunky long-haired black and white cat peeking between them. Click to watch him barrel through the stacks holding a Ripples of Kindness sign.">
         <svg viewBox="0 0 280 215" fill="none" xmlns="http://www.w3.org/2000/svg">
           <!-- Ground Shadow -->
           <ellipse cx="140" cy="204" rx="126" ry="7" fill="#0B192C" fill-opacity="0.2"></ellipse>
@@ -1130,10 +1362,10 @@
           <!-- COMIC BURSTS & FLYING PAGES (ACTION STATE) -->
           <g class="pb-burst-fx">
             <polygon points="44,34 54,18 68,26 84,12 88,28 104,32 90,44 96,58 78,52 66,64 60,48 42,50" fill="#FFFDF7" stroke="#0B192C" stroke-width="2.4" stroke-linejoin="round"></polygon>
-            <text x="72" y="42" text-anchor="middle" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="13" font-weight="700" fill="#0B192C">POF!</text>
+            <text x="72" y="42" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" fill="#0B192C">POF!</text>
 
             <polygon points="178,26 194,10 206,24 226,14 224,32 242,38 224,48 230,64 210,56 196,68 192,50 174,48" fill="#FDE02F" stroke="#0B192C" stroke-width="2.4" stroke-linejoin="round"></polygon>
-            <text x="208" y="44" text-anchor="middle" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#0B192C">CRASH!</text>
+            <text x="208" y="44" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#0B192C">CRASH!</text>
 
             <polygon points="116,12 142,6 146,24 120,30" fill="#FFFDF7" stroke="#0B192C" stroke-width="2" stroke-linejoin="round"></polygon>
             <line x1="123" y1="16" x2="138" y2="12" stroke="#64748B" stroke-width="1.6"></line>
@@ -1192,12 +1424,12 @@
             <!-- Book 2 -->
             <rect x="22" y="161" width="96" height="19" rx="3" fill="#F8FAFC" stroke="#0B192C" stroke-width="2.6"></rect>
             <rect x="22" y="161" width="13" height="19" rx="2" fill="#94A3B8" stroke="#0B192C" stroke-width="2.2"></rect>
-            <text x="74" y="174" text-anchor="middle" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="8.2" font-weight="800" fill="#0B192C">WHITE PAGES</text>
+            <text x="74" y="174" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="8.2" font-weight="800" fill="#0B192C">WHITE PAGES</text>
 
             <!-- Book 3 -->
             <rect x="19" y="142" width="96" height="19" rx="3" fill="#FFFDF7" stroke="#0B192C" stroke-width="2.6"></rect>
             <rect x="19" y="142" width="13" height="19" rx="2" fill="#CBD5E1" stroke="#0B192C" stroke-width="2.2"></rect>
-            <text x="71" y="155" text-anchor="middle" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="8.2" font-weight="800" fill="#0B192C">WHITE PAGES</text>
+            <text x="71" y="155" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="8.2" font-weight="800" fill="#0B192C">WHITE PAGES</text>
           </g>
 
           <g class="pb-stack-left-top">
@@ -1210,12 +1442,12 @@
             <!-- Book 5 -->
             <rect x="18" y="104" width="96" height="19" rx="3" fill="#FFFDF7" stroke="#0B192C" stroke-width="2.6"></rect>
             <rect x="18" y="104" width="13" height="19" rx="2" fill="#CBD5E1" stroke="#0B192C" stroke-width="2.2"></rect>
-            <text x="70" y="117" text-anchor="middle" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="8.2" font-weight="800" fill="#0B192C">WHITE PAGES</text>
+            <text x="70" y="117" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="8.2" font-weight="800" fill="#0B192C">WHITE PAGES</text>
 
             <!-- Book 6 -->
             <rect x="22" y="85" width="96" height="19" rx="3" fill="#F8FAFC" stroke="#0B192C" stroke-width="2.6"></rect>
             <rect x="22" y="85" width="13" height="19" rx="2" fill="#94A3B8" stroke="#0B192C" stroke-width="2.2"></rect>
-            <text x="74" y="98" text-anchor="middle" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="8.2" font-weight="800" fill="#0B192C">WHITE PAGES</text>
+            <text x="74" y="98" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="8.2" font-weight="800" fill="#0B192C">WHITE PAGES</text>
 
             <!-- Book 7 -->
             <rect x="20" y="66" width="96" height="19" rx="3" fill="#FFFDF7" stroke="#0B192C" stroke-width="2.6"></rect>
@@ -1225,7 +1457,7 @@
 
             <!-- Book 8 (Top White Pages Cover) -->
             <polygon points="18,66 32,48 124,48 114,66" fill="#FFFDF7" stroke="#0B192C" stroke-width="2.6" stroke-linejoin="round"></polygon>
-            <text x="72" y="60" text-anchor="middle" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="7.8" font-weight="800" fill="#0B192C">WHITE PAGES ☎</text>
+            <text x="72" y="60" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="7.8" font-weight="800" fill="#0B192C">WHITE PAGES ☎</text>
           </g>
 
           <!-- RIGHT TOWERING STACK: YELLOW PAGES -->
@@ -1233,7 +1465,7 @@
             <!-- Book 1 (Bottom) -->
             <rect x="164" y="180" width="96" height="19" rx="3" fill="#FDE02F" stroke="#0B192C" stroke-width="2.6"></rect>
             <rect x="247" y="180" width="13" height="19" rx="2" fill="#EAB308" stroke="#0B192C" stroke-width="2.2"></rect>
-            <text x="206" y="193" text-anchor="middle" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="8" font-weight="800" fill="#0B192C">YELLOW PAGES</text>
+            <text x="206" y="193" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="8" font-weight="800" fill="#0B192C">YELLOW PAGES</text>
 
             <!-- Book 2 -->
             <rect x="162" y="161" width="96" height="19" rx="3" fill="#FEF08A" stroke="#0B192C" stroke-width="2.6"></rect>
@@ -1244,14 +1476,14 @@
             <!-- Book 3 -->
             <rect x="165" y="142" width="96" height="19" rx="3" fill="#FDE02F" stroke="#0B192C" stroke-width="2.6"></rect>
             <rect x="248" y="142" width="13" height="19" rx="2" fill="#EAB308" stroke="#0B192C" stroke-width="2.2"></rect>
-            <text x="207" y="155" text-anchor="middle" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="8" font-weight="800" fill="#0B192C">YELLOW PAGES</text>
+            <text x="207" y="155" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="8" font-weight="800" fill="#0B192C">YELLOW PAGES</text>
           </g>
 
           <g class="pb-stack-right-top">
             <!-- Book 4 -->
             <rect x="163" y="123" width="96" height="19" rx="3" fill="#FEF08A" stroke="#0B192C" stroke-width="2.6"></rect>
             <rect x="246" y="123" width="13" height="19" rx="2" fill="#EAB308" stroke="#0B192C" stroke-width="2.2"></rect>
-            <text x="205" y="136" text-anchor="middle" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="8" font-weight="800" fill="#0B192C">YELLOW PAGES</text>
+            <text x="205" y="136" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="8" font-weight="800" fill="#0B192C">YELLOW PAGES</text>
 
             <!-- Book 5 -->
             <rect x="166" y="104" width="96" height="19" rx="3" fill="#FDE02F" stroke="#0B192C" stroke-width="2.6"></rect>
@@ -1262,12 +1494,12 @@
             <!-- Book 6 -->
             <rect x="162" y="85" width="96" height="19" rx="3" fill="#FEF08A" stroke="#0B192C" stroke-width="2.6"></rect>
             <rect x="245" y="85" width="13" height="19" rx="2" fill="#EAB308" stroke="#0B192C" stroke-width="2.2"></rect>
-            <text x="204" y="98" text-anchor="middle" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="8" font-weight="800" fill="#0B192C">YELLOW PAGES</text>
+            <text x="204" y="98" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="8" font-weight="800" fill="#0B192C">YELLOW PAGES</text>
 
             <!-- Book 7 -->
             <rect x="164" y="66" width="96" height="19" rx="3" fill="#FDE02F" stroke="#0B192C" stroke-width="2.6"></rect>
             <rect x="247" y="66" width="13" height="19" rx="2" fill="#EAB308" stroke="#0B192C" stroke-width="2.2"></rect>
-            <text x="206" y="79" text-anchor="middle" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="8" font-weight="800" fill="#0B192C">YELLOW PAGES</text>
+            <text x="206" y="79" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="8" font-weight="800" fill="#0B192C">YELLOW PAGES</text>
 
             <!-- Book 8 -->
             <rect x="163" y="47" width="96" height="19" rx="3" fill="#FEF08A" stroke="#0B192C" stroke-width="2.6"></rect>
@@ -1277,7 +1509,7 @@
 
             <!-- Book 9 (Top Yellow Pages Cover) -->
             <polygon points="164,47 154,30 246,30 260,47" fill="#FDE02F" stroke="#0B192C" stroke-width="2.6" stroke-linejoin="round"></polygon>
-            <text x="206" y="41" text-anchor="middle" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="7.6" font-weight="800" fill="#0B192C">☎ YELLOW PAGES</text>
+            <text x="206" y="41" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="7.6" font-weight="800" fill="#0B192C">☎ YELLOW PAGES</text>
           </g>
 
           <!-- BREAKTHROUGH ACTION CAT HOLDING "RIPPLES OF KINDNESS" SIGN -->
@@ -1325,8 +1557,8 @@
               <!-- Heart Ripple Icon on Left of Sign -->
               <path d="M89 162 C89 158.5 84.5 157.5 83 160.5 C81.5 157.5 77 158.5 77 162 C77 166.5 83 170.5 83 170.5 C83 170.5 89 166.5 89 162 Z" fill="#FB7185" stroke="#0B192C" stroke-width="1.6"></path>
               <path d="M74 173 Q83 177 92 173" stroke="#00BFE8" stroke-width="2" stroke-linecap="round" fill="none"></path>
-              <text x="150" y="163" text-anchor="middle" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="13.2" font-weight="700" fill="#0B192C">RIPPLES OF</text>
-              <text x="150" y="179" text-anchor="middle" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="14" font-weight="700" fill="#0B192C">KINDNESS</text>
+              <text x="150" y="163" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13.2" font-weight="700" fill="#0B192C">RIPPLES OF</text>
+              <text x="150" y="179" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" fill="#0B192C">KINDNESS</text>
             </g>
 
             <!-- White Fluffy Paws Gripping Top Edge of Sign (Left & Right Only) -->
@@ -1340,36 +1572,14 @@
     <!-- 24/7 Immediate Crisis & Urgent Support Bar (988 & 211) -->
     <section class="res-crisis-bar" aria-label="24/7 Crisis and Urgent Support Helplines">
       <div class="res-crisis-copy">
-        <span class="res-crisis-title">Need Immediate 24/7 Support? You Are Not Alone.</span>
-        <p class="res-crisis-sub">Free, confidential help around the clock across Western New York.</p>
+        <span class="res-crisis-title">Need Help Finding Local Services? Dial 2-1-1 Any Time.</span>
+        <p class="res-crisis-sub">Dial <strong>2-1-1</strong> any time for help finding shelter, food, utility assistance, and other services. The backup number is <a href="tel:18886969211">1-888-696-9211</a> for Erie, Niagara, Chautauqua, and Cattaraugus, or <a href="tel:18003462211">1-800-346-2211</a> for Allegany.</p>
       </div>
       <div class="res-crisis-actions">
         <a class="res-crisis-btn btn-988" href="tel:988">💬 Call or Text 988 &bull; Mental Health &amp; Suicide Crisis</a>
-        <a class="res-crisis-btn btn-211" href="tel:211">📞 Dial 211 &bull; 24/7 Shelter &amp; Urgent Help</a>
+        <a class="res-crisis-btn btn-211" href="tel:211">📞 Dial 211 &bull; Local Resources (24/7)</a>
       </div>
     </section>
-
-    <!-- Top Jump Bar & County Filter (Anchored Above All Videos & Service Blocks) -->
-    <nav class="res-nav-hub" aria-label="Filter by county and jump to support categories">
-      <div class="res-filter-row" role="group" aria-label="Filter Western New York programs by county">
-        <span class="res-hub-label">Filter Area:</span>
-        <button type="button" class="county-filter-btn is-active" data-county-filter="all">All WNY</button>
-        <button type="button" class="county-filter-btn" data-county-filter="erie">🦬 Erie County (Buffalo &amp; Surrounding)</button>
-        <button type="button" class="county-filter-btn" data-county-filter="niagara">🌊 Niagara County (Niagara Falls &amp; NT)</button>
-      </div>
-
-      <div class="res-jump-row">
-        <span class="res-hub-label">Jump To:</span>
-        <a class="res-jump-pill" href="#cat-food">🥫 Food Assistance</a>
-        <a class="res-jump-pill" href="#cat-baby">👶 Baby &amp; Maternal</a>
-        <a class="res-jump-pill" href="#cat-clothing">👕 Clothing &amp; Household</a>
-        <a class="res-jump-pill" href="#cat-housing">🏠 Housing &amp; Shelter</a>
-        <a class="res-jump-pill" href="#cat-health">🩺 Health &amp; Medicaid</a>
-        <a class="res-jump-pill" href="#cat-utilities">💡 Utilities &amp; Emergency</a>
-        <a class="res-jump-pill" href="#cat-transportation">🚌 Transportation</a>
-        <a class="res-jump-pill" href="#cat-general">⚖️ 211, Legal &amp; Job Help</a>
-      </div>
-    </nav>
 
     <!-- Featured Eligibility Myth-Buster & How-To Video Spotlights -->
     <section class="spotlight-card" id="explainer-videos" aria-labelledby="heapMythHeading">
@@ -1439,19 +1649,47 @@
 
     <!-- Quick Tip Bar for Desktop Hover / Mobile Tap -->
     <div class="res-interaction-hint" role="note">
-      <span><strong>Quick Tip:</strong> Tap any phone pill to dial right away. Hover over (desktop) or tap (mobile) any program card for street addresses, map directions, and eligibility tips.</span>
+      <span><strong>Quick Tip:</strong> Click any county tab below to open it, then click any category bar inside to view programs. Tap any phone pill to dial right away, or tap any program card for street addresses and directions.</span>
     </div>
 
     <!-- ===================================================================
-         CATEGORY 1: FOOD ASSISTANCE
+         ALL 5 COUNTIES OF THE 716: COLLAPSIBLE COUNTY SEGMENTS (CLOSED BY DEFAULT)
          =================================================================== -->
-    <section class="res-category-block" id="cat-food" aria-labelledby="catFoodHeading">
-      <div class="res-cat-header theme-food">
-        <h2 id="catFoodHeading">🥫 Food Assistance &amp; Community Meals</h2>
-        <span class="res-cat-count">12 WNY Programs</span>
-      </div>
+    <div class="county-accordion-stack">
 
-      <div class="res-cards-grid">
+      <!-- =================================================================
+           SEGMENT 1: ERIE COUNTY & NIAGARA COUNTY (INTERTWINED METRO HUB)
+           ================================================================= -->
+      <section class="county-accordion-panel theme-metro" id="panel-erie-niagara" data-county-label="Erie & Niagara" aria-labelledby="metroCountyHeading">
+        <button type="button" class="county-accordion-trigger" aria-expanded="false">
+          <div class="county-trigger-copy">
+            <span class="county-trigger-kicker">Counties 1 &amp; 2 of 5 &bull; Click to Open</span>
+            <h2 class="county-trigger-title" id="metroCountyHeading">🦬 Erie County &amp; 🌊 Niagara County</h2>
+            <p class="county-trigger-sub">Buffalo, Amherst, Cheektowaga, Lackawanna, Tonawanda, North Tonawanda, Niagara Falls, Lockport...</p>
+          </div>
+          <span class="county-accordion-icon" aria-hidden="true">+</span>
+        </button>
+
+        <div class="county-accordion-body">
+          <!-- Sub-filter inside Erie & Niagara Metro Segment -->
+          <div class="res-filter-row" style="background: #FFFFFF; padding: 12px 14px; border: 2.5px solid var(--pp-ink); border-radius: 14px; margin-bottom: 18px;" role="group" aria-label="Filter Erie and Niagara County programs">
+            <span class="res-hub-label">Narrow Metro View:</span>
+            <button type="button" class="county-filter-btn is-active" data-county-filter="all">Both Erie &amp; Niagara</button>
+            <button type="button" class="county-filter-btn" data-county-filter="erie">🦬 Erie County Only</button>
+            <button type="button" class="county-filter-btn" data-county-filter="niagara">🌊 Niagara County Only</button>
+          </div>
+
+          <!-- CATEGORY 1: FOOD ASSISTANCE -->
+          <section class="res-category-block" id="cat-food" data-cat-key="food" aria-labelledby="catFoodHeading">
+            <button type="button" class="res-cat-header theme-food" aria-expanded="false">
+              <h2 id="catFoodHeading">🥫 Food Assistance &amp; Community Meals</h2>
+              <span class="res-cat-header-right">
+                <span class="res-cat-count">12 Programs</span>
+                <span class="res-cat-toggle-icon" aria-hidden="true">+</span>
+              </span>
+            </button>
+            <div class="res-cat-body">
+              <div class="res-cards-grid">
         <article class="res-org-card" data-county="erie" tabindex="0">
           <div class="res-org-top">
             <div class="res-org-title-wrap">
@@ -1460,7 +1698,7 @@
             </div>
             <span class="res-expand-hint">+ Details</span>
           </div>
-          <p class="res-org-summary">Food pantries, mobile food markets, home-delivered meals, and SNAP outreach across WNY.</p>
+          <p class="res-org-summary">Food pantries, mobile food markets, home delivered meals, and SNAP outreach across WNY.</p>
           <div class="res-org-actions">
             <a class="res-call-btn" href="tel:7168521305">📞 716-852-1305</a>
             <a class="res-link-btn" href="https://www.feedmorewny.org/" target="_blank" rel="noopener noreferrer">🌐 Website ↗</a>
@@ -1469,26 +1707,6 @@
           <div class="res-org-details">
             <p class="res-detail-line"><strong>Address:</strong> 91 Holt St, Buffalo, NY 14206 <a class="res-map-inline" href="https://maps.google.com/?q=91+Holt+St+Buffalo+NY+14206" target="_blank" rel="noopener noreferrer">Map ↗</a></p>
             <p class="res-detail-line"><strong>Good to Know:</strong> Use their online Pantry Locator or call to find the closest partner pantry and mobile market schedule in your ZIP code.</p>
-          </div>
-        </article>
-
-        <article class="res-org-card" data-county="erie" tabindex="0">
-          <div class="res-org-top">
-            <div class="res-org-title-wrap">
-              <span class="res-county-tag erie">Erie County</span>
-              <h3 class="res-org-name">St. Luke's Mission of Mercy</h3>
-            </div>
-            <span class="res-expand-hint">+ Details</span>
-          </div>
-          <p class="res-org-summary">Free daily hot meals and emergency family food pantry bags on Buffalo's East Side.</p>
-          <div class="res-org-actions">
-            <a class="res-call-btn" href="tel:7168944476">📞 716-894-4476</a>
-            <a class="res-link-btn" href="https://www.stlukesmissionofmercy.org/" target="_blank" rel="noopener noreferrer">🌐 Website ↗</a>
-            <a class="res-link-btn fb-btn" href="https://www.facebook.com/StLukesMissionOfMercy" target="_blank" rel="noopener noreferrer">📘 Facebook ↗</a>
-          </div>
-          <div class="res-org-details">
-            <p class="res-detail-line"><strong>Address:</strong> 325 Walden Ave (Mallory Center / 17 Wilson St), Buffalo, NY 14211 <a class="res-map-inline" href="https://maps.google.com/?q=325+Walden+Ave+Buffalo+NY+14211" target="_blank" rel="noopener noreferrer">Map ↗</a></p>
-            <p class="res-detail-line"><strong>Good to Know:</strong> Serves breakfast and lunch daily with no judgment; call ahead for food pantry distribution days and ID guidelines.</p>
           </div>
         </article>
 
@@ -1540,7 +1758,7 @@
             </div>
             <span class="res-expand-hint">+ Details</span>
           </div>
-          <p class="res-org-summary">Fresh produce, meats, baked goods, and affordable everyday groceries year-round.</p>
+          <p class="res-org-summary">Fresh produce, meats, baked goods, and affordable everyday groceries year round.</p>
           <div class="res-org-actions">
             <a class="res-call-btn" href="tel:7168937222">📞 716-893-7222</a>
             <a class="res-link-btn" href="https://broadwaymarket.org/" target="_blank" rel="noopener noreferrer">🌐 Website ↗</a>
@@ -1689,19 +1907,23 @@
             <p class="res-detail-line"><strong>Good to Know:</strong> Call ahead to check current pantry distribution days and times.</p>
           </div>
         </article>
-      </div>
-    </section>
+              </div>
+            </div>
+          </section>
 
     <!-- ===================================================================
          CATEGORY 2: BABY SUPPLIES & MATERNAL SUPPORT
          =================================================================== -->
-    <section class="res-category-block" id="cat-baby" aria-labelledby="catBabyHeading">
-      <div class="res-cat-header theme-baby">
+    <section class="res-category-block" id="cat-baby" data-cat-key="baby" aria-labelledby="catBabyHeading">
+      <button type="button" class="res-cat-header theme-baby" aria-expanded="false">
         <h2 id="catBabyHeading">👶 Baby Supplies &amp; Maternal Support</h2>
-        <span class="res-cat-count">9 WNY Programs</span>
-      </div>
-
-      <div class="res-cards-grid">
+        <span class="res-cat-header-right">
+          <span class="res-cat-count">9 Programs</span>
+          <span class="res-cat-toggle-icon" aria-hidden="true">+</span>
+        </span>
+      </button>
+      <div class="res-cat-body">
+        <div class="res-cards-grid">
         <article class="res-org-card" data-county="erie" tabindex="0">
           <div class="res-org-top">
             <div class="res-org-title-wrap">
@@ -1855,7 +2077,7 @@
           </div>
           <div class="res-org-details">
             <p class="res-detail-line"><strong>Clinic Hub:</strong> 564 19th St, Niagara Falls, NY 14301 <a class="res-map-inline" href="https://maps.google.com/?q=564+19th+St+Niagara+Falls+NY+14301" target="_blank" rel="noopener noreferrer">Map ↗</a></p>
-            <p class="res-detail-line"><strong>Good to Know:</strong> Call to schedule phone or in-person appointments at the closest Niagara County WIC site.</p>
+            <p class="res-detail-line"><strong>Good to Know:</strong> Call to schedule phone or in person appointments at the closest Niagara County WIC site.</p>
           </div>
         </article>
 
@@ -1877,19 +2099,23 @@
             <p class="res-detail-line"><strong>Good to Know:</strong> Call ahead for pantry and baby supply distribution hours.</p>
           </div>
         </article>
+        </div>
       </div>
     </section>
 
     <!-- ===================================================================
          CATEGORY 3: CLOTHING & HOUSEHOLD ITEMS
          =================================================================== -->
-    <section class="res-category-block" id="cat-clothing" aria-labelledby="catClothingHeading">
-      <div class="res-cat-header theme-clothing">
+    <section class="res-category-block" id="cat-clothing" data-cat-key="clothing" aria-labelledby="catClothingHeading">
+      <button type="button" class="res-cat-header theme-clothing" aria-expanded="false">
         <h2 id="catClothingHeading">👕 Clothing &amp; Household Essentials</h2>
-        <span class="res-cat-count">8 WNY Programs</span>
-      </div>
-
-      <div class="res-cards-grid">
+        <span class="res-cat-header-right">
+          <span class="res-cat-count">8 Programs</span>
+          <span class="res-cat-toggle-icon" aria-hidden="true">+</span>
+        </span>
+      </button>
+      <div class="res-cat-body">
+        <div class="res-cards-grid">
         <article class="res-org-card" data-county="erie" tabindex="0">
           <div class="res-org-top">
             <div class="res-org-title-wrap">
@@ -2043,19 +2269,23 @@
             <p class="res-detail-line"><strong>Good to Know:</strong> Call to schedule an intake appointment for household or clothing assistance.</p>
           </div>
         </article>
+        </div>
       </div>
     </section>
 
     <!-- ===================================================================
          CATEGORY 4: HOUSING & SHELTER HELP
          =================================================================== -->
-    <section class="res-category-block" id="cat-housing" aria-labelledby="catHousingHeading">
-      <div class="res-cat-header theme-housing">
+    <section class="res-category-block" id="cat-housing" data-cat-key="housing" aria-labelledby="catHousingHeading">
+      <button type="button" class="res-cat-header theme-housing" aria-expanded="false">
         <h2 id="catHousingHeading">🏠 Housing, Emergency Shelter &amp; Rental Help</h2>
-        <span class="res-cat-count">8 WNY Programs</span>
-      </div>
-
-      <div class="res-cards-grid">
+        <span class="res-cat-header-right">
+          <span class="res-cat-count">8 Programs</span>
+          <span class="res-cat-toggle-icon" aria-hidden="true">+</span>
+        </span>
+      </button>
+      <div class="res-cat-body">
+        <div class="res-cards-grid">
         <article class="res-org-card" data-county="erie" tabindex="0">
           <div class="res-org-top">
             <div class="res-org-title-wrap">
@@ -2212,19 +2442,23 @@
             <p class="res-detail-line"><strong>Good to Know:</strong> Check their website or call to check waitlist openings for family and senior public housing.</p>
           </div>
         </article>
+        </div>
       </div>
     </section>
 
     <!-- ===================================================================
          CATEGORY 5: HEALTH, MEDICAID & CARE MANAGEMENT
          =================================================================== -->
-    <section class="res-category-block" id="cat-health" aria-labelledby="catHealthHeading">
-      <div class="res-cat-header theme-health">
+    <section class="res-category-block" id="cat-health" data-cat-key="health" aria-labelledby="catHealthHeading">
+      <button type="button" class="res-cat-header theme-health" aria-expanded="false">
         <h2 id="catHealthHeading">🩺 Health, Medicaid &amp; Care Management</h2>
-        <span class="res-cat-count">5 WNY Programs</span>
-      </div>
-
-      <div class="res-cards-grid">
+        <span class="res-cat-header-right">
+          <span class="res-cat-count">5 Programs</span>
+          <span class="res-cat-toggle-icon" aria-hidden="true">+</span>
+        </span>
+      </button>
+      <div class="res-cat-body">
+        <div class="res-cards-grid">
         <article class="res-org-card" data-county="erie" tabindex="0">
           <div class="res-org-top">
             <div class="res-org-title-wrap">
@@ -2328,19 +2562,23 @@
             </ul>
           </div>
         </article>
+        </div>
       </div>
     </section>
 
     <!-- ===================================================================
          CATEGORY 6: UTILITIES & EMERGENCY HELP
          =================================================================== -->
-    <section class="res-category-block" id="cat-utilities" aria-labelledby="catUtilitiesHeading">
-      <div class="res-cat-header theme-utilities">
+    <section class="res-category-block" id="cat-utilities" data-cat-key="utilities" aria-labelledby="catUtilitiesHeading">
+      <button type="button" class="res-cat-header theme-utilities" aria-expanded="false">
         <h2 id="catUtilitiesHeading">💡 Utilities &amp; Emergency Shut-Off Help</h2>
-        <span class="res-cat-count">4 WNY Programs</span>
-      </div>
-
-      <div class="res-cards-grid">
+        <span class="res-cat-header-right">
+          <span class="res-cat-count">4 Programs</span>
+          <span class="res-cat-toggle-icon" aria-hidden="true">+</span>
+        </span>
+      </button>
+      <div class="res-cat-body">
+        <div class="res-cards-grid">
         <article class="res-org-card" data-county="both" tabindex="0">
           <div class="res-org-top">
             <div class="res-org-title-wrap">
@@ -2357,7 +2595,7 @@
           </div>
           <div class="res-org-details">
             <p class="res-detail-line"><strong>Offices:</strong> 95 Franklin St, Buffalo (Erie) &bull; 301 10th St, Niagara Falls / 20 East Ave, Lockport (Niagara: <a href="tel:7162788400">716-278-8400</a>)</p>
-            <p class="res-detail-line"><strong>Good to Know:</strong> Bank savings do not disqualify you for Regular HEAP—eligibility is based on household size and monthly income.</p>
+          <p class="res-detail-line"><strong>Good to Know:</strong> Bank savings do not disqualify you for Regular HEAP; eligibility is based on household size and monthly income.</p>
           </div>
         </article>
 
@@ -2416,19 +2654,23 @@
             <p class="res-detail-line"><strong>Good to Know:</strong> Bring your eviction notice, utility disconnect notice, ID, and proof of income.</p>
           </div>
         </article>
+        </div>
       </div>
     </section>
 
     <!-- ===================================================================
          CATEGORY 7: TRANSPORTATION
          =================================================================== -->
-    <section class="res-category-block" id="cat-transportation" aria-labelledby="catTransitHeading">
-      <div class="res-cat-header theme-transit">
+    <section class="res-category-block" id="cat-transportation" data-cat-key="transportation" aria-labelledby="catTransitHeading">
+      <button type="button" class="res-cat-header theme-transit" aria-expanded="false">
         <h2 id="catTransitHeading">🚌 Transportation &amp; Free Medical Rides</h2>
-        <span class="res-cat-count">3 WNY Programs</span>
-      </div>
-
-      <div class="res-cards-grid">
+        <span class="res-cat-header-right">
+          <span class="res-cat-count">3 Programs</span>
+          <span class="res-cat-toggle-icon" aria-hidden="true">+</span>
+        </span>
+      </button>
+      <div class="res-cat-body">
+        <div class="res-cards-grid">
         <article class="res-org-card" data-county="both" tabindex="0">
           <div class="res-org-top">
             <div class="res-org-title-wrap">
@@ -2437,7 +2679,7 @@
             </div>
             <span class="res-expand-hint">+ Details</span>
           </div>
-          <p class="res-org-summary">Half-price Metro Bus &amp; Rail passes for seniors (65+), Medicare cardholders, and people with disabilities.</p>
+          <p class="res-org-summary">Half price Metro Bus &amp; Rail passes for seniors (65+), Medicare cardholders, and people with disabilities.</p>
           <div class="res-org-actions">
             <a class="res-call-btn" href="tel:7168557211">📞 716-855-7211</a>
             <a class="res-link-btn" href="https://metro.nfta.com/fares/reduced-fare" target="_blank" rel="noopener noreferrer">🌐 Website ↗</a>
@@ -2474,7 +2716,7 @@
             </div>
             <span class="res-expand-hint">+ Details</span>
           </div>
-          <p class="res-org-summary">Curb-to-curb accessible van rides for individuals whose disability prevents using fixed-route buses.</p>
+          <p class="res-org-summary">Curb to curb accessible van rides for individuals whose disability prevents using fixed route buses.</p>
           <div class="res-org-actions">
             <a class="res-call-btn" href="tel:7168557268">📞 716-855-7268</a>
             <a class="res-link-btn" href="https://metro.nfta.com/accessibility/paratransit" target="_blank" rel="noopener noreferrer">🌐 Website ↗</a>
@@ -2483,19 +2725,23 @@
             <p class="res-detail-line"><strong>Good to Know:</strong> Call the PAL Eligibility line to request an application and schedule rides up to 7 days in advance.</p>
           </div>
         </article>
+        </div>
       </div>
     </section>
 
     <!-- ===================================================================
          CATEGORY 8: 2-1-1, FREE LEGAL AID & JOB TRAINING
          =================================================================== -->
-    <section class="res-category-block" id="cat-general" aria-labelledby="catGeneralHeading">
-      <div class="res-cat-header theme-general">
+    <section class="res-category-block" id="cat-general" data-cat-key="general" aria-labelledby="catGeneralHeading">
+      <button type="button" class="res-cat-header theme-general" aria-expanded="false">
         <h2 id="catGeneralHeading">⚖️ 2-1-1 Helpline, Free Legal Aid &amp; Job Training</h2>
-        <span class="res-cat-count">3 WNY Programs</span>
-      </div>
-
-      <div class="res-cards-grid">
+        <span class="res-cat-header-right">
+          <span class="res-cat-count">3 Programs</span>
+          <span class="res-cat-toggle-icon" aria-hidden="true">+</span>
+        </span>
+      </button>
+      <div class="res-cat-body">
+        <div class="res-cards-grid">
         <article class="res-org-card" data-county="both" tabindex="0">
           <div class="res-org-top">
             <div class="res-org-title-wrap">
@@ -2506,12 +2752,12 @@
           </div>
           <p class="res-org-summary">Free, confidential 24/7 help connecting you to food, shelter, utility grants, childcare, and crisis care.</p>
           <div class="res-org-actions">
-            <a class="res-call-btn" href="tel:211">📞 Dial 2-1-1</a>
+            <a class="res-call-btn" href="tel:211">📞 Dial 2 1 1</a>
             <a class="res-call-btn" href="tel:18886969211">📞 1-888-696-9211</a>
             <a class="res-link-btn" href="https://www.211wny.org/" target="_blank" rel="noopener noreferrer">🌐 Website ↗</a>
           </div>
           <div class="res-org-details">
-            <p class="res-detail-line"><strong>Good to Know:</strong> Available 24 hours a day, 365 days a year by phone, text, or live web chat—handles after-hours emergency shelter placement across Erie and Niagara counties.</p>
+            <p class="res-detail-line"><strong>Good to Know:</strong> Available 24 hours a day, 365 days a year by phone, text, or live web chat; handles after hours emergency shelter placement across Erie and Niagara counties.</p>
           </div>
         </article>
 
@@ -2553,17 +2799,1439 @@
             <p class="res-detail-line"><strong>Good to Know:</strong> Free high school equivalency (GED), English classes, and job certification courses for adults.</p>
           </div>
         </article>
+        </div>
       </div>
     </section>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SEGMENT 2: CHAUTAUQUA COUNTY (COUNTY 3 OF 5)
+           ================================================================= -->
+      <section class="county-accordion-panel theme-chautauqua" id="panel-chautauqua" data-county-label="Chautauqua County" aria-labelledby="chautauquaHeading">
+        <button type="button" class="county-accordion-trigger" aria-expanded="false">
+          <div class="county-trigger-copy">
+            <span class="county-trigger-kicker">County 3 of 5 &bull; Click to Open</span>
+            <h2 class="county-trigger-title" id="chautauquaHeading">🍇 Chautauqua County</h2>
+            <p class="county-trigger-sub">Jamestown, Dunkirk, Fredonia, Westfield, Mayville, Silver Creek...</p>
+          </div>
+          <span class="county-accordion-icon" aria-hidden="true">+</span>
+        </button>
+
+        <div class="county-accordion-body">
+          <!-- 1. Food & Meals -->
+          <section class="res-category-block" data-cat-key="food" aria-labelledby="chautFoodHeading">
+            <button type="button" class="res-cat-header theme-food" aria-expanded="false">
+              <h2 id="chautFoodHeading">🥫 Food Assistance &amp; Community Meals</h2>
+              <span class="res-cat-header-right">
+                <span class="res-cat-count">4 Programs</span>
+                <span class="res-cat-toggle-icon" aria-hidden="true">+</span>
+              </span>
+            </button>
+            <div class="res-cat-body">
+              <div class="res-cards-grid">
+                <article class="res-org-card" tabindex="0">
+                  <div class="res-org-top">
+                    <div class="res-org-title-wrap">
+                      <span class="res-county-tag chautauqua">Chautauqua County • Jamestown</span>
+                      <h3 class="res-org-name">St. Susan Center</h3>
+                    </div>
+                    <span class="res-expand-hint">+ Details</span>
+                  </div>
+                  <p class="res-org-summary">Daily hot and bagged community meals in downtown Jamestown with dignity and no judgment.</p>
+                  <div class="res-org-actions">
+                    <a class="res-call-btn" href="tel:7166642253">📞 716-664-2253</a>
+                    <a class="res-link-btn" href="https://stsusancenter.org/" target="_blank" rel="noopener noreferrer">🌐 Website ↗</a>
+                  </div>
+                  <div class="res-org-details">
+                    <p class="res-detail-line"><strong>Address:</strong> 31 Water St, Jamestown, NY 14701 <a class="res-map-inline" href="https://maps.google.com/?q=31+Water+St+Jamestown+NY+14701" target="_blank" rel="noopener noreferrer">Map ↗</a></p>
+                    <p class="res-detail-line"><strong>Good to Know:</strong> Serves lunch Monday–Saturday; also connects guests with clothing and local pantry referrals.</p>
+                  </div>
+                </article>
+
+                <article class="res-org-card" tabindex="0">
+                  <div class="res-org-top">
+                    <div class="res-org-title-wrap">
+                      <span class="res-county-tag chautauqua">Chautauqua County • Dunkirk</span>
+                      <h3 class="res-org-name">Chautauqua County Rural Ministry (Friendly Kitchen)</h3>
+                    </div>
+                    <span class="res-expand-hint">+ Details</span>
+                  </div>
+                  <p class="res-org-summary">Daily breakfast, lunch/dinner meal boxes, and emergency grocery pantry in Northern Chautauqua County.</p>
+                  <div class="res-org-actions">
+                    <a class="res-call-btn" href="tel:7163661787">📞 716-366-1787</a>
+                    <a class="res-link-btn" href="https://chautauquacountyruralministry.org/" target="_blank" rel="noopener noreferrer">🌐 Website ↗</a>
+                  </div>
+                  <div class="res-org-details">
+                    <p class="res-detail-line"><strong>Address:</strong> 319 Washington Ave, Dunkirk, NY 14048 <a class="res-map-inline" href="https://maps.google.com/?q=319+Washington+Ave+Dunkirk+NY+14048" target="_blank" rel="noopener noreferrer">Map ↗</a></p>
+                    <p class="res-detail-line"><strong>Good to Know:</strong> Serves Dunkirk, Fredonia, and surrounding communities; call ahead for pantry hours.</p>
+                  </div>
+                </article>
+
+                <article class="res-org-card" tabindex="0">
+                  <div class="res-org-top">
+                    <div class="res-org-title-wrap">
+                      <span class="res-county-tag chautauqua">Chautauqua County • Jamestown &amp; Dunkirk</span>
+                      <h3 class="res-org-name">Salvation Army — Jamestown &amp; Dunkirk Pantries</h3>
+                    </div>
+                    <span class="res-expand-hint">+ Details</span>
+                  </div>
+                  <p class="res-org-summary">Emergency food pantry boxes, seasonal produce distributions, and family crisis help.</p>
+                  <div class="res-org-actions">
+                    <a class="res-call-btn" href="tel:7166644108">📞 Jamestown: 716-664-4108</a>
+                    <a class="res-call-btn" href="tel:7163663701">📞 Dunkirk: 716-366-3701</a>
+                  </div>
+                  <div class="res-org-details">
+                    <p class="res-detail-line"><strong>Jamestown:</strong> 83 S. Main St, Jamestown, NY 14701 <a class="res-map-inline" href="https://maps.google.com/?q=83+S+Main+St+Jamestown+NY+14701" target="_blank" rel="noopener noreferrer">Map ↗</a></p>
+                    <p class="res-detail-line"><strong>Dunkirk:</strong> 704 Central Ave, Dunkirk, NY 14048 <a class="res-map-inline" href="https://maps.google.com/?q=704+Central+Ave+Dunkirk+NY+14048" target="_blank" rel="noopener noreferrer">Map ↗</a></p>
+                  </div>
+                </article>
+
+                <article class="res-org-card" tabindex="0">
+                  <div class="res-org-top">
+                    <div class="res-org-title-wrap">
+                      <span class="res-county-tag chautauqua">Chautauqua County • Countywide</span>
+                      <h3 class="res-org-name">FeedMore WNY Partner Pantries &amp; Mobile Markets</h3>
+                    </div>
+                    <span class="res-expand-hint">+ Details</span>
+                  </div>
+                  <p class="res-org-summary">Dozens of local partner food pantries and mobile produce trucks across Chautauqua County.</p>
+                  <div class="res-org-actions">
+                    <a class="res-call-btn" href="tel:7168521305">📞 716-852-1305</a>
+                    <a class="res-link-btn" href="https://www.feedmorewny.org/" target="_blank" rel="noopener noreferrer">🌐 Pantry Locator ↗</a>
+                  </div>
+                  <div class="res-org-details">
+                    <p class="res-detail-line"><strong>Good to Know:</strong> Enter your Chautauqua County ZIP code on FeedMore WNY's site or dial 2-1-1 to find the nearest pantry open today.</p>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </section>
+
+          <!-- 2. Baby & Maternal -->
+          <section class="res-category-block" data-cat-key="baby" aria-labelledby="chautBabyHeading">
+            <button type="button" class="res-cat-header theme-baby" aria-expanded="false">
+              <h2 id="chautBabyHeading">👶 Baby Supplies &amp; Maternal Support</h2>
+              <span class="res-cat-header-right">
+                <span class="res-cat-count">2 Programs</span>
+                <span class="res-cat-toggle-icon" aria-hidden="true">+</span>
+              </span>
+            </button>
+            <div class="res-cat-body">
+              <div class="res-cards-grid">
+                <article class="res-org-card" tabindex="0">
+                  <div class="res-org-top">
+                    <div class="res-org-title-wrap">
+                      <span class="res-county-tag chautauqua">Chautauqua County • Dunkirk &amp; Jamestown</span>
+                      <h3 class="res-org-name">WIC — Chautauqua County (Catholic Charities)</h3>
+                    </div>
+                    <span class="res-expand-hint">+ Details</span>
+                  </div>
+                  <p class="res-org-summary">Monthly nutrition benefits, infant formula, and breastfeeding support for pregnant/postpartum parents and kids up to age 5.</p>
+                  <div class="res-org-actions">
+                    <a class="res-call-btn" href="tel:7162181484">📞 716-218-1484</a>
+                    <a class="res-link-btn" href="https://www.ccwny.org/wic" target="_blank" rel="noopener noreferrer">🌐 Website ↗</a>
+                  </div>
+                  <div class="res-org-details">
+                    <p class="res-detail-line"><strong>Dunkirk Clinic:</strong> 328 Central Ave, Dunkirk, NY 14048 <a class="res-map-inline" href="https://maps.google.com/?q=328+Central+Ave+Dunkirk+NY+14048" target="_blank" rel="noopener noreferrer">Map ↗</a></p>
+                    <p class="res-detail-line"><strong>Jamestown Clinic:</strong> 42 Dunham Ave, Jamestown, NY 14701 <a class="res-map-inline" href="https://maps.google.com/?q=42+Dunham+Ave+Jamestown+NY+14701" target="_blank" rel="noopener noreferrer">Map ↗</a></p>
+                  </div>
+                </article>
+
+                <article class="res-org-card" tabindex="0">
+                  <div class="res-org-top">
+                    <div class="res-org-title-wrap">
+                      <span class="res-county-tag chautauqua">Chautauqua County • Countywide</span>
+                      <h3 class="res-org-name">Chautauqua Opportunities — Early Head Start &amp; Family Support</h3>
+                    </div>
+                    <span class="res-expand-hint">+ Details</span>
+                  </div>
+                  <p class="res-org-summary">Prenatal support, infant/toddler supplies, parenting home visits, and childcare referrals.</p>
+                  <div class="res-org-actions">
+                    <a class="res-call-btn" href="tel:7163668176">📞 Dunkirk: 716-366-8176</a>
+                    <a class="res-call-btn" href="tel:7166619430">📞 Jamestown: 716-661-9430</a>
+                    <a class="res-link-btn" href="https://www.chautauquaopportunities.com/" target="_blank" rel="noopener noreferrer">🌐 Website ↗</a>
+                  </div>
+                  <div class="res-org-details">
+                    <p class="res-detail-line"><strong>Offices:</strong> 17 W. Courtney St, Dunkirk <a class="res-map-inline" href="https://maps.google.com/?q=17+W+Courtney+St+Dunkirk+NY+14048" target="_blank" rel="noopener noreferrer">Map ↗</a> &bull; 402 Chandler St, Jamestown <a class="res-map-inline" href="https://maps.google.com/?q=402+Chandler+St+Jamestown+NY+14701" target="_blank" rel="noopener noreferrer">Map ↗</a></p>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </section>
+
+          <!-- 3. Clothing & Household -->
+          <section class="res-category-block" data-cat-key="clothing" aria-labelledby="chautClothingHeading">
+            <button type="button" class="res-cat-header theme-clothing" aria-expanded="false">
+              <h2 id="chautClothingHeading">👕 Clothing &amp; Household Essentials</h2>
+              <span class="res-cat-header-right">
+                <span class="res-cat-count">2 Programs</span>
+                <span class="res-cat-toggle-icon" aria-hidden="true">+</span>
+              </span>
+            </button>
+            <div class="res-cat-body">
+              <div class="res-cards-grid">
+                <article class="res-org-card" tabindex="0">
+                  <div class="res-org-top">
+                    <div class="res-org-title-wrap">
+                      <span class="res-county-tag chautauqua">Chautauqua County • Jamestown</span>
+                      <h3 class="res-org-name">St. Vincent de Paul — Jamestown</h3>
+                    </div>
+                    <span class="res-expand-hint">+ Details</span>
+                  </div>
+                  <p class="res-org-summary">Low cost clothing and household goods plus free crisis vouchers for families.</p>
+                  <div class="res-org-actions">
+                    <a class="res-call-btn" href="tel:7166643220">📞 716-664-3220</a>
+                  </div>
+                  <div class="res-org-details">
+                    <p class="res-detail-line"><strong>Address:</strong> 104 W. 3rd St, Jamestown, NY 14701 <a class="res-map-inline" href="https://maps.google.com/?q=104+W+3rd+St+Jamestown+NY+14701" target="_blank" rel="noopener noreferrer">Map ↗</a></p>
+                  </div>
+                </article>
+
+                <article class="res-org-card" tabindex="0">
+                  <div class="res-org-top">
+                    <div class="res-org-title-wrap">
+                      <span class="res-county-tag chautauqua">Chautauqua County • Jamestown &amp; Lakewood</span>
+                      <h3 class="res-org-name">Goodwill of WNY — Chautauqua Stores &amp; Vouchers</h3>
+                    </div>
+                    <span class="res-expand-hint">+ Details</span>
+                  </div>
+                  <p class="res-org-summary">Affordable everyday clothing, winter coats, and household goods across Southern Chautauqua County.</p>
+                  <div class="res-org-actions">
+                    <a class="res-link-btn" href="https://www.goodwillwny.org/" target="_blank" rel="noopener noreferrer">🌐 Store Locations ↗</a>
+                  </div>
+                  <div class="res-org-details">
+                    <p class="res-detail-line"><strong>Lakewood:</strong> 279 E. Fairmount Ave, Lakewood, NY 14750 <a class="res-map-inline" href="https://maps.google.com/?q=279+E+Fairmount+Ave+Lakewood+NY+14750" target="_blank" rel="noopener noreferrer">Map ↗</a></p>
+                    <p class="res-detail-line"><strong>Jamestown:</strong> 321 Fluvanna Ave, Jamestown, NY 14701 <a class="res-map-inline" href="https://maps.google.com/?q=321+Fluvanna+Ave+Jamestown+NY+14701" target="_blank" rel="noopener noreferrer">Map ↗</a></p>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </section>
+
+          <!-- 4. Housing & Shelter -->
+          <section class="res-category-block" data-cat-key="housing" aria-labelledby="chautHousingHeading">
+            <button type="button" class="res-cat-header theme-housing" aria-expanded="false">
+              <h2 id="chautHousingHeading">🏠 Housing, Emergency Shelter &amp; Rental Help</h2>
+              <span class="res-cat-header-right">
+                <span class="res-cat-count">2 Programs</span>
+                <span class="res-cat-toggle-icon" aria-hidden="true">+</span>
+              </span>
+            </button>
+            <div class="res-cat-body">
+              <div class="res-cards-grid">
+                <article class="res-org-card" tabindex="0">
+                  <div class="res-org-top">
+                    <div class="res-org-title-wrap">
+                      <span class="res-county-tag chautauqua">Chautauqua County • Countywide</span>
+                      <h3 class="res-org-name">Chautauqua Opportunities (COI) — Housing &amp; Safe House</h3>
+                    </div>
+                    <span class="res-expand-hint">+ Details</span>
+                  </div>
+                  <p class="res-org-summary">Emergency Safe House shelter, rapid rehousing, eviction/rental assistance, and home weatherization.</p>
+                  <div class="res-org-actions">
+                    <a class="res-call-btn" href="tel:7163668176">📞 Dunkirk: 716-366-8176</a>
+                    <a class="res-call-btn" href="tel:7166619430">📞 Jamestown: 716-661-9430</a>
+                    <a class="res-call-btn" href="tel:18668779647">📞 24-Hr Safe House: 1-866-877-9647</a>
+                  </div>
+                  <div class="res-org-details">
+                    <p class="res-detail-line"><strong>Dunkirk:</strong> 17 W. Courtney St, Dunkirk, NY 14048 <a class="res-map-inline" href="https://maps.google.com/?q=17+W+Courtney+St+Dunkirk+NY+14048" target="_blank" rel="noopener noreferrer">Map ↗</a></p>
+                    <p class="res-detail-line"><strong>Jamestown:</strong> 402 Chandler St, Jamestown, NY 14701 <a class="res-map-inline" href="https://maps.google.com/?q=402+Chandler+St+Jamestown+NY+14701" target="_blank" rel="noopener noreferrer">Map ↗</a></p>
+                  </div>
+                </article>
+
+                <article class="res-org-card" tabindex="0">
+                  <div class="res-org-top">
+                    <div class="res-org-title-wrap">
+                      <span class="res-county-tag chautauqua">Chautauqua County • Jamestown &amp; Dunkirk</span>
+                      <h3 class="res-org-name">Chautauqua County Dept. of Social Services (Housing)</h3>
+                    </div>
+                    <span class="res-expand-hint">+ Details</span>
+                  </div>
+                  <p class="res-org-summary">Emergency shelter placement, temporary housing, eviction prevention, SNAP, and Medicaid.</p>
+                  <div class="res-org-actions">
+                    <a class="res-call-btn" href="tel:7166618200">📞 716-661-8200</a>
+                    <a class="res-link-btn" href="https://chautauquacountyny.gov/social-services" target="_blank" rel="noopener noreferrer">🌐 Website ↗</a>
+                  </div>
+                  <div class="res-org-details">
+                    <p class="res-detail-line"><strong>Jamestown:</strong> 110 E. 4th St, Jamestown <a class="res-map-inline" href="https://maps.google.com/?q=110+E+4th+St+Jamestown+NY+14701" target="_blank" rel="noopener noreferrer">Map ↗</a> &bull; <strong>Dunkirk:</strong> 319 Central Ave, Dunkirk <a class="res-map-inline" href="https://maps.google.com/?q=319+Central+Ave+Dunkirk+NY+14048" target="_blank" rel="noopener noreferrer">Map ↗</a></p>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </section>
+
+          <!-- 5. Health & Medicaid -->
+          <section class="res-category-block" data-cat-key="health" aria-labelledby="chautHealthHeading">
+            <button type="button" class="res-cat-header theme-health" aria-expanded="false">
+              <h2 id="chautHealthHeading">🩺 Health, Medicaid &amp; Care Management</h2>
+              <span class="res-cat-header-right">
+                <span class="res-cat-count">2 Programs</span>
+                <span class="res-cat-toggle-icon" aria-hidden="true">+</span>
+              </span>
+            </button>
+            <div class="res-cat-body">
+              <div class="res-cards-grid">
+                <article class="res-org-card" tabindex="0">
+                  <div class="res-org-top">
+                    <div class="res-org-title-wrap">
+                      <span class="res-county-tag chautauqua">Chautauqua County • Jamestown &amp; Dunkirk</span>
+                      <h3 class="res-org-name">The Chautauqua Center (FQHC)</h3>
+                    </div>
+                    <span class="res-expand-hint">+ Details</span>
+                  </div>
+                  <p class="res-org-summary">Primary medical, dental, pediatric, and behavioral health care (Medicaid &amp; uninsured sliding fee scale).</p>
+                  <div class="res-org-actions">
+                    <a class="res-call-btn" href="tel:7164844334">📞 Jamestown: 716-484-4334</a>
+                    <a class="res-call-btn" href="tel:7163636050">📞 Dunkirk: 716-363-6050</a>
+                    <a class="res-link-btn" href="https://www.tcchealth.org/" target="_blank" rel="noopener noreferrer">🌐 Website ↗</a>
+                  </div>
+                  <div class="res-org-details">
+                    <p class="res-detail-line"><strong>Jamestown:</strong> 107 Institute St, Jamestown <a class="res-map-inline" href="https://maps.google.com/?q=107+Institute+St+Jamestown+NY+14701" target="_blank" rel="noopener noreferrer">Map ↗</a> &bull; <strong>Dunkirk:</strong> 75 E. 3rd St, Dunkirk <a class="res-map-inline" href="https://maps.google.com/?q=75+E+3rd+St+Dunkirk+NY+14048" target="_blank" rel="noopener noreferrer">Map ↗</a></p>
+                  </div>
+                </article>
+
+                <article class="res-org-card" tabindex="0">
+                  <div class="res-org-top">
+                    <div class="res-org-title-wrap">
+                      <span class="res-county-tag chautauqua">Chautauqua County • Mayville &amp; Countywide</span>
+                      <h3 class="res-org-name">Chautauqua County Dept. of Health</h3>
+                    </div>
+                    <span class="res-expand-hint">+ Details</span>
+                  </div>
+                  <p class="res-org-summary">Low or no cost immunizations, maternal &amp; child health, lead testing, and free Narcan kits.</p>
+                  <div class="res-org-actions">
+                    <a class="res-call-btn" href="tel:7167534491">📞 716-753-4491</a>
+                    <a class="res-link-btn" href="https://chautauquacountyny.gov/public-health" target="_blank" rel="noopener noreferrer">🌐 Website ↗</a>
+                  </div>
+                  <div class="res-org-details">
+                    <p class="res-detail-line"><strong>Main Office:</strong> 7 N. Erie St, Mayville, NY 14757 <a class="res-map-inline" href="https://maps.google.com/?q=7+N+Erie+St+Mayville+NY+14757" target="_blank" rel="noopener noreferrer">Map ↗</a></p>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </section>
+
+          <!-- 6. Utilities & Emergency -->
+          <section class="res-category-block" data-cat-key="utilities" aria-labelledby="chautUtilitiesHeading">
+            <button type="button" class="res-cat-header theme-utilities" aria-expanded="false">
+              <h2 id="chautUtilitiesHeading">💡 Utilities &amp; Emergency Shut-Off Help</h2>
+              <span class="res-cat-header-right">
+                <span class="res-cat-count">2 Programs</span>
+                <span class="res-cat-toggle-icon" aria-hidden="true">+</span>
+              </span>
+            </button>
+            <div class="res-cat-body">
+              <div class="res-cards-grid">
+                <article class="res-org-card" tabindex="0">
+                  <div class="res-org-top">
+                    <div class="res-org-title-wrap">
+                      <span class="res-county-tag chautauqua">Chautauqua County • HEAP &amp; Shut-Offs</span>
+                      <h3 class="res-org-name">Chautauqua County HEAP &amp; Emergency Utility Aid</h3>
+                    </div>
+                    <span class="res-expand-hint">+ Details</span>
+                  </div>
+                  <p class="res-org-summary">Seasonal heating grants and emergency shut-off protection (renters with heat included qualify too!).</p>
+                  <div class="res-org-actions">
+                    <a class="res-call-btn" href="tel:7166618200">📞 County DSS: 716-661-8200</a>
+                    <a class="res-call-btn" href="tel:18003423009">📞 NYS HEAP: 1-800-342-3009</a>
+                    <a class="res-link-btn" href="https://mybenefits.ny.gov/" target="_blank" rel="noopener noreferrer">🌐 Apply Online ↗</a>
+                  </div>
+                  <div class="res-org-details">
+                    <p class="res-detail-line"><strong>Offices:</strong> 110 E. 4th St, Jamestown <a class="res-map-inline" href="https://maps.google.com/?q=110+E+4th+St+Jamestown+NY+14701" target="_blank" rel="noopener noreferrer">Map ↗</a> &bull; 319 Central Ave, Dunkirk <a class="res-map-inline" href="https://maps.google.com/?q=319+Central+Ave+Dunkirk+NY+14048" target="_blank" rel="noopener noreferrer">Map ↗</a></p>
+                  </div>
+                </article>
+
+                <article class="res-org-card" tabindex="0">
+                  <div class="res-org-top">
+                    <div class="res-org-title-wrap">
+                      <span class="res-county-tag chautauqua">All 716 • Gas Utility</span>
+                      <h3 class="res-org-name">National Fuel — Neighbor for Neighbor &amp; Payment Plans</h3>
+                    </div>
+                    <span class="res-expand-hint">+ Details</span>
+                  </div>
+                  <p class="res-org-summary">Deferred payment plans, Neighbor for Neighbor Heat Fund grants, and medical/senior shut-off protections.</p>
+                  <div class="res-org-actions">
+                    <a class="res-call-btn" href="tel:18003653234">📞 1-800-365-3234</a>
+                    <a class="res-link-btn" href="https://www.nationalfuel.com/utility/payment-assistance/" target="_blank" rel="noopener noreferrer">🌐 Website ↗</a>
+                  </div>
+                  <div class="res-org-details">
+                    <p class="res-detail-line"><strong>Good to Know:</strong> Call before a scheduled shut-off date to set up a payment arrangement.</p>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </section>
+
+          <!-- 7. Transportation -->
+          <section class="res-category-block" data-cat-key="transportation" aria-labelledby="chautTransitHeading">
+            <button type="button" class="res-cat-header theme-transit" aria-expanded="false">
+              <h2 id="chautTransitHeading">🚌 Transportation &amp; Free Medical Rides</h2>
+              <span class="res-cat-header-right">
+                <span class="res-cat-count">2 Programs</span>
+                <span class="res-cat-toggle-icon" aria-hidden="true">+</span>
+              </span>
+            </button>
+            <div class="res-cat-body">
+              <div class="res-cards-grid">
+                <article class="res-org-card" tabindex="0">
+                  <div class="res-org-top">
+                    <div class="res-org-title-wrap">
+                      <span class="res-county-tag chautauqua">Chautauqua County • Countywide Bus</span>
+                      <h3 class="res-org-name">CHQ Transit (County Bus &amp; Rural Rides)</h3>
+                    </div>
+                    <span class="res-expand-hint">+ Details</span>
+                  </div>
+                  <p class="res-org-summary">Countywide fixed bus routes and curb to curb rural demand response rides across Chautauqua County.</p>
+                  <div class="res-org-actions">
+                    <a class="res-call-btn" href="tel:7166656466">📞 South: 716-665-6466</a>
+                    <a class="res-call-btn" href="tel:7163664500">📞 North: 716-366-4500</a>
+                    <a class="res-link-btn" href="https://chautauquacountyny.gov/carts" target="_blank" rel="noopener noreferrer">🌐 Website ↗</a>
+                  </div>
+                  <div class="res-org-details">
+                    <p class="res-detail-line"><strong>Transit Hub:</strong> 234 Hopkins Ave, Jamestown, NY 14701 <a class="res-map-inline" href="https://maps.google.com/?q=234+Hopkins+Ave+Jamestown+NY+14701" target="_blank" rel="noopener noreferrer">Map ↗</a> &bull; Connects Jamestown, Dunkirk, Fredonia, Westfield, and Mayville.</p>
+                  </div>
+                </article>
+
+                <article class="res-org-card" tabindex="0">
+                  <div class="res-org-top">
+                    <div class="res-org-title-wrap">
+                      <span class="res-county-tag chautauqua">All 716 • Medicaid Benefit</span>
+                      <h3 class="res-org-name">NEMT — Free Medicaid Medical Transportation (MAS)</h3>
+                    </div>
+                    <span class="res-expand-hint">+ Details</span>
+                  </div>
+                  <p class="res-org-summary">Free rides to doctor, dental, therapy, and pharmacy appointments for NY Medicaid members.</p>
+                  <div class="res-org-actions">
+                    <a class="res-call-btn" href="tel:18669126287">📞 1-866-912-6287</a>
+                    <a class="res-link-btn" href="https://www.medanswering.com/" target="_blank" rel="noopener noreferrer">🌐 MAS Website ↗</a>
+                  </div>
+                  <div class="res-org-details">
+                    <p class="res-detail-line"><strong>Good to Know:</strong> Call at least <strong>3 business days before</strong> your appointment with your Medicaid Client ID.</p>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </section>
+
+          <!-- 8. 2-1-1, Legal & Job Help -->
+          <section class="res-category-block" data-cat-key="general" aria-labelledby="chautGeneralHeading">
+            <button type="button" class="res-cat-header theme-general" aria-expanded="false">
+              <h2 id="chautGeneralHeading">⚖️ 2-1-1 Helpline, Free Legal Aid &amp; Job Training</h2>
+              <span class="res-cat-header-right">
+                <span class="res-cat-count">3 Programs</span>
+                <span class="res-cat-toggle-icon" aria-hidden="true">+</span>
+              </span>
+            </button>
+            <div class="res-cat-body">
+              <div class="res-cards-grid">
+                <article class="res-org-card" tabindex="0">
+                  <div class="res-org-top">
+                    <div class="res-org-title-wrap">
+                      <span class="res-county-tag chautauqua">24/7 Referral Line</span>
+                      <h3 class="res-org-name">2-1-1 Western New York (Covers Chautauqua County)</h3>
+                    </div>
+                    <span class="res-expand-hint">+ Details</span>
+                  </div>
+                  <p class="res-org-summary">Free, confidential 24/7 help connecting Chautauqua County neighbors to food, shelter, utility grants, and crisis care.</p>
+                  <div class="res-org-actions">
+                    <a class="res-call-btn" href="tel:211">📞 Dial 2-1-1</a>
+                    <a class="res-call-btn" href="tel:18886969211">📞 1-888-696-9211</a>
+                    <a class="res-link-btn" href="https://www.211wny.org/" target="_blank" rel="noopener noreferrer">🌐 Website ↗</a>
+                  </div>
+                  <div class="res-org-details">
+                    <p class="res-detail-line"><strong>Good to Know:</strong> 2-1-1 is available 24 hours a day across New York State.</p>
+                  </div>
+                </article>
+
+                <article class="res-org-card" tabindex="0">
+                  <div class="res-org-top">
+                    <div class="res-org-title-wrap">
+                      <span class="res-county-tag chautauqua">Chautauqua County • Free Legal Aid</span>
+                      <h3 class="res-org-name">Legal Assistance of WNY (LawNY) — Jamestown</h3>
+                    </div>
+                    <span class="res-expand-hint">+ Details</span>
+                  </div>
+                  <p class="res-org-summary">Free civil legal help for evictions, housing repairs, family court, and denied SNAP/HEAP/Medicaid.</p>
+                  <div class="res-org-actions">
+                    <a class="res-call-btn" href="tel:7166644535">📞 716-664-4535</a>
+                    <a class="res-link-btn" href="https://www.lawny.org/" target="_blank" rel="noopener noreferrer">🌐 Website ↗</a>
+                  </div>
+                  <div class="res-org-details">
+                    <p class="res-detail-line"><strong>Address:</strong> 115 E. 3rd St, Jamestown, NY 14701 <a class="res-map-inline" href="https://maps.google.com/?q=115+E+3rd+St+Jamestown+NY+14701" target="_blank" rel="noopener noreferrer">Map ↗</a> (Toll-Free: 1-866-664-4567).</p>
+                  </div>
+                </article>
+
+                <article class="res-org-card" tabindex="0">
+                  <div class="res-org-top">
+                    <div class="res-org-title-wrap">
+                      <span class="res-county-tag chautauqua">Chautauqua County • Jobs &amp; GED</span>
+                      <h3 class="res-org-name">Chautauqua Works Career Centers</h3>
+                    </div>
+                    <span class="res-expand-hint">+ Details</span>
+                  </div>
+                  <p class="res-org-summary">Free job search help, resume workshops, GED referrals, and paid workforce training grants.</p>
+                  <div class="res-org-actions">
+                    <a class="res-call-btn" href="tel:7166619553">📞 Jamestown: 716-661-9553</a>
+                    <a class="res-call-btn" href="tel:7163669015">📞 Dunkirk: 716-366-9015</a>
+                    <a class="res-link-btn" href="https://www.chautauquaworks.com/" target="_blank" rel="noopener noreferrer">🌐 Website ↗</a>
+                  </div>
+                  <div class="res-org-details">
+                    <p class="res-detail-line"><strong>Jamestown:</strong> 4 E. 3rd St, Jamestown <a class="res-map-inline" href="https://maps.google.com/?q=4+E+3rd+St+Jamestown+NY+14701" target="_blank" rel="noopener noreferrer">Map ↗</a> &bull; <strong>Dunkirk:</strong> 407 Central Ave, Dunkirk <a class="res-map-inline" href="https://maps.google.com/?q=407+Central+Ave+Dunkirk+NY+14048" target="_blank" rel="noopener noreferrer">Map ↗</a></p>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SEGMENT 3: CATTARAUGUS COUNTY (COUNTY 4 OF 5)
+           ================================================================= -->
+      <section class="county-accordion-panel theme-cattaraugus" id="panel-cattaraugus" data-county-label="Cattaraugus County" aria-labelledby="cattaraugusHeading">
+        <button type="button" class="county-accordion-trigger" aria-expanded="false">
+          <div class="county-trigger-copy">
+            <span class="county-trigger-kicker">County 4 of 5 &bull; Click to Open</span>
+            <h2 class="county-trigger-title" id="cattaraugusHeading">🌲 Cattaraugus County</h2>
+            <p class="county-trigger-sub">Olean, Salamanca, Little Valley, Gowanda, Allegany, Franklinville...</p>
+          </div>
+          <span class="county-accordion-icon" aria-hidden="true">+</span>
+        </button>
+
+        <div class="county-accordion-body">
+          <!-- 1. Food & Meals -->
+          <section class="res-category-block" data-cat-key="food" aria-labelledby="cattFoodHeading">
+            <button type="button" class="res-cat-header theme-food" aria-expanded="false">
+              <h2 id="cattFoodHeading">🥫 Food Assistance &amp; Community Meals</h2>
+              <span class="res-cat-header-right">
+                <span class="res-cat-count">4 Programs</span>
+                <span class="res-cat-toggle-icon" aria-hidden="true">+</span>
+              </span>
+            </button>
+            <div class="res-cat-body">
+              <div class="res-cards-grid">
+                <article class="res-org-card" tabindex="0">
+                  <div class="res-org-top">
+                    <div class="res-org-title-wrap">
+                      <span class="res-county-tag cattaraugus">Cattaraugus County • Olean</span>
+                      <h3 class="res-org-name">Olean Food Pantry</h3>
+                    </div>
+                    <span class="res-expand-hint">+ Details</span>
+                  </div>
+                  <p class="res-org-summary">Choice food pantry serving Olean and surrounding Cattaraugus County households.</p>
+                  <div class="res-org-actions">
+                    <a class="res-call-btn" href="tel:7163724989">📞 716-372-4989</a>
+                    <a class="res-link-btn" href="https://oleanfoodpantry.org/" target="_blank" rel="noopener noreferrer">🌐 Website ↗</a>
+                  </div>
+                  <div class="res-org-details">
+                    <p class="res-detail-line"><strong>Address:</strong> 8 Leo Moss Dr, Olean, NY 14760 <a class="res-map-inline" href="https://maps.google.com/?q=8+Leo+Moss+Dr+Olean+NY+14760" target="_blank" rel="noopener noreferrer">Map ↗</a></p>
+                  </div>
+                </article>
+
+                <article class="res-org-card" tabindex="0">
+                  <div class="res-org-top">
+                    <div class="res-org-title-wrap">
+                      <span class="res-county-tag cattaraugus">Cattaraugus County • Olean</span>
+                      <h3 class="res-org-name">The Warming House (Community Soup Kitchen)</h3>
+                    </div>
+                    <span class="res-expand-hint">+ Details</span>
+                  </div>
+                  <p class="res-org-summary">Hot community meals served 6 days a week in downtown Olean—everyone is welcome.</p>
+                  <div class="res-org-actions">
+                    <a class="res-call-btn" href="tel:7163752006">📞 716-375-2006</a>
+                    <a class="res-link-btn" href="https://www.sbu.edu/life-at-sbu/service-ministries/warming-house" target="_blank" rel="noopener noreferrer">🌐 Website ↗</a>
+                  </div>
+                  <div class="res-org-details">
+                    <p class="res-detail-line"><strong>Address:</strong> 164 N. Union St, Olean, NY 14760 <a class="res-map-inline" href="https://maps.google.com/?q=164+N+Union+St+Olean+NY+14760" target="_blank" rel="noopener noreferrer">Map ↗</a> &bull; Open Sun–Fri 2:30 PM – 5:30 PM.</p>
+                  </div>
+                </article>
+
+                <article class="res-org-card" tabindex="0">
+                  <div class="res-org-top">
+                    <div class="res-org-title-wrap">
+                      <span class="res-county-tag cattaraugus">Cattaraugus County • Salamanca</span>
+                      <h3 class="res-org-name">Cattaraugus Community Action (CCA) Pantry &amp; Kitchen</h3>
+                    </div>
+                    <span class="res-expand-hint">+ Details</span>
+                  </div>
+                  <p class="res-org-summary">Weekday food pantry and Lighthouse Community Kitchen hot meals in Salamanca.</p>
+                  <div class="res-org-actions">
+                    <a class="res-call-btn" href="tel:7169451041">📞 716-945-1041</a>
+                    <a class="res-link-btn" href="https://www.ccaction.org/" target="_blank" rel="noopener noreferrer">🌐 Website ↗</a>
+                  </div>
+                  <div class="res-org-details">
+                    <p class="res-detail-line"><strong>Address:</strong> 25 Jefferson St, Salamanca, NY 14779 <a class="res-map-inline" href="https://maps.google.com/?q=25+Jefferson+St+Salamanca+NY+14779" target="_blank" rel="noopener noreferrer">Map ↗</a> &bull; Pantry Mon–Fri 9 AM – 4:30 PM.</p>
+                  </div>
+                </article>
+
+                <article class="res-org-card" tabindex="0">
+                  <div class="res-org-top">
+                    <div class="res-org-title-wrap">
+                      <span class="res-county-tag cattaraugus">Cattaraugus County • Olean</span>
+                      <h3 class="res-org-name">Salvation Army — Olean Food Pantry</h3>
+                    </div>
+                    <span class="res-expand-hint">+ Details</span>
+                  </div>
+                  <p class="res-org-summary">Weekly grocery boxes and emergency household support for Olean-area families.</p>
+                  <div class="res-org-actions">
+                    <a class="res-call-btn" href="tel:7163724765">📞 716-372-4765</a>
+                  </div>
+                  <div class="res-org-details">
+                    <p class="res-detail-line"><strong>Address:</strong> 310 E. State St, Olean, NY 14760 <a class="res-map-inline" href="https://maps.google.com/?q=310+E+State+St+Olean+NY+14760" target="_blank" rel="noopener noreferrer">Map ↗</a></p>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </section>
+
+          <!-- 2. Baby & Maternal -->
+          <section class="res-category-block" data-cat-key="baby" aria-labelledby="cattBabyHeading">
+            <button type="button" class="res-cat-header theme-baby" aria-expanded="false">
+              <h2 id="cattBabyHeading">👶 Baby Supplies &amp; Maternal Support</h2>
+              <span class="res-cat-header-right">
+                <span class="res-cat-count">2 Programs</span>
+                <span class="res-cat-toggle-icon" aria-hidden="true">+</span>
+              </span>
+            </button>
+            <div class="res-cat-body">
+              <div class="res-cards-grid">
+                <article class="res-org-card" tabindex="0">
+                  <div class="res-org-top">
+                    <div class="res-org-title-wrap">
+                      <span class="res-county-tag cattaraugus">Cattaraugus County • Countywide</span>
+                      <h3 class="res-org-name">WIC — Cattaraugus County Health Dept.</h3>
+                    </div>
+                    <span class="res-expand-hint">+ Details</span>
+                  </div>
+                  <p class="res-org-summary">Nutrition benefits, infant formula, and breastfeeding support in Olean, Salamanca, Gowanda &amp; Little Valley.</p>
+                  <div class="res-org-actions">
+                    <a class="res-call-btn" href="tel:7163738057">📞 716-373-8057</a>
+                    <a class="res-link-btn" href="https://www.cattco.gov/health/services/children-families/wic" target="_blank" rel="noopener noreferrer">🌐 Website ↗</a>
+                  </div>
+                  <div class="res-org-details">
+                    <p class="res-detail-line"><strong>Main Hub:</strong> 1 Leo Moss Dr, Suite 4010, Olean, NY 14760 <a class="res-map-inline" href="https://maps.google.com/?q=1+Leo+Moss+Dr+Olean+NY+14760" target="_blank" rel="noopener noreferrer">Map ↗</a></p>
+                  </div>
+                </article>
+
+                <article class="res-org-card" tabindex="0">
+                  <div class="res-org-top">
+                    <div class="res-org-title-wrap">
+                      <span class="res-county-tag cattaraugus">Cattaraugus County • Allegany / Olean</span>
+                      <h3 class="res-org-name">The Bridge Family &amp; Baby Outreach</h3>
+                    </div>
+                    <span class="res-expand-hint">+ Details</span>
+                  </div>
+                  <p class="res-org-summary">Diapers, baby clothing, and parenting essentials for Cattaraugus County families.</p>
+                  <div class="res-org-actions">
+                    <a class="res-call-btn" href="tel:7163731330">📞 716-373-1330</a>
+                  </div>
+                  <div class="res-org-details">
+                    <p class="res-detail-line"><strong>Address:</strong> 95 E. Main St, Allegany, NY 14706 <a class="res-map-inline" href="https://maps.google.com/?q=95+E+Main+St+Allegany+NY+14706" target="_blank" rel="noopener noreferrer">Map ↗</a></p>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </section>
+
+          <!-- 3. Clothing & Household -->
+          <section class="res-category-block" data-cat-key="clothing" aria-labelledby="cattClothingHeading">
+            <button type="button" class="res-cat-header theme-clothing" aria-expanded="false">
+              <h2 id="cattClothingHeading">👕 Clothing &amp; Household Essentials</h2>
+              <span class="res-cat-header-right">
+                <span class="res-cat-count">2 Programs</span>
+                <span class="res-cat-toggle-icon" aria-hidden="true">+</span>
+              </span>
+            </button>
+            <div class="res-cat-body">
+              <div class="res-cards-grid">
+                <article class="res-org-card" tabindex="0">
+                  <div class="res-org-top">
+                    <div class="res-org-title-wrap">
+                      <span class="res-county-tag cattaraugus">Cattaraugus County • Olean</span>
+                      <h3 class="res-org-name">St. Vincent de Paul Thrift Store — Olean</h3>
+                    </div>
+                    <span class="res-expand-hint">+ Details</span>
+                  </div>
+                  <p class="res-org-summary">Low cost clothing, furniture, and household goods plus free emergency vouchers.</p>
+                  <div class="res-org-actions">
+                    <a class="res-call-btn" href="tel:7163730815">📞 716-373-0815</a>
+                  </div>
+                  <div class="res-org-details">
+                    <p class="res-detail-line"><strong>Address:</strong> 441 N. Union St, Olean, NY 14760 <a class="res-map-inline" href="https://maps.google.com/?q=441+N+Union+St+Olean+NY+14760" target="_blank" rel="noopener noreferrer">Map ↗</a></p>
+                  </div>
+                </article>
+
+                <article class="res-org-card" tabindex="0">
+                  <div class="res-org-top">
+                    <div class="res-org-title-wrap">
+                      <span class="res-county-tag cattaraugus">Cattaraugus County • Allegany</span>
+                      <h3 class="res-org-name">The Bridge Thrift &amp; Clothing Closet</h3>
+                    </div>
+                    <span class="res-expand-hint">+ Details</span>
+                  </div>
+                  <p class="res-org-summary">Affordable and voucher supported clothing and basic household items.</p>
+                  <div class="res-org-actions">
+                    <a class="res-call-btn" href="tel:7163731330">📞 716-373-1330</a>
+                  </div>
+                  <div class="res-org-details">
+                    <p class="res-detail-line"><strong>Address:</strong> 95 E. Main St, Allegany, NY 14706 <a class="res-map-inline" href="https://maps.google.com/?q=95+E+Main+St+Allegany+NY+14706" target="_blank" rel="noopener noreferrer">Map ↗</a></p>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </section>
+
+          <!-- 4. Housing & Shelter -->
+          <section class="res-category-block" data-cat-key="housing" aria-labelledby="cattHousingHeading">
+            <button type="button" class="res-cat-header theme-housing" aria-expanded="false">
+              <h2 id="cattHousingHeading">🏠 Housing, Emergency Shelter &amp; Rental Help</h2>
+              <span class="res-cat-header-right">
+                <span class="res-cat-count">2 Programs</span>
+                <span class="res-cat-toggle-icon" aria-hidden="true">+</span>
+              </span>
+            </button>
+            <div class="res-cat-body">
+              <div class="res-cards-grid">
+                <article class="res-org-card" tabindex="0">
+                  <div class="res-org-top">
+                    <div class="res-org-title-wrap">
+                      <span class="res-county-tag cattaraugus">Cattaraugus County • Olean &amp; Little Valley</span>
+                      <h3 class="res-org-name">Cattaraugus County Dept. of Social Services (Housing)</h3>
+                    </div>
+                    <span class="res-expand-hint">+ Details</span>
+                  </div>
+                  <p class="res-org-summary">Emergency shelter, temporary housing, eviction prevention, SNAP, and Medicaid.</p>
+                  <div class="res-org-actions">
+                    <a class="res-call-btn" href="tel:7163738065">📞 716-373-8065</a>
+                    <a class="res-link-btn" href="https://www.cattco.gov/social-services" target="_blank" rel="noopener noreferrer">🌐 Website ↗</a>
+                  </div>
+                  <div class="res-org-details">
+                    <p class="res-detail-line"><strong>Olean:</strong> 1 Leo Moss Dr, Olean <a class="res-map-inline" href="https://maps.google.com/?q=1+Leo+Moss+Dr+Olean+NY+14760" target="_blank" rel="noopener noreferrer">Map ↗</a> &bull; <strong>Little Valley:</strong> 303 Court St, Little Valley <a class="res-map-inline" href="https://maps.google.com/?q=303+Court+St+Little+Valley+NY+14755" target="_blank" rel="noopener noreferrer">Map ↗</a></p>
+                  </div>
+                </article>
+
+                <article class="res-org-card" tabindex="0">
+                  <div class="res-org-top">
+                    <div class="res-org-title-wrap">
+                      <span class="res-county-tag cattaraugus">Cattaraugus County • Salamanca &amp; Olean</span>
+                      <h3 class="res-org-name">Cattaraugus Community Action — Housing &amp; Safe Shelter</h3>
+                    </div>
+                    <span class="res-expand-hint">+ Details</span>
+                  </div>
+                  <p class="res-org-summary">Supportive housing, rapid rehousing, weatherization, and 24-hour victim crisis shelter.</p>
+                  <div class="res-org-actions">
+                    <a class="res-call-btn" href="tel:7169451041">📞 716-945-1041</a>
+                    <a class="res-call-btn" href="tel:18889453970">📞 24-Hr Crisis: 1-888-945-3970</a>
+                  </div>
+                  <div class="res-org-details">
+                    <p class="res-detail-line"><strong>Salamanca:</strong> 25 Jefferson St, Salamanca <a class="res-map-inline" href="https://maps.google.com/?q=25+Jefferson+St+Salamanca+NY+14779" target="_blank" rel="noopener noreferrer">Map ↗</a> &bull; <strong>Olean:</strong> 1626 W. State St, Olean <a class="res-map-inline" href="https://maps.google.com/?q=1626+W+State+St+Olean+NY+14760" target="_blank" rel="noopener noreferrer">Map ↗</a></p>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </section>
+
+          <!-- 5. Health & Medicaid -->
+          <section class="res-category-block" data-cat-key="health" aria-labelledby="cattHealthHeading">
+            <button type="button" class="res-cat-header theme-health" aria-expanded="false">
+              <h2 id="cattHealthHeading">🩺 Health, Medicaid &amp; Care Management</h2>
+              <span class="res-cat-header-right">
+                <span class="res-cat-count">2 Programs</span>
+                <span class="res-cat-toggle-icon" aria-hidden="true">+</span>
+              </span>
+            </button>
+            <div class="res-cat-body">
+              <div class="res-cards-grid">
+                <article class="res-org-card" tabindex="0">
+                  <div class="res-org-top">
+                    <div class="res-org-title-wrap">
+                      <span class="res-county-tag cattaraugus">Cattaraugus County • Olean &amp; Salamanca</span>
+                      <h3 class="res-org-name">Universal Primary Care (FQHC)</h3>
+                    </div>
+                    <span class="res-expand-hint">+ Details</span>
+                  </div>
+                  <p class="res-org-summary">Primary medical, dental, and behavioral health care (Medicaid &amp; uninsured sliding fee scale).</p>
+                  <div class="res-org-actions">
+                    <a class="res-call-btn" href="tel:7163757500">📞 716-375-7500</a>
+                    <a class="res-link-btn" href="https://www.upchealth.net/" target="_blank" rel="noopener noreferrer">🌐 Website ↗</a>
+                  </div>
+                  <div class="res-org-details">
+                    <p class="res-detail-line"><strong>Main Clinic:</strong> 135 N. Union St, Olean, NY 14760 <a class="res-map-inline" href="https://maps.google.com/?q=135+N+Union+St+Olean+NY+14760" target="_blank" rel="noopener noreferrer">Map ↗</a> (plus Salamanca clinic).</p>
+                  </div>
+                </article>
+
+                <article class="res-org-card" tabindex="0">
+                  <div class="res-org-top">
+                    <div class="res-org-title-wrap">
+                      <span class="res-county-tag cattaraugus">Cattaraugus County • Countywide</span>
+                      <h3 class="res-org-name">Cattaraugus County Health Department</h3>
+                    </div>
+                    <span class="res-expand-hint">+ Details</span>
+                  </div>
+                  <p class="res-org-summary">Immunizations, clinics, maternal &amp; child health, and public health nursing.</p>
+                  <div class="res-org-actions">
+                    <a class="res-call-btn" href="tel:7163738050">📞 716-373-8050</a>
+                  </div>
+                  <div class="res-org-details">
+                    <p class="res-detail-line"><strong>Address:</strong> 1 Leo Moss Dr, Suite 4010, Olean, NY 14760 <a class="res-map-inline" href="https://maps.google.com/?q=1+Leo+Moss+Dr+Olean+NY+14760" target="_blank" rel="noopener noreferrer">Map ↗</a></p>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </section>
+
+          <!-- 6. Utilities & Emergency -->
+          <section class="res-category-block" data-cat-key="utilities" aria-labelledby="cattUtilitiesHeading">
+            <button type="button" class="res-cat-header theme-utilities" aria-expanded="false">
+              <h2 id="cattUtilitiesHeading">💡 Utilities &amp; Emergency Shut-Off Help</h2>
+              <span class="res-cat-header-right">
+                <span class="res-cat-count">2 Programs</span>
+                <span class="res-cat-toggle-icon" aria-hidden="true">+</span>
+              </span>
+            </button>
+            <div class="res-cat-body">
+              <div class="res-cards-grid">
+                <article class="res-org-card" tabindex="0">
+                  <div class="res-org-top">
+                    <div class="res-org-title-wrap">
+                      <span class="res-county-tag cattaraugus">Cattaraugus County • HEAP &amp; Shut-Offs</span>
+                      <h3 class="res-org-name">Cattaraugus County HEAP &amp; Emergency Utility Aid</h3>
+                    </div>
+                    <span class="res-expand-hint">+ Details</span>
+                  </div>
+                  <p class="res-org-summary">Seasonal heating grants and emergency shut-off protection (renters with heat included qualify too!).</p>
+                  <div class="res-org-actions">
+                    <a class="res-call-btn" href="tel:7163738065">📞 County DSS: 716-373-8065</a>
+                    <a class="res-call-btn" href="tel:18003423009">📞 NYS HEAP: 1-800-342-3009</a>
+                    <a class="res-link-btn" href="https://mybenefits.ny.gov/" target="_blank" rel="noopener noreferrer">🌐 Apply Online ↗</a>
+                  </div>
+                  <div class="res-org-details">
+                    <p class="res-detail-line"><strong>Offices:</strong> 1 Leo Moss Dr, Olean <a class="res-map-inline" href="https://maps.google.com/?q=1+Leo+Moss+Dr+Olean+NY+14760" target="_blank" rel="noopener noreferrer">Map ↗</a> &bull; 303 Court St, Little Valley <a class="res-map-inline" href="https://maps.google.com/?q=303+Court+St+Little+Valley+NY+14755" target="_blank" rel="noopener noreferrer">Map ↗</a></p>
+                  </div>
+                </article>
+
+                <article class="res-org-card" tabindex="0">
+                  <div class="res-org-top">
+                    <div class="res-org-title-wrap">
+                      <span class="res-county-tag cattaraugus">All 716 • Gas Utility</span>
+                      <h3 class="res-org-name">National Fuel — Neighbor for Neighbor &amp; Payment Plans</h3>
+                    </div>
+                    <span class="res-expand-hint">+ Details</span>
+                  </div>
+                  <p class="res-org-summary">Deferred payment plans, Neighbor for Neighbor Heat Fund grants, and medical/senior protections.</p>
+                  <div class="res-org-actions">
+                    <a class="res-call-btn" href="tel:18003653234">📞 1-800-365-3234</a>
+                    <a class="res-link-btn" href="https://www.nationalfuel.com/utility/payment-assistance/" target="_blank" rel="noopener noreferrer">🌐 Website ↗</a>
+                  </div>
+                  <div class="res-org-details">
+                    <p class="res-detail-line"><strong>Good to Know:</strong> Call before a scheduled shut-off date to set up a payment arrangement.</p>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </section>
+
+          <!-- 7. Transportation -->
+          <section class="res-category-block" data-cat-key="transportation" aria-labelledby="cattTransitHeading">
+            <button type="button" class="res-cat-header theme-transit" aria-expanded="false">
+              <h2 id="cattTransitHeading">🚌 Transportation &amp; Free Medical Rides</h2>
+              <span class="res-cat-header-right">
+                <span class="res-cat-count">2 Programs</span>
+                <span class="res-cat-toggle-icon" aria-hidden="true">+</span>
+              </span>
+            </button>
+            <div class="res-cat-body">
+              <div class="res-cards-grid">
+                <article class="res-org-card" tabindex="0">
+                  <div class="res-org-top">
+                    <div class="res-org-title-wrap">
+                      <span class="res-county-tag cattaraugus">Cattaraugus County • Public Bus</span>
+                      <h3 class="res-org-name">Olean Area Transit (OATS) &amp; Seneca Transit</h3>
+                    </div>
+                    <span class="res-expand-hint">+ Details</span>
+                  </div>
+                  <p class="res-org-summary">Public bus routes connecting Olean, Allegany, Salamanca, Irving &amp; Buffalo connections.</p>
+                  <div class="res-org-actions">
+                    <a class="res-call-btn" href="tel:5859680834">📞 Dispatch: 585-968-0834</a>
+                    <a class="res-link-btn" href="https://senecatransit.com/" target="_blank" rel="noopener noreferrer">🌐 Seneca Transit ↗</a>
+                  </div>
+                  <div class="res-org-details">
+                    <p class="res-detail-line"><strong>Good to Know:</strong> Reduced fares for seniors (60+) and riders with disabilities.</p>
+                  </div>
+                </article>
+
+                <article class="res-org-card" tabindex="0">
+                  <div class="res-org-top">
+                    <div class="res-org-title-wrap">
+                      <span class="res-county-tag cattaraugus">All 716 • Medicaid Benefit</span>
+                      <h3 class="res-org-name">NEMT — Free Medicaid Medical Transportation (MAS)</h3>
+                    </div>
+                    <span class="res-expand-hint">+ Details</span>
+                  </div>
+                  <p class="res-org-summary">Free rides to doctor, dental, therapy, and pharmacy appointments for NY Medicaid members.</p>
+                  <div class="res-org-actions">
+                    <a class="res-call-btn" href="tel:18669126287">📞 1-866-912-6287</a>
+                    <a class="res-link-btn" href="https://www.medanswering.com/" target="_blank" rel="noopener noreferrer">🌐 MAS Website ↗</a>
+                  </div>
+                  <div class="res-org-details">
+                    <p class="res-detail-line"><strong>Good to Know:</strong> Call at least <strong>3 business days before</strong> your appointment with your Medicaid Client ID.</p>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </section>
+
+          <!-- 8. 2-1-1, Legal & Job Help -->
+          <section class="res-category-block" data-cat-key="general" aria-labelledby="cattGeneralHeading">
+            <button type="button" class="res-cat-header theme-general" aria-expanded="false">
+              <h2 id="cattGeneralHeading">⚖️ 2-1-1 Helpline, Free Legal Aid &amp; Job Training</h2>
+              <span class="res-cat-header-right">
+                <span class="res-cat-count">3 Programs</span>
+                <span class="res-cat-toggle-icon" aria-hidden="true">+</span>
+              </span>
+            </button>
+            <div class="res-cat-body">
+              <div class="res-cards-grid">
+                <article class="res-org-card" tabindex="0">
+                  <div class="res-org-top">
+                    <div class="res-org-title-wrap">
+                      <span class="res-county-tag cattaraugus">24/7 Referral Line</span>
+                      <h3 class="res-org-name">2-1-1 Western New York (Covers Cattaraugus County)</h3>
+                    </div>
+                    <span class="res-expand-hint">+ Details</span>
+                  </div>
+                  <p class="res-org-summary">Free, confidential 24/7 help connecting Cattaraugus County neighbors to food, shelter, utility grants, and crisis care.</p>
+                  <div class="res-org-actions">
+                    <a class="res-call-btn" href="tel:211">📞 Dial 2-1-1</a>
+                    <a class="res-call-btn" href="tel:18886969211">📞 1-888-696-9211</a>
+                    <a class="res-link-btn" href="https://www.211wny.org/" target="_blank" rel="noopener noreferrer">🌐 Website ↗</a>
+                  </div>
+                  <div class="res-org-details">
+                    <p class="res-detail-line"><strong>Good to Know:</strong> 2-1-1 is available 24 hours a day across New York State.</p>
+                  </div>
+                </article>
+
+                <article class="res-org-card" tabindex="0">
+                  <div class="res-org-top">
+                    <div class="res-org-title-wrap">
+                      <span class="res-county-tag cattaraugus">Cattaraugus County • Free Legal Aid</span>
+                      <h3 class="res-org-name">Legal Assistance of WNY (LawNY) — Olean</h3>
+                    </div>
+                    <span class="res-expand-hint">+ Details</span>
+                  </div>
+                  <p class="res-org-summary">Free civil legal representation for evictions, housing conditions, family court, and denied benefits.</p>
+                  <div class="res-org-actions">
+                    <a class="res-call-btn" href="tel:7163734701">📞 716-373-4701</a>
+                    <a class="res-link-btn" href="https://www.lawny.org/" target="_blank" rel="noopener noreferrer">🌐 Website ↗</a>
+                  </div>
+                  <div class="res-org-details">
+                    <p class="res-detail-line"><strong>Address:</strong> 103 S. Barry St, Olean, NY 14760 <a class="res-map-inline" href="https://maps.google.com/?q=103+S+Barry+St+Olean+NY+14760" target="_blank" rel="noopener noreferrer">Map ↗</a> (Toll-Free: 1-888-767-1950).</p>
+                  </div>
+                </article>
+
+                <article class="res-org-card" tabindex="0">
+                  <div class="res-org-top">
+                    <div class="res-org-title-wrap">
+                      <span class="res-county-tag cattaraugus">Cattaraugus County • Jobs &amp; GED</span>
+                      <h3 class="res-org-name">Cattaraugus-Allegany One-Stop Career Center</h3>
+                    </div>
+                    <span class="res-expand-hint">+ Details</span>
+                  </div>
+                  <p class="res-org-summary">Free job placement, resume help, GED/HSE referrals, and career training grants.</p>
+                  <div class="res-org-actions">
+                    <a class="res-call-btn" href="tel:7163731880">📞 716-373-1880</a>
+                  </div>
+                  <div class="res-org-details">
+                    <p class="res-detail-line"><strong>Address:</strong> 175 N. Union St, Olean, NY 14760 <a class="res-map-inline" href="https://maps.google.com/?q=175+N+Union+St+Olean+NY+14760" target="_blank" rel="noopener noreferrer">Map ↗</a></p>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SEGMENT 4: ALLEGANY COUNTY (COUNTY 5 OF 5)
+           ================================================================= -->
+      <section class="county-accordion-panel theme-allegany" id="panel-allegany" data-county-label="Allegany County" aria-labelledby="alleganyHeading">
+        <button type="button" class="county-accordion-trigger" aria-expanded="false">
+          <div class="county-trigger-copy">
+            <span class="county-trigger-kicker">County 5 of 5 &bull; Click to Open</span>
+          <h2 class="county-trigger-title" id="alleganyHeading">⛰️ Allegany County</h2>
+          <p class="county-trigger-sub">Cuba, Bolivar, Friendship, Wellsville, Belmont, Alfred, Fillmore...</p>
+        </div>
+        <span class="county-accordion-icon" aria-hidden="true">+</span>
+      </button>
+
+        <div class="county-accordion-body">
+          <!-- 1. Food & Meals -->
+          <section class="res-category-block" data-cat-key="food" aria-labelledby="allegFoodHeading">
+            <button type="button" class="res-cat-header theme-food" aria-expanded="false">
+              <h2 id="allegFoodHeading">🥫 Food Assistance &amp; Community Meals</h2>
+              <span class="res-cat-header-right">
+                <span class="res-cat-count">4 Programs</span>
+                <span class="res-cat-toggle-icon" aria-hidden="true">+</span>
+              </span>
+            </button>
+            <div class="res-cat-body">
+              <div class="res-cards-grid">
+                <article class="res-org-card" tabindex="0">
+                  <div class="res-org-top">
+                    <div class="res-org-title-wrap">
+                      <span class="res-county-tag allegany">Allegany County • Cuba</span>
+                      <h3 class="res-org-name">Cuba Cultural Center &amp; Community Food Pantry</h3>
+                    </div>
+                    <span class="res-expand-hint">+ Details</span>
+                  </div>
+                  <p class="res-org-summary">Neighborhood food pantry serving Cuba, Friendship, and surrounding 716 Allegany County towns.</p>
+                  <div class="res-org-actions">
+                    <a class="res-call-btn" href="tel:5859681519">📞 585-968-1519</a>
+                  </div>
+                  <div class="res-org-details">
+                    <p class="res-detail-line"><strong>Location:</strong> 38 E. Main St / 17 South St, Cuba, NY 14727 <a class="res-map-inline" href="https://maps.google.com/?q=17+South+St+Cuba+NY+14727" target="_blank" rel="noopener noreferrer">Map ↗</a></p>
+                  </div>
+                </article>
+
+                <article class="res-org-card" tabindex="0">
+                  <div class="res-org-top">
+                    <div class="res-org-title-wrap">
+                      <span class="res-county-tag allegany">Allegany County • Wellsville &amp; Countywide</span>
+                      <h3 class="res-org-name">Salvation Army — Wellsville Food Pantry &amp; Kitchen</h3>
+                    </div>
+                    <span class="res-expand-hint">+ Details</span>
+                  </div>
+                  <p class="res-org-summary">Emergency food pantry, hot community meals, and family crisis assistance in Allegany County.</p>
+                  <div class="res-org-actions">
+                    <a class="res-call-btn" href="tel:5855932640">📞 585-593-2640</a>
+                  </div>
+                  <div class="res-org-details">
+                    <p class="res-detail-line"><strong>Address:</strong> 25 E. Pearl St, Wellsville, NY 14895 <a class="res-map-inline" href="https://maps.google.com/?q=25+E+Pearl+St+Wellsville+NY+14895" target="_blank" rel="noopener noreferrer">Map ↗</a></p>
+                  </div>
+                </article>
+
+                <article class="res-org-card" tabindex="0">
+                  <div class="res-org-top">
+                    <div class="res-org-title-wrap">
+                      <span class="res-county-tag allegany">Allegany County • Belmont &amp; Countywide</span>
+                      <h3 class="res-org-name">ACCORD Corporation — Food Pantries &amp; Family Aid</h3>
+                    </div>
+                    <span class="res-expand-hint">+ Details</span>
+                  </div>
+                  <p class="res-org-summary">Allegany County's Community Action Agency—emergency food pantries, mobile distribution, and family support.</p>
+                  <div class="res-org-actions">
+                    <a class="res-call-btn" href="tel:5852687605">📞 585-268-7605</a>
+                    <a class="res-link-btn" href="https://www.accordcorp.org/" target="_blank" rel="noopener noreferrer">🌐 Website ↗</a>
+                  </div>
+                  <div class="res-org-details">
+                    <p class="res-detail-line"><strong>Main Office:</strong> 84 Schuyler St, Belmont, NY 14813 <a class="res-map-inline" href="https://maps.google.com/?q=84+Schuyler+St+Belmont+NY+14813" target="_blank" rel="noopener noreferrer">Map ↗</a></p>
+                  </div>
+                </article>
+
+                <article class="res-org-card" tabindex="0">
+                  <div class="res-org-top">
+                    <div class="res-org-title-wrap">
+                      <span class="res-county-tag allegany">Allegany County • Bolivar</span>
+                      <h3 class="res-org-name">Bolivar Area Community Food Pantry</h3>
+                    </div>
+                    <span class="res-expand-hint">+ Details</span>
+                  </div>
+                  <p class="res-org-summary">Local food pantry serving Bolivar, Richburg, Allentown, and nearby 716 families.</p>
+                  <div class="res-org-actions">
+                    <a class="res-call-btn" href="tel:211">📞 Dial 2-1-1 for Hours</a>
+                    <a class="res-link-btn" href="https://www.211wny.org/" target="_blank" rel="noopener noreferrer">🌐 211 Directory ↗</a>
+                  </div>
+                  <div class="res-org-details">
+                    <p class="res-detail-line"><strong>Town Hub:</strong> Main St, Bolivar, NY 14715 <a class="res-map-inline" href="https://maps.google.com/?q=Bolivar+NY+14715" target="_blank" rel="noopener noreferrer">Map ↗</a> &bull; Dial 2-1-1 for monthly pantry dates.</p>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </section>
+
+          <!-- 2. Baby & Maternal -->
+          <section class="res-category-block" data-cat-key="baby" aria-labelledby="allegBabyHeading">
+            <button type="button" class="res-cat-header theme-baby" aria-expanded="false">
+              <h2 id="allegBabyHeading">👶 Baby Supplies &amp; Maternal Support</h2>
+              <span class="res-cat-header-right">
+                <span class="res-cat-count">2 Programs</span>
+                <span class="res-cat-toggle-icon" aria-hidden="true">+</span>
+              </span>
+            </button>
+            <div class="res-cat-body">
+              <div class="res-cards-grid">
+                <article class="res-org-card" tabindex="0">
+                  <div class="res-org-top">
+                    <div class="res-org-title-wrap">
+                      <span class="res-county-tag allegany">Allegany County • Countywide</span>
+                      <h3 class="res-org-name">WIC — Allegany County (ACCORD)</h3>
+                    </div>
+                    <span class="res-expand-hint">+ Details</span>
+                  </div>
+                  <p class="res-org-summary">Monthly food benefits, infant formula, and breastfeeding support across Cuba, Wellsville, Belmont &amp; Fillmore.</p>
+                  <div class="res-org-actions">
+                    <a class="res-call-btn" href="tel:5855932533">📞 585-593-2533</a>
+                    <a class="res-link-btn" href="https://www.accordcorp.org/" target="_blank" rel="noopener noreferrer">🌐 Website ↗</a>
+                  </div>
+                  <div class="res-org-details">
+                    <p class="res-detail-line"><strong>Main Hub:</strong> 84 Schuyler St, Belmont, NY 14813 <a class="res-map-inline" href="https://maps.google.com/?q=84+Schuyler+St+Belmont+NY+14813" target="_blank" rel="noopener noreferrer">Map ↗</a> (with clinics in Cuba &amp; Wellsville).</p>
+                  </div>
+                </article>
+
+                <article class="res-org-card" tabindex="0">
+                  <div class="res-org-top">
+                    <div class="res-org-title-wrap">
+                      <span class="res-county-tag allegany">Allegany County • Belmont &amp; Countywide</span>
+                      <h3 class="res-org-name">ACCORD Early Head Start &amp; Family Resource Center</h3>
+                    </div>
+                    <span class="res-expand-hint">+ Details</span>
+                  </div>
+                  <p class="res-org-summary">Prenatal support, infant/toddler supplies, diapers when available, and parenting home visits.</p>
+                  <div class="res-org-actions">
+                    <a class="res-call-btn" href="tel:5852687605">📞 585-268-7605</a>
+                    <a class="res-link-btn" href="https://www.accordcorp.org/" target="_blank" rel="noopener noreferrer">🌐 Website ↗</a>
+                  </div>
+                  <div class="res-org-details">
+                    <p class="res-detail-line"><strong>Address:</strong> 84 Schuyler St, Belmont, NY 14813 <a class="res-map-inline" href="https://maps.google.com/?q=84+Schuyler+St+Belmont+NY+14813" target="_blank" rel="noopener noreferrer">Map ↗</a></p>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </section>
+
+          <!-- 3. Clothing & Household -->
+          <section class="res-category-block" data-cat-key="clothing" aria-labelledby="allegClothingHeading">
+            <button type="button" class="res-cat-header theme-clothing" aria-expanded="false">
+              <h2 id="allegClothingHeading">👕 Clothing &amp; Household Essentials</h2>
+              <span class="res-cat-header-right">
+                <span class="res-cat-count">2 Programs</span>
+                <span class="res-cat-toggle-icon" aria-hidden="true">+</span>
+              </span>
+            </button>
+            <div class="res-cat-body">
+              <div class="res-cards-grid">
+                <article class="res-org-card" tabindex="0">
+                  <div class="res-org-top">
+                    <div class="res-org-title-wrap">
+                      <span class="res-county-tag allegany">Allegany County • Wellsville &amp; Countywide</span>
+                      <h3 class="res-org-name">Salvation Army — Wellsville Family Store &amp; Vouchers</h3>
+                    </div>
+                    <span class="res-expand-hint">+ Details</span>
+                  </div>
+                  <p class="res-org-summary">Affordable clothing, winter coats, and emergency household vouchers for Allegany County families.</p>
+                  <div class="res-org-actions">
+                    <a class="res-call-btn" href="tel:5855932640">📞 585-593-2640</a>
+                  </div>
+                  <div class="res-org-details">
+                    <p class="res-detail-line"><strong>Address:</strong> 25 E. Pearl St, Wellsville, NY 14895 <a class="res-map-inline" href="https://maps.google.com/?q=25+E+Pearl+St+Wellsville+NY+14895" target="_blank" rel="noopener noreferrer">Map ↗</a></p>
+                  </div>
+                </article>
+
+                <article class="res-org-card" tabindex="0">
+                  <div class="res-org-top">
+                    <div class="res-org-title-wrap">
+                      <span class="res-county-tag allegany">Allegany County • Cuba &amp; Countywide</span>
+                      <h3 class="res-org-name">2-1-1 Local Clothing Closets &amp; Furniture Referral</h3>
+                    </div>
+                    <span class="res-expand-hint">+ Details</span>
+                  </div>
+                  <p class="res-org-summary">Connects families in Cuba, Bolivar, Friendship, and Wellsville to church clothing closets and furniture banks.</p>
+                  <div class="res-org-actions">
+                    <a class="res-call-btn" href="tel:211">📞 Dial 2-1-1</a>
+                    <a class="res-link-btn" href="https://www.211wny.org/" target="_blank" rel="noopener noreferrer">🌐 211 Directory ↗</a>
+                  </div>
+                  <div class="res-org-details">
+                    <p class="res-detail-line"><strong>Good to Know:</strong> Dial 2-1-1 anytime for open church clothing closets near your ZIP code.</p>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </section>
+
+          <!-- 4. Housing & Shelter -->
+          <section class="res-category-block" data-cat-key="housing" aria-labelledby="allegHousingHeading">
+            <button type="button" class="res-cat-header theme-housing" aria-expanded="false">
+              <h2 id="allegHousingHeading">🏠 Housing, Emergency Shelter &amp; Rental Help</h2>
+              <span class="res-cat-header-right">
+                <span class="res-cat-count">2 Programs</span>
+                <span class="res-cat-toggle-icon" aria-hidden="true">+</span>
+              </span>
+            </button>
+            <div class="res-cat-body">
+              <div class="res-cards-grid">
+                <article class="res-org-card" tabindex="0">
+                  <div class="res-org-top">
+                    <div class="res-org-title-wrap">
+                      <span class="res-county-tag allegany">Allegany County • Belmont</span>
+                      <h3 class="res-org-name">Allegany County Dept. of Social Services (Housing)</h3>
+                    </div>
+                    <span class="res-expand-hint">+ Details</span>
+                  </div>
+                  <p class="res-org-summary">Emergency shelter, eviction/rent assistance, SNAP, and Medicaid.</p>
+                  <div class="res-org-actions">
+                    <a class="res-call-btn" href="tel:5852689622">📞 585-268-9622</a>
+                    <a class="res-link-btn" href="https://www.alleganyco.gov/departments/social-services/" target="_blank" rel="noopener noreferrer">🌐 Website ↗</a>
+                  </div>
+                  <div class="res-org-details">
+                    <p class="res-detail-line"><strong>Address:</strong> 7 Court St, Belmont, NY 14813 <a class="res-map-inline" href="https://maps.google.com/?q=7+Court+St+Belmont+NY+14813" target="_blank" rel="noopener noreferrer">Map ↗</a></p>
+                  </div>
+                </article>
+
+                <article class="res-org-card" tabindex="0">
+                  <div class="res-org-top">
+                    <div class="res-org-title-wrap">
+                      <span class="res-county-tag allegany">Allegany County • Belmont &amp; Countywide</span>
+                      <h3 class="res-org-name">ACCORD Housing, Weatherization &amp; Crisis Shelter</h3>
+                    </div>
+                    <span class="res-expand-hint">+ Details</span>
+                  </div>
+                  <p class="res-org-summary">Rental assistance, home weatherization, and 24-hour domestic violence crisis shelter.</p>
+                  <div class="res-org-actions">
+                    <a class="res-call-btn" href="tel:5852687605">📞 585-268-7605</a>
+                    <a class="res-call-btn" href="tel:18005935322">📞 24-Hr Helpline: 1-800-593-5322</a>
+                  </div>
+                  <div class="res-org-details">
+                    <p class="res-detail-line"><strong>Address:</strong> 84 Schuyler St, Belmont, NY 14813 <a class="res-map-inline" href="https://maps.google.com/?q=84+Schuyler+St+Belmont+NY+14813" target="_blank" rel="noopener noreferrer">Map ↗</a></p>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </section>
+
+          <!-- 5. Health & Medicaid -->
+          <section class="res-category-block" data-cat-key="health" aria-labelledby="allegHealthHeading">
+            <button type="button" class="res-cat-header theme-health" aria-expanded="false">
+              <h2 id="allegHealthHeading">🩺 Health, Medicaid &amp; Care Management</h2>
+              <span class="res-cat-header-right">
+                <span class="res-cat-count">2 Programs</span>
+                <span class="res-cat-toggle-icon" aria-hidden="true">+</span>
+              </span>
+            </button>
+            <div class="res-cat-body">
+              <div class="res-cards-grid">
+                <article class="res-org-card" tabindex="0">
+                  <div class="res-org-top">
+                    <div class="res-org-title-wrap">
+                      <span class="res-county-tag allegany">Allegany County • Cuba &amp; Houghton</span>
+                      <h3 class="res-org-name">Universal Primary Care — Cuba &amp; Houghton Clinics</h3>
+                    </div>
+                    <span class="res-expand-hint">+ Details</span>
+                  </div>
+                  <p class="res-org-summary">Primary medical and behavioral health care right in 716 Allegany County (Medicaid &amp; sliding scale).</p>
+                  <div class="res-org-actions">
+                    <a class="res-call-btn" href="tel:5859681511">📞 Cuba: 585-968-1511</a>
+                    <a class="res-link-btn" href="https://www.upchealth.net/" target="_blank" rel="noopener noreferrer">🌐 Website ↗</a>
+                  </div>
+                  <div class="res-org-details">
+                    <p class="res-detail-line"><strong>Address:</strong> 132 W. Main St, Cuba, NY 14727 <a class="res-map-inline" href="https://maps.google.com/?q=132+W+Main+St+Cuba+NY+14727" target="_blank" rel="noopener noreferrer">Map ↗</a></p>
+                  </div>
+                </article>
+
+                <article class="res-org-card" tabindex="0">
+                  <div class="res-org-top">
+                    <div class="res-org-title-wrap">
+                      <span class="res-county-tag allegany">Allegany County • Belmont</span>
+                      <h3 class="res-org-name">Allegany County Department of Health</h3>
+                    </div>
+                    <span class="res-expand-hint">+ Details</span>
+                  </div>
+                  <p class="res-org-summary">Immunizations, maternal &amp; child health, lead testing, and public health nursing.</p>
+                  <div class="res-org-actions">
+                    <a class="res-call-btn" href="tel:5852689250">📞 585-268-9250</a>
+                    <a class="res-link-btn" href="https://www.alleganyco.gov/departments/health/" target="_blank" rel="noopener noreferrer">🌐 Website ↗</a>
+                  </div>
+                  <div class="res-org-details">
+                    <p class="res-detail-line"><strong>Address:</strong> 7 Court St, Belmont, NY 14813 <a class="res-map-inline" href="https://maps.google.com/?q=7+Court+St+Belmont+NY+14813" target="_blank" rel="noopener noreferrer">Map ↗</a></p>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </section>
+
+          <!-- 6. Utilities & Emergency -->
+          <section class="res-category-block" data-cat-key="utilities" aria-labelledby="allegUtilitiesHeading">
+            <button type="button" class="res-cat-header theme-utilities" aria-expanded="false">
+              <h2 id="allegUtilitiesHeading">💡 Utilities &amp; Emergency Shut-Off Help</h2>
+              <span class="res-cat-header-right">
+                <span class="res-cat-count">2 Programs</span>
+                <span class="res-cat-toggle-icon" aria-hidden="true">+</span>
+              </span>
+            </button>
+            <div class="res-cat-body">
+              <div class="res-cards-grid">
+                <article class="res-org-card" tabindex="0">
+                  <div class="res-org-top">
+                    <div class="res-org-title-wrap">
+                      <span class="res-county-tag allegany">Allegany County • HEAP &amp; Shut-Offs</span>
+                      <h3 class="res-org-name">Allegany County HEAP &amp; Emergency Utility Aid</h3>
+                    </div>
+                    <span class="res-expand-hint">+ Details</span>
+                  </div>
+                  <p class="res-org-summary">Seasonal heating grants and emergency shut-off protection (renters with heat included qualify too!).</p>
+                  <div class="res-org-actions">
+                    <a class="res-call-btn" href="tel:5852689622">📞 County DSS: 585-268-9622</a>
+                    <a class="res-call-btn" href="tel:18003423009">📞 NYS HEAP: 1-800-342-3009</a>
+                    <a class="res-link-btn" href="https://mybenefits.ny.gov/" target="_blank" rel="noopener noreferrer">🌐 Apply Online ↗</a>
+                  </div>
+                  <div class="res-org-details">
+                    <p class="res-detail-line"><strong>Office:</strong> 7 Court St, Belmont, NY 14813 <a class="res-map-inline" href="https://maps.google.com/?q=7+Court+St+Belmont+NY+14813" target="_blank" rel="noopener noreferrer">Map ↗</a></p>
+                  </div>
+                </article>
+
+                <article class="res-org-card" tabindex="0">
+                  <div class="res-org-top">
+                    <div class="res-org-title-wrap">
+                      <span class="res-county-tag allegany">All 716 • Gas Utility</span>
+                      <h3 class="res-org-name">National Fuel — Neighbor for Neighbor &amp; Payment Plans</h3>
+                    </div>
+                    <span class="res-expand-hint">+ Details</span>
+                  </div>
+                  <p class="res-org-summary">Deferred payment plans, Neighbor for Neighbor Heat Fund grants, and medical/senior protections.</p>
+                  <div class="res-org-actions">
+                    <a class="res-call-btn" href="tel:18003653234">📞 1-800-365-3234</a>
+                    <a class="res-link-btn" href="https://www.nationalfuel.com/utility/payment-assistance/" target="_blank" rel="noopener noreferrer">🌐 Website ↗</a>
+                  </div>
+                  <div class="res-org-details">
+                    <p class="res-detail-line"><strong>Good to Know:</strong> Call before a scheduled shut-off date to set up a payment arrangement.</p>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </section>
+
+          <!-- 7. Transportation -->
+          <section class="res-category-block" data-cat-key="transportation" aria-labelledby="allegTransitHeading">
+            <button type="button" class="res-cat-header theme-transit" aria-expanded="false">
+              <h2 id="allegTransitHeading">🚌 Transportation &amp; Free Medical Rides</h2>
+              <span class="res-cat-header-right">
+                <span class="res-cat-count">2 Programs</span>
+                <span class="res-cat-toggle-icon" aria-hidden="true">+</span>
+              </span>
+            </button>
+            <div class="res-cat-body">
+              <div class="res-cards-grid">
+                <article class="res-org-card" tabindex="0">
+                  <div class="res-org-top">
+                    <div class="res-org-title-wrap">
+                      <span class="res-county-tag allegany">Allegany County • Public Bus</span>
+                      <h3 class="res-org-name">Access Allegany Public Transit</h3>
+                    </div>
+                    <span class="res-expand-hint">+ Details</span>
+                  </div>
+                  <p class="res-org-summary">Affordable public bus routes connecting Cuba, Bolivar, Friendship, Belmont, Wellsville &amp; Olean.</p>
+                  <div class="res-org-actions">
+                    <a class="res-call-btn" href="tel:5855931738">📞 585-593-1738</a>
+                    <a class="res-link-btn" href="https://www.accessallegany.com/" target="_blank" rel="noopener noreferrer">🌐 Website ↗</a>
+                  </div>
+                  <div class="res-org-details">
+                    <p class="res-detail-line"><strong>Transit Office:</strong> 5390 County Rd 48, Belmont, NY 14813 <a class="res-map-inline" href="https://maps.google.com/?q=5390+County+Rd+48+Belmont+NY+14813" target="_blank" rel="noopener noreferrer">Map ↗</a> &bull; Half fare for seniors (60+) &amp; riders with disabilities.</p>
+                  </div>
+                </article>
+
+                <article class="res-org-card" tabindex="0">
+                  <div class="res-org-top">
+                    <div class="res-org-title-wrap">
+                      <span class="res-county-tag allegany">All 716 • Medicaid Benefit</span>
+                      <h3 class="res-org-name">NEMT — Free Medicaid Medical Transportation (MAS)</h3>
+                    </div>
+                    <span class="res-expand-hint">+ Details</span>
+                  </div>
+                  <p class="res-org-summary">Free rides to doctor, dental, therapy, and pharmacy appointments for NY Medicaid members.</p>
+                  <div class="res-org-actions">
+                    <a class="res-call-btn" href="tel:18669126287">📞 1-866-912-6287</a>
+                    <a class="res-link-btn" href="https://www.medanswering.com/" target="_blank" rel="noopener noreferrer">🌐 MAS Website ↗</a>
+                  </div>
+                  <div class="res-org-details">
+                    <p class="res-detail-line"><strong>Good to Know:</strong> Call at least <strong>3 business days before</strong> your appointment with your Medicaid Client ID.</p>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </section>
+
+          <!-- 8. 2-1-1, Legal & Job Help -->
+          <section class="res-category-block" data-cat-key="general" aria-labelledby="allegGeneralHeading">
+            <button type="button" class="res-cat-header theme-general" aria-expanded="false">
+              <h2 id="allegGeneralHeading">⚖️ 2-1-1 Helpline, Free Legal Aid &amp; Job Training</h2>
+              <span class="res-cat-header-right">
+                <span class="res-cat-count">3 Programs</span>
+                <span class="res-cat-toggle-icon" aria-hidden="true">+</span>
+              </span>
+            </button>
+            <div class="res-cat-body">
+              <div class="res-cards-grid">
+                <article class="res-org-card" tabindex="0">
+                  <div class="res-org-top">
+                    <div class="res-org-title-wrap">
+                      <span class="res-county-tag allegany">24/7 Referral Line</span>
+                      <h3 class="res-org-name">211 Helpline — Allegany County</h3>
+                    </div>
+                    <span class="res-expand-hint">+ Details</span>
+                  </div>
+                  <p class="res-org-summary">Free, confidential 24/7 help connecting Allegany County neighbors to food, shelter, utility grants, and crisis care.</p>
+                  <div class="res-org-actions">
+                    <a class="res-call-btn" href="tel:211">📞 Dial 2 1 1</a>
+                    <a class="res-call-btn" href="tel:18003462211">📞 1-800-346-2211</a>
+                    <a class="res-link-btn" href="https://www.211helpline.org/" target="_blank" rel="noopener noreferrer">🌐 Website ↗</a>
+                  </div>
+                  <div class="res-org-details">
+                    <p class="res-detail-line"><strong>Good to Know:</strong> 211 Helpline serves Allegany County, including Cuba, Bolivar, Friendship, Wellsville, and Belmont.</p>
+                  </div>
+                </article>
+
+                <article class="res-org-card" tabindex="0">
+                  <div class="res-org-top">
+                    <div class="res-org-title-wrap">
+                      <span class="res-county-tag allegany">Allegany County • Free Legal Aid</span>
+                      <h3 class="res-org-name">Legal Assistance of WNY (LawNY) — Allegany Coverage</h3>
+                    </div>
+                    <span class="res-expand-hint">+ Details</span>
+                  </div>
+                  <p class="res-org-summary">Free civil legal representation for evictions, housing conditions, family court, and denied benefits.</p>
+                  <div class="res-org-actions">
+                    <a class="res-call-btn" href="tel:7163734701">📞 716-373-4701</a>
+                    <a class="res-call-btn" href="tel:18887671950">📞 1-888-767-1950</a>
+                    <a class="res-link-btn" href="https://www.lawny.org/" target="_blank" rel="noopener noreferrer">🌐 Website ↗</a>
+                  </div>
+                  <div class="res-org-details">
+                    <p class="res-detail-line"><strong>Regional Office:</strong> 103 S. Barry St, Olean, NY 14760 <a class="res-map-inline" href="https://maps.google.com/?q=103+S+Barry+St+Olean+NY+14760" target="_blank" rel="noopener noreferrer">Map ↗</a> (serves all of Allegany County).</p>
+                  </div>
+                </article>
+
+                <article class="res-org-card" tabindex="0">
+                  <div class="res-org-top">
+                    <div class="res-org-title-wrap">
+                      <span class="res-county-tag allegany">Allegany County • Jobs &amp; GED</span>
+                      <h3 class="res-org-name">Allegany County Employment &amp; Training Center (Belmont)</h3>
+                    </div>
+                    <span class="res-expand-hint">+ Details</span>
+                  </div>
+                  <p class="res-org-summary">Free job search help, resume workshops, GED referrals, and workforce training grants.</p>
+                  <div class="res-org-actions">
+                    <a class="res-call-btn" href="tel:5852689240">📞 585-268-9240</a>
+                  </div>
+                  <div class="res-org-details">
+                    <p class="res-detail-line"><strong>Address:</strong> 7 Court St, Belmont, NY 14813 <a class="res-map-inline" href="https://maps.google.com/?q=7+Court+St+Belmont+NY+14813" target="_blank" rel="noopener noreferrer">Map ↗</a></p>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </section>
+        </div>
+      </section>
+
+    </div>
 
     <!-- Important Reminders Footer Card -->
     <section class="res-reminders-banner" aria-label="Important program reminders">
       <h3>📌 Important Reminders Before You Go</h3>
       <ul>
-        <li>Most programs require a photo ID, proof of address, and proof of household income (if applicable), though emergency pantries often help right away on your first visit.</li>
-        <li>Services, hours, and eligibility rules can change—calling ahead saves a wasted trip.</li>
-        <li>Medicaid recipients can ask their Health Home Care Manager or WNY Collaborative (<a href="tel:7168861242" style="color: inherit;">716-886-1242</a>) for hands-on help applying for benefits and rides.</li>
-        <li>Dial <a href="tel:211" style="color: inherit;">2-1-1</a> anytime (24/7) for additional local resources across Erie and Niagara counties.</li>
+        <li style="color: #B91C1C; font-weight: 800;">Little Free Pantries (LFPs), blessing boxes, community fridges, giving trees, and similar grassroots boxes do NOT require any ID, paperwork, or proof of need; they are 100% community driven and free for everyone to give or take anytime (not to be confused with traditional food pantries that have set hours or formal assistance programs that require proof of eligibility).</li>
+        <li>Most formal agencies and scheduled pantries listed above require a photo ID, proof of address, and proof of household income (if applicable), though emergency pantries often help right away on your first visit.</li>
+        <li>Services, hours, and eligibility rules can change; calling ahead saves a wasted trip.</li>
+        <li>Medicaid recipients can ask their Health Home Care Manager or WNY Collaborative (<a href="tel:7168861242" style="color: inherit;">716-886-1242</a>) for hands on help applying for benefits and rides.</li>
+        <li>Dial <a href="tel:211" style="color: inherit;">2 1 1</a> anytime (24/7) for additional local resources in <strong>Erie, Niagara, Chautauqua, Cattaraugus, and Allegany</strong> counties.</li>
       </ul>
     </section>
   </main>
@@ -2603,17 +4271,123 @@
         });
       }
 
-      /* County Filter Buttons (All WNY / Erie County / Niagara County) */
-      const filterButtons = document.querySelectorAll("[data-county-filter]");
-      const orgCards = document.querySelectorAll(".res-org-card");
-      const categoryBlocks = document.querySelectorAll(".res-category-block");
+      /* Collapsible 716 County Accordion Segments (All 5 Counties) */
+      const countyPanels = document.querySelectorAll(".county-accordion-panel");
+      const topCountyButtons = document.querySelectorAll("[data-open-county]");
+      const activeCountyJumpLabel = document.getElementById("activeCountyJumpLabel");
+      const categoryJumpPills = document.querySelectorAll("[data-cat-jump]");
+      let activeCountyPanelId = "panel-erie-niagara";
+
+      function syncCategoryJumpBar(panelId) {
+        const targetPanel = document.getElementById(panelId) || document.getElementById("panel-erie-niagara");
+        if (!targetPanel) return;
+        activeCountyPanelId = targetPanel.id;
+
+        const labelText = targetPanel.getAttribute("data-county-label") || "Erie & Niagara";
+        if (activeCountyJumpLabel) {
+          activeCountyJumpLabel.textContent = `${labelText} Categories:`;
+        }
+
+        // Only display category pills that actually have visible cards in the selected county
+        categoryJumpPills.forEach((pill) => {
+          const catKey = pill.getAttribute("data-cat-jump");
+          const matchingBlock = targetPanel.querySelector(`.res-category-block[data-cat-key="${catKey}"]`);
+          const visibleCardsCount = matchingBlock
+            ? matchingBlock.querySelectorAll(".res-org-card:not(.is-hidden)").length
+            : 0;
+          pill.classList.toggle("is-hidden", visibleCardsCount === 0);
+        });
+      }
+
+      function setCountyPanelOpen(panel, open) {
+        if (!panel) return;
+        const trigger = panel.querySelector(".county-accordion-trigger");
+        const icon = panel.querySelector(".county-accordion-icon");
+        panel.classList.toggle("is-open", open);
+        if (trigger) trigger.setAttribute("aria-expanded", String(open));
+        if (icon) icon.textContent = open ? "−" : "+";
+      }
+
+      function setCategoryBlockOpen(block, open) {
+        if (!block) return;
+        const header = block.querySelector(".res-cat-header");
+        const icon = block.querySelector(".res-cat-toggle-icon");
+        block.classList.toggle("is-open", open);
+        if (header) header.setAttribute("aria-expanded", String(open));
+        if (icon) icon.textContent = open ? "−" : "+";
+      }
+
+      /* Individual Collapsible Category Bars Inside Every County */
+      document.querySelectorAll(".res-category-block").forEach((block) => {
+        const header = block.querySelector(".res-cat-header");
+        if (!header) return;
+        header.addEventListener("click", () => {
+          const willOpen = !block.classList.contains("is-open");
+          setCategoryBlockOpen(block, willOpen);
+        });
+      });
+
+      countyPanels.forEach((panel) => {
+        const trigger = panel.querySelector(".county-accordion-trigger");
+        if (!trigger) return;
+        trigger.addEventListener("click", () => {
+          const willOpen = !panel.classList.contains("is-open");
+          setCountyPanelOpen(panel, willOpen);
+          if (willOpen) {
+            topCountyButtons.forEach((btn) => {
+              btn.classList.toggle("is-active", btn.getAttribute("data-open-county") === panel.id);
+            });
+            syncCategoryJumpBar(panel.id);
+          }
+        });
+      });
+
+      /* Top 5-County Quick Jump & Open Buttons */
+      topCountyButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const targetId = btn.getAttribute("data-open-county");
+          const targetPanel = targetId ? document.getElementById(targetId) : null;
+          if (!targetPanel) return;
+
+          topCountyButtons.forEach((b) => b.classList.toggle("is-active", b === btn));
+          setCountyPanelOpen(targetPanel, true);
+          syncCategoryJumpBar(targetPanel.id);
+
+          const topPos = targetPanel.getBoundingClientRect().top + window.scrollY - 78;
+          window.scrollTo({ top: Math.max(0, topPos), behavior: "smooth" });
+        });
+      });
+
+      /* Category Jump Pills Open the Active County Panel AND the Target Category Accordion */
+      categoryJumpPills.forEach((pill) => {
+        pill.addEventListener("click", (e) => {
+          e.preventDefault();
+          const catKey = pill.getAttribute("data-cat-jump");
+          const targetPanel = document.getElementById(activeCountyPanelId) || document.getElementById("panel-erie-niagara");
+          if (!targetPanel) return;
+
+          setCountyPanelOpen(targetPanel, true);
+          const targetBlock = targetPanel.querySelector(`.res-category-block[data-cat-key="${catKey}"]`);
+          if (targetBlock) {
+            setCategoryBlockOpen(targetBlock, true);
+            const topPos = targetBlock.getBoundingClientRect().top + window.scrollY - 82;
+            window.scrollTo({ top: Math.max(0, topPos), behavior: "smooth" });
+          }
+        });
+      });
+
+      /* Metro Sub-Filter Buttons (Both Erie & Niagara / Erie Only / Niagara Only) */
+      const metroPanel = document.getElementById("panel-erie-niagara");
+      const filterButtons = metroPanel ? metroPanel.querySelectorAll("[data-county-filter]") : [];
+      const metroOrgCards = metroPanel ? metroPanel.querySelectorAll(".res-org-card") : [];
+      const metroCategoryBlocks = metroPanel ? metroPanel.querySelectorAll(".res-category-block") : [];
 
       filterButtons.forEach((btn) => {
         btn.addEventListener("click", () => {
           const selected = btn.getAttribute("data-county-filter") || "all";
           filterButtons.forEach((b) => b.classList.toggle("is-active", b === btn));
 
-          orgCards.forEach((card) => {
+          metroOrgCards.forEach((card) => {
             const cardCounty = card.getAttribute("data-county") || "both";
             const matches =
               selected === "all" ||
@@ -2622,15 +4396,22 @@
             card.classList.toggle("is-hidden", !matches);
           });
 
-          categoryBlocks.forEach((block) => {
+          metroCategoryBlocks.forEach((block) => {
             const visibleInBlock = block.querySelectorAll(".res-org-card:not(.is-hidden)").length;
             block.classList.toggle("is-hidden", visibleInBlock === 0);
           });
+
+          if (activeCountyPanelId === "panel-erie-niagara") {
+            syncCategoryJumpBar("panel-erie-niagara");
+          }
         });
       });
 
-      /* Tap/Click Progressive Disclosure on Mobile & Keyboard */
-      orgCards.forEach((card) => {
+      /* Initialize Category Jump Pills for Default Active County */
+      syncCategoryJumpBar("panel-erie-niagara");
+
+      /* Tap/Click Progressive Disclosure on Mobile & Keyboard Across All 5 Counties */
+      document.querySelectorAll(".res-org-card").forEach((card) => {
         card.addEventListener("click", (e) => {
           if (e.target.closest("a")) return;
           card.classList.toggle("is-expanded");
