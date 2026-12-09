@@ -93,6 +93,15 @@
   </style>
   <style>html.deal-link-loading body{visibility:hidden}</style>
   <script>
+    // Convert a shared query URL into the card anchor handled by the Deals app.
+    const sharedDealUrl = new URL(location.href);
+    const sharedDealSlug = sharedDealUrl.searchParams.get("deal");
+    if (!sharedDealUrl.hash && /^[-a-z0-9]+$/.test(sharedDealSlug || "")) {
+      sharedDealUrl.searchParams.delete("deal");
+      sharedDealUrl.hash = sharedDealSlug;
+      history.replaceState(history.state, "", sharedDealUrl);
+    }
+
     // Hide the initial top-of-page view until the linked deal is positioned.
     if (/^#[a-z0-9-]+$/.test(location.hash) && location.hash !== "#deals") {
       document.documentElement.classList.add("deal-link-loading");
