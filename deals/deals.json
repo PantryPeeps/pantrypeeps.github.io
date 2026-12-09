@@ -1,5 +1,24 @@
 [
   {
+    "week": "2026-12-07",
+    "retailer": "Amazon",
+    "category": "Pantry Food",
+    "affiliate": true,
+    "title": "Alpine Original Spiced Apple Cider",
+    "size": "12 boxes · 10 pouches each · 120 pouches total",
+    "note": "Fantastic offering for winter. Individually portioned allows for smaller sets of packs bagged and given or a nice treat to add to a care kit. Great price for serving.",
+    "image": "assets/alpine-spiced-apple-cider-120-pouches.webp",
+    "slug": "alpine-spiced-apple-cider-120-pouches",
+    "search_terms": [
+      "Alpine",
+      "apple cider",
+      "spiced cider",
+      "instant drink mix",
+      "120 pouches"
+    ],
+    "url": "https://link.amazon/B0dTFEUy3"
+  },
+  {
     "week": "2026-11-30",
     "retailer": "Amazon",
     "category": "Pantry Food",
