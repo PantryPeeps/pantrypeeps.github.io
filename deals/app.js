@@ -33,7 +33,25 @@ function dealCard(deal) {
   const card = element("article", "card");
   card.id = deal.slug;
   if (deal.layout === "promotion") card.classList.add("promotion-card");
-  if (Array.isArray(deal.choice_images) && deal.choice_images.length) {
+  if (deal.layout === "promotion") {
+    const product = element("div", "product promotion-visual");
+    const title = element("div", "promo-heading", "BUILD YOUR OWN BARGAIN");
+    product.append(title, element("div", "promo-example-label", "EXAMPLE SELECTIONS"));
+    const tiles = element("div", "promo-tiles");
+    const names = ["Elf on the Shelf", "Rice Krispies Holly Jolly Minis", "Twinings Winter Spice", "Twinings Calm & Cozy", "Twinings Ultra Spice Chai"];
+    names.forEach((name, i) => {
+      const tile = element("div", "promo-tile");
+      const img = element("div", "promo-tile-image");
+      img.style.backgroundImage = 'url("' + deal.image + '")';
+      img.style.backgroundPosition = (i * 25) + "% center";
+      img.setAttribute("role", "img");
+      img.setAttribute("aria-label", name);
+      tile.append(img, element("div", "promo-tile-label", name));
+      tiles.append(tile);
+    });
+    product.append(tiles, element("div", "promo-example-label", "MANY MORE ITEMS AVAILABLE"));
+    card.append(product);
+  } else if (Array.isArray(deal.choice_images) && deal.choice_images.length) {
     const product = element("div", "product choices");
     const choices = element("div", "choice-grid");
     for (const item of deal.choice_images) {
@@ -61,7 +79,7 @@ function dealCard(deal) {
   }
 
   const productVisual = card.querySelector(".product, .product-empty");
-  if (productVisual && deal.deal_badge) {
+  if (productVisual && deal.deal_badge && deal.layout !== "promotion") {
     productVisual.append(element("span", "deal-badge deal-badge-" + deal.deal_type, deal.deal_badge));
   }
 
