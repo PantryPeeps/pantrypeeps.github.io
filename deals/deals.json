@@ -7,6 +7,27 @@
     "deal_type": "discount",
     "deal_badge": "SALE",
     "deal_info": "Check Amazon for current sale pricing and availability.",
+    "title": "Amazon Grocery Mini Marshmallows",
+    "size": "3 bags · 10 oz each",
+    "note": "Bargain deal for 3 bags of hot cocoa friends.",
+    "image": "assets/amazon-grocery-mini-marshmallows-3-pack.webp",
+    "slug": "amazon-grocery-mini-marshmallows-3-pack",
+    "search_terms": [
+      "Amazon Grocery",
+      "mini marshmallows",
+      "hot cocoa",
+      "3 bags"
+    ],
+    "url": "https://link.amazon/B0bmgBFfP"
+  },
+  {
+    "week": "2026-12-07",
+    "retailer": "Amazon",
+    "category": "Pantry Food",
+    "affiliate": true,
+    "deal_type": "discount",
+    "deal_badge": "SALE",
+    "deal_info": "Check Amazon for current sale pricing and availability.",
     "title": "Jet-Puffed Vanilla Marshmallow Bits",
     "size": "3 oz",
     "note": "Stocking stuffer or winter warming smile for hot cocoa moments.",
