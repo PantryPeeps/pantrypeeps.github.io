@@ -339,3 +339,10 @@
     text-align: right;
   }
 }
+
+/* Wide mix-and-match promotion card; regular deal cards remain unchanged. */
+.grid > .promotion-card { grid-column: 1 / -1; }
+.promotion-card .product { height: auto; min-height: 0; padding: 20px 12px 45px; }
+.promotion-card .product img { width: 100%; height: auto; max-height: 320px; object-fit: contain; }
+.promotion-card .card-content { padding: 16px; }
+.promotion-card .deal-badge { max-width: calc(100% - 16px); }

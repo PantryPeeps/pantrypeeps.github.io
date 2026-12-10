@@ -32,6 +32,7 @@ function weekLabel(isoDate) {
 function dealCard(deal) {
   const card = element("article", "card");
   card.id = deal.slug;
+  if (deal.layout === "promotion") card.classList.add("promotion-card");
   if (Array.isArray(deal.choice_images) && deal.choice_images.length) {
     const product = element("div", "product choices");
     const choices = element("div", "choice-grid");
@@ -51,7 +52,7 @@ function dealCard(deal) {
     const product = element("div", "product");
     const img = element("img");
     img.src = deal.image;
-    img.alt = "";
+    img.alt = deal.layout === "promotion" ? "Example selections: Elf on the Shelf Graham Snacks, Rice Krispies Holly Jolly Minis, Twinings Winter Spice, Calm & Cozy, and Ultra Spice Chai" : "";
     img.loading = "lazy";
     product.append(img);
     card.append(product);
@@ -77,10 +78,10 @@ function dealCard(deal) {
     element("span", "", deal.deal_info || ("Check " + deal.retailer + " for current pricing and offer availability."))
   );
   body.append(callout);
-  body.append(element("p", "pricing-label", pricingLabel));
+  if (deal.layout !== "promotion") body.append(element("p", "pricing-label", pricingLabel));
   const action = element("div", "card-action");
   if (deal.url) {
-    const link = element("a", "retailer-link", "Check Today’s Price on " + deal.retailer);
+    const link = element("a", "retailer-link", deal.layout === "promotion" ? "Shop Eligible Items on " + deal.retailer : "Check Today’s Price on " + deal.retailer);
     link.href = deal.url;
     link.target = "_blank";
     link.rel = "nofollow sponsored noopener";
