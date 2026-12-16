@@ -2,6 +2,28 @@
   {
     "week": "2026-12-14",
     "retailer": "Amazon",
+    "category": "Pets",
+    "affiliate": true,
+    "deal_type": "stacked",
+    "deal_badge": "COUPON + SUBSCRIBE & SAVE",
+    "deal_info": "Check Amazon for current pricing, clippable coupon availability, and Subscribe & Save eligibility.",
+    "title": "Field & Stream Dry Dog Food – Beef & Barley",
+    "size": "5 lb bag",
+    "note": "Awesome bag size to share with a pet pantry or closest pantry near you.",
+    "image": "assets/field-and-stream-dry-dog-food-beef-and-barley-5lb.webp",
+    "slug": "field-and-stream-dry-dog-food-beef-and-barley-5lb",
+    "search_terms": [
+      "Field & Stream",
+      "dog food",
+      "beef and barley",
+      "5 lb",
+      "pet pantry"
+    ],
+    "url": "https://link.amazon/B0b8NJBfj"
+  },
+  {
+    "week": "2026-12-14",
+    "retailer": "Amazon",
     "category": "Pantry Food",
     "affiliate": true,
     "deal_type": "stacked",
