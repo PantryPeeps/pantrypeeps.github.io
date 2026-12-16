@@ -1,5 +1,27 @@
 [
   {
+    "week": "2026-12-14",
+    "retailer": "Amazon",
+    "category": "Pantry Food",
+    "affiliate": true,
+    "deal_type": "stacked",
+    "deal_badge": "COUPON + SUBSCRIBE & SAVE",
+    "deal_info": "Check Amazon for current pricing, clippable coupon availability, and Subscribe & Save eligibility.",
+    "title": "Yoo-hoo Chocolate Drink",
+    "size": "40 pack · 6.5 oz each",
+    "note": "Individually portioned chocolate drinks for pantry sharing, snack bags and care kits.",
+    "image": "assets/yoo-hoo-chocolate-drink-40-pack.webp",
+    "slug": "yoo-hoo-chocolate-drink-40-pack",
+    "search_terms": [
+      "Yoo-hoo",
+      "Yoohoo",
+      "chocolate drink",
+      "40 pack",
+      "drink boxes"
+    ],
+    "url": "https://link.amazon/B0fM1dSPo"
+  },
+  {
     "week": "2026-12-07",
     "retailer": "Amazon",
     "category": "Pantry Food",
