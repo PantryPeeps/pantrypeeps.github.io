@@ -68,17 +68,17 @@ button.warn{background:#7e2929}
 </head>
 <body>
 <header>
-  <div><h1>Pantry Peeps Deal Frame Editor</h1><p>Price symbols ($ and ¢) and draggable stickers</p></div>
+  <div><h1>Pantry Peeps Deal Frame Editor</h1></div>
   <div class="badge">Image stays in your browser · no deal storage</div>
 </header>
 <main>
 <section class="panel controls" aria-label="Frame controls">
-  <div class="notice">Enter only the deal details provided to you. Do not add estimates, cart counts, popularity, urgency, savings, or other claims. Leave anything not provided blank. Nothing is sent to a server or saved between sessions.</div>
+  
 
   <div class="group">
     <h2>Deal text & pricing</h2>
-    <a href="#stickers">Go to stickers</a>
-    <p class="small">These fields are live text on the frame. Edit here or double-click text in the preview to jump to its field. The image is exported when you click download.</p>
+    
+    
     <div class="fields deal-text">
       <div><label>Store<input id="retailer" type="text" placeholder="Enter any store"></label><div class="actions" aria-label="Quick store choices"><button type="button" class="secondary" data-store="AMAZON">Amazon</button><button type="button" class="secondary" data-store="WALMART">Walmart</button></div>
         <label class="text-color">Text color <select id="retailerColor" aria-label="Name of site text color"><option value="">Default</option><option value="#b00020">Red</option><option value="#006b36">Green</option></select></label></div>
@@ -122,13 +122,13 @@ button.warn{background:#7e2929}
     <label class="full">Add product images or deal screenshots<input id="imageInput" type="file" accept="image/*" multiple></label>
     <label>Selected product image<select id="selectedProduct" disabled><option>No images added</option></select></label>
     <div class="actions"><button id="clearImage" class="secondary" type="button" disabled>Remove selected image</button></div>
-    <div id="imagePasteTarget" class="paste-target" tabindex="0" contenteditable="true" role="textbox" aria-label="Paste screenshot or image from clipboard">Paste a screenshot or image here: click this box, then press Ctrl+V (or ⌘V on Mac). You can also paste while the editor is focused.</div>
-    <p class="small">You can load a product image or deal screenshot, then crop it before adding it to the frame.</p>
+    <div id="imagePasteTarget" class="paste-target" tabindex="0" contenteditable="true" role="textbox" aria-label="Paste screenshot or image from clipboard">Paste image here</div>
+    
     <label>Size in frame · <span id="imageZoomText">100%</span>
       <input id="imageZoom" type="range" min="10" max="250" value="100" step="1">
     </label>
     <div class="actions"><button id="fitImage" class="secondary" type="button">Reset image position and size</button></div>
-    <p class="small">Choose an image from the list or click it in the preview. Drag it to move it, and use the slider to resize it.</p>
+    
     <div class="actions">
       <button id="cropImageButton" class="accent" type="button">Crop product image</button>
       <button id="removeBg" class="accent" type="button">Remove light background</button>
@@ -138,7 +138,7 @@ button.warn{background:#7e2929}
     <label>Background match amount <span id="toleranceText">60</span>
       <input id="tolerance" type="range" min="15" max="130" value="60">
     </label>
-    <p class="small">The background remover works on light, mostly plain backgrounds. Restore Background undoes background removal without resetting your crop, position or other edits.</p>
+    
     <div class="status" id="imageStatus" aria-live="polite"></div>
   </div>
 
@@ -151,7 +151,7 @@ button.warn{background:#7e2929}
       <button type="button" class="secondary" data-sticker="DEAL">DEAL</button>
     </div>
     <label>Upload a sticker image<input id="stickerInput" type="file" accept="image/*"></label>
-    <p class="small">Drag stickers anywhere on the frame. Click a sticker to select it. With a sticker focused, use the arrow keys to move it or Delete to remove it.</p>
+    
     <label>Selected sticker size <input id="stickerSize" type="range" min="40" max="900" value="210" disabled></label>
     <button id="removeSticker" type="button" class="secondary" disabled>Remove selected sticker</button>
     <div class="status" id="stickerStatus" aria-live="polite"></div>
@@ -175,13 +175,13 @@ button.warn{background:#7e2929}
       <label>Price · max px<input id="priceSize" type="number" min="100" max="230" value="194"></label>
       <label>Deal type · max px<input id="promoSize" type="number" min="40" max="92" value="72"></label>
     </div>
-    <p class="small">If a longer product name does not fit, reduce its text size here.</p>
+    
   </div>
 
   <div class="group">
     <h2>Deal controls</h2>
     <div class="actions"><button id="newDeal" class="warn" type="button">New deal · clear everything</button></div>
-    <p class="small">Enter deal details in the fields above. Starting a new deal clears the current text, image, and stickers.</p>
+    
   </div>
 
   <div class="action-stack">
@@ -242,7 +242,7 @@ button.warn{background:#7e2929}
 <div id="cropModal" class="crop-modal" hidden>
   <section class="crop-dialog" role="dialog" aria-modal="true" aria-labelledby="cropTitle">
     <h2 id="cropTitle">Crop the product image</h2>
-    <p class="small">Drag over the item to draw a crop box. Drag again to adjust it. The crop is applied only when you choose “Use crop.”</p>
+    
     <div class="crop-stage-wrap">
       <div id="cropStage" class="crop-stage">
         <img id="cropImage" alt="Image being cropped">
