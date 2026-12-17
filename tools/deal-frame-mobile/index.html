@@ -64,16 +64,18 @@ button.warn{background:#7e2929}
 .crop-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
 .crop-actions .status{flex:1 1 200px;margin:0}
 @media(max-width:900px){main{grid-template-columns:1fr}.controls{max-height:none}.preview-wrap{grid-row:1}.preview{width:min(100%,700px)}}
-@media(max-width:900px){main{padding:8px;gap:8px;min-width:0}.panel{padding:10px;min-width:0}header{padding:10px;flex-wrap:wrap}.preview-wrap{position:sticky;top:0;z-index:5;background:#eef2f5}.preview{width:min(100%,42vh)}.fields{grid-template-columns:repeat(2,minmax(0,1fr))}input[type=text],input[type=number],textarea,select{font-size:16px;max-width:100%}button{min-height:44px}.badge{white-space:normal}.crop-dialog{max-height:90dvh}} .calc{grid-column:1/-1;background:#f1fcfe;border:1px solid #b4e8f1;border-radius:8px;padding:10px}.calc select{width:100%;padding:8px}.group h2{color:#0b192c} .text-format-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:5px}.text-format-row .text-color{margin:0;flex:0 1 auto}.compact-size{display:flex;align-items:center;gap:4px;font-weight:400;white-space:nowrap}.compact-size input[type=number]{width:62px;max-width:62px;margin:0;padding:4px;font-size:14px}.calc .fields{display:flex;align-items:end;flex-wrap:wrap;gap:8px}.count-field{flex:1 1 85px;min-width:0}.unit-switch{display:flex;gap:4px;flex:0 0 auto}.unit-switch button{background:#e7edf1;color:#0b192c;padding:7px 10px;min-height:36px}.unit-switch button[aria-pressed=true]{background:#fde02f;box-shadow:inset 0 0 0 1px #0b192c}.calc h2{margin-bottom:6px}.calc .actions{margin-top:6px}@media(max-width:900px){.compact-size input[type=number]{font-size:16px}.unit-switch button{min-height:44px}} #linkImportGroup input[type=url]{width:100%;margin:4px 0 8px;padding:9px;border:1px solid #b9c4cc;border-radius:7px;font-size:16px;min-width:0}#linkImportGroup .status:empty{display:none}#linkImportGroup .status{overflow-wrap:anywhere} #screenshotGroup .status:empty{display:none}#screenshotReview[hidden]{display:none}#detectedDetails{margin-top:8px;font-size:12px}#detectedDetails label{overflow-wrap:anywhere}#detectedDetails input{font-size:16px}#screenshotGroup .actions{margin-top:4px}#linkImportGroup [hidden]{display:none!important}</style>
+@media(max-width:900px){main{padding:8px;gap:8px;min-width:0}.panel{padding:10px;min-width:0}header{padding:10px;flex-wrap:wrap}.preview-wrap{position:sticky;top:0;z-index:5;background:#eef2f5}.preview{width:min(100%,42vh)}.fields{grid-template-columns:repeat(2,minmax(0,1fr))}input[type=text],input[type=number],textarea,select{font-size:16px;max-width:100%}button{min-height:44px}.badge{white-space:normal}.crop-dialog{max-height:90dvh}} .calc{grid-column:1/-1;background:#f1fcfe;border:1px solid #b4e8f1;border-radius:8px;padding:10px}.calc select{width:100%;padding:8px}.group h2{color:#0b192c} .text-format-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:5px}.text-format-row .text-color{margin:0;flex:0 1 auto}.compact-size{display:flex;align-items:center;gap:4px;font-weight:400;white-space:nowrap}.compact-size input[type=number]{width:62px;max-width:62px;margin:0;padding:4px;font-size:14px}.calc .fields{display:flex;align-items:end;flex-wrap:wrap;gap:8px}.count-field{flex:1 1 85px;min-width:0}.unit-switch{display:flex;gap:4px;flex:0 0 auto}.unit-switch button{background:#e7edf1;color:#0b192c;padding:7px 10px;min-height:36px}.unit-switch button[aria-pressed=true]{background:#fde02f;box-shadow:inset 0 0 0 1px #0b192c}.calc h2{margin-bottom:6px}.calc .actions{margin-top:6px}@media(max-width:900px){.compact-size input[type=number]{font-size:16px}.unit-switch button{min-height:44px}} #linkImportGroup input[type=url]{width:100%;margin:4px 0 8px;padding:9px;border:1px solid #b9c4cc;border-radius:7px;font-size:16px;min-width:0}#linkImportGroup .status:empty{display:none}#linkImportGroup .status{overflow-wrap:anywhere} #screenshotGroup .status:empty{display:none}#screenshotReview[hidden]{display:none}#detectedDetails{margin-top:8px;font-size:12px}#detectedDetails label{overflow-wrap:anywhere}#detectedDetails input{font-size:16px}#screenshotGroup .actions{margin-top:4px}#linkImportGroup [hidden]{display:none!important} #chatPackage{display:inline-block;padding:8px 12px;margin-top:6px;background:#fde02f;color:#0b192c;font-weight:700;border-radius:7px;text-decoration:none}#chatStatus:empty{display:none}</style>
 </head>
 <body>
 <header>
   <div><h1>Pantry Peeps Deal Frame Editor</h1></div>
-  <div class="badge">Image stays in your browser · no deal storage</div>
+  <div class="badge">Image stays in your browser · no deal storage · v12.17.3</div>
 </header>
 <main>
 <section class="panel controls" aria-label="Frame controls">
-<div class="group" id="screenshotGroup"><h2>Screenshot → deal</h2><div class="actions"><button type="button" class="accent" id="chooseScreenshot">Add screenshot</button><button type="button" class="secondary" id="pasteScreenshot">Paste screenshot</button></div><input id="screenshotInput" type="file" accept="image/*" hidden><div id="screenshotStatus" class="status" aria-live="polite"></div><div id="screenshotReview" hidden><div class="actions"><button type="button" id="applyReadDetails">Apply details</button><button type="button" class="secondary" id="useAutoCrop">Use auto crop</button><button type="button" class="secondary" id="restoreScreenshot">Restore screenshot</button><button type="button" class="secondary" id="adjustScreenshot">Adjust crop</button></div><div id="detectedDetails" class="fields"></div></div></div><div class="group" id="linkImportGroup"><h2>Deal link</h2><label>Affiliate / product link<input type="url" id="dealLink" placeholder="Paste Amazon or Walmart link" inputmode="url" autocomplete="off"></label><div class="actions"><button type="button" id="importDeal" hidden>Import</button><button type="button" class="secondary" id="openDeal">Open product</button></div><div class="status" id="importStatus" aria-live="polite"></div><label>Deal page description<input type="text" id="dealNote" placeholder="Your note for PantryPeeps"></label><input type="url" id="importImageUrl" hidden><button type="button" id="importImage" hidden>Load image</button></div>
+<div class="group" id="linkImportGroup"><h2>Affiliate link &amp; ChatGPT</h2><label>Affiliate link (website only)<input type="url" id="dealLink" placeholder="Paste Amazon or Walmart link" inputmode="url" autocomplete="off"></label><div class="actions"><button type="button" id="importDeal" hidden>Import</button><button type="button" class="secondary" id="openDeal">Open product</button></div><div class="status" id="importStatus" aria-live="polite"></div><label>Deal page description<input type="text" id="dealNote" placeholder="Optional deal page description"></label><div class="actions"><button id="copyChat" type="button" class="accent">Copy all 3 for ChatGPT</button><button id="downloadChat" type="button" class="secondary">Download deal package</button></div><div id="chatStatus" class="status" aria-live="polite"></div><a id="chatPackage" hidden download="PantryPeeps-Deal.zip">Download / drag deal package</a><input type="url" id="importImageUrl" hidden><button type="button" id="importImage" hidden>Load image</button></div>
+
+<div class="group" id="screenshotGroup"><h2>Screenshot → deal</h2><div class="actions"><button type="button" class="accent" id="chooseScreenshot">Add screenshot</button><button type="button" class="secondary" id="pasteScreenshot">Paste screenshot</button></div><input id="screenshotInput" type="file" accept="image/*" hidden><div id="screenshotStatus" class="status" aria-live="polite"></div><div id="screenshotReview" hidden><div class="actions"><button type="button" id="applyReadDetails">Apply details</button><button type="button" class="secondary" id="useAutoCrop">Use auto crop</button><button type="button" class="secondary" id="restoreScreenshot">Restore screenshot</button><button type="button" class="secondary" id="adjustScreenshot">Adjust crop</button></div><div id="detectedDetails" class="fields"></div></div></div>
   
 
   <div class="group">
@@ -856,7 +858,63 @@ byId("dealLink").addEventListener("input",()=>{importGeneration++;say("importSta
 byId("copyDeal").addEventListener("click",async()=>{const t=dealText();if(!t){say("generalStatus","Enter your deal link first.");return;}try{await navigator.clipboard.writeText(t);say("generalStatus","Deal link and description copied.");}catch{say("generalStatus","Clipboard unavailable. Copy the link from the field.");}});
 function pngBlob(canvas){return new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(Error("PNG failed")),"image/png"));}
 function renderCanvas(src){return new Promise((resolve,reject)=>{const im=new Image();im.onload=()=>{try{const c=document.createElement("canvas");c.width=im.naturalWidth;c.height=im.naturalHeight;c.getContext("2d").drawImage(im,0,0);resolve(c);}catch(e){reject(e);}};im.onerror=reject;im.src=src;});}
-byId("shareDeal").addEventListener("click",async()=>{if(!validWebUrl(byId("dealLink").value.trim())){say("generalStatus","Enter the deal link before sharing.");return;}const text=dealText();const source=URL.createObjectURL(new Blob([serializeSvg()],{type:"image/svg+xml;charset=utf-8"}));const imageSrc=selectedProduct?.element.getAttribute("href");try{const files=[new File([await pngBlob(await renderCanvas(source))],"PantryPeeps-Facebook-Deal-Frame.png",{type:"image/png"})];if(imageSrc)files.push(new File([await pngBlob(await renderCanvas(imageSrc))],"PantryPeeps-Item-Only.png",{type:"image/png"}));if(navigator.share&&navigator.canShare?.({files,text})){await navigator.share({files,text});say("generalStatus","Share sheet closed. Verify the recipient included both images and link.");}else{say("generalStatus","File sharing unavailable here. Download both images and copy deal link + description.");}}catch(e){say("generalStatus",e.name==="AbortError"?"Sharing canceled.":"Could not share files. Use downloads and copy deal link.");}finally{URL.revokeObjectURL(source);}});
+
+ // One private, lossless archive for desktop chat handoff; no retailer requests or server storage.
+ function zipStore(entries){
+ const enc=new TextEncoder(),parts=[],central=[];let offset=0,centralSize=0;
+ const crc32=bytes=>{let c=0xffffffff;for(const b of bytes){c^=b;for(let k=0;k<8;k++)c=(c>>>1)^((c&1)?0xedb88320:0);}return (c^0xffffffff)>>>0;};
+ for(const [filename,bytes] of entries){
+ const name=enc.encode(filename),crc=crc32(bytes);
+ const local=new Uint8Array(30),l=new DataView(local.buffer);l.setUint32(0,0x04034b50,true);l.setUint16(4,20,true);l.setUint16(6,0x800,true);l.setUint16(12,33,true);l.setUint32(14,crc,true);l.setUint32(18,bytes.length,true);l.setUint32(22,bytes.length,true);l.setUint16(26,name.length,true);
+ const head=new Uint8Array(46),h=new DataView(head.buffer);h.setUint32(0,0x02014b50,true);h.setUint16(4,20,true);h.setUint16(6,20,true);h.setUint16(8,0x800,true);h.setUint16(14,33,true);h.setUint32(16,crc,true);h.setUint32(20,bytes.length,true);h.setUint32(24,bytes.length,true);h.setUint16(28,name.length,true);h.setUint32(42,offset,true);
+ parts.push(local,name,bytes);central.push(head,name);offset+=local.length+name.length+bytes.length;centralSize+=head.length+name.length;
+ }
+ const tail=new Uint8Array(22),t=new DataView(tail.buffer);t.setUint32(0,0x06054b50,true);t.setUint16(8,entries.length,true);t.setUint16(10,entries.length,true);t.setUint32(12,centralSize,true);t.setUint32(16,offset,true);
+ return new Blob([...parts,...central,tail],{type:"application/zip"});
+ }
+ let chatPackageUrl=null,chatBusy=false;
+ function clearChatPackage(){if(chatPackageUrl)URL.revokeObjectURL(chatPackageUrl);chatPackageUrl=null;byId("chatPackage").hidden=true;byId("chatPackage").removeAttribute("href");}
+ function blobDataUrl(blob){return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(blob);});}
+ const escapeHtml=t=>t.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ async function packageContents(svg,imageSrc,info){
+ const source=URL.createObjectURL(new Blob([svg],{type:"image/svg+xml;charset=utf-8"}));
+ try{
+ const [framePng,itemPng]=await Promise.all([renderCanvas(source).then(pngBlob),renderCanvas(imageSrc).then(pngBlob)]);
+ const zip=zipStore([["PantryPeeps-Facebook-Deal-Frame.png",new Uint8Array(await framePng.arrayBuffer())],["PantryPeeps-Item-Only.png",new Uint8Array(await itemPng.arrayBuffer())],["deal-info.txt",new TextEncoder().encode(info)]]);
+ return {framePng,itemPng,zip};
+ }finally{URL.revokeObjectURL(source);}
+ }
+ async function prepareChat(copy){
+ if(chatBusy)return;
+ const link=byId("dealLink").value.trim(),imageSrc=selectedProduct?.element.getAttribute("href");
+ if(!validWebUrl(link)){say("chatStatus","Paste your affiliate link first.");byId("dealLink").focus();return;}
+ if(!imageSrc){say("chatStatus","Add the product image first.");return;}
+ clearChatPackage();chatBusy=true;byId("copyChat").disabled=byId("downloadChat").disabled=true;
+ const info="Make it — add this deal to the PantryPeeps deals page.\n"+dealText();
+ say("chatStatus","Preparing both images and your exact affiliate link…");
+ const prepared=packageContents(serializeSvg(),imageSrc,info);
+ let copyPromise=Promise.resolve(false);
+ if(copy&&navigator.clipboard?.write&&window.ClipboardItem){
+ try{
+ const html=prepared.then(async({framePng,itemPng})=>new Blob(['<p>'+escapeHtml(info).replace(/\n/g,"<br>")+'</p><img alt="Facebook frame" src="'+await blobDataUrl(framePng)+'"><img alt="Product only" src="'+await blobDataUrl(itemPng)+'">'],{type:"text/html"}));
+ copyPromise=navigator.clipboard.write([new ClipboardItem({"text/plain":new Blob([info],{type:"text/plain"}),"text/html":html})]).then(()=>true,()=>false);
+ }catch{}
+ }
+ try{
+ const {zip}=await prepared;
+ chatPackageUrl=URL.createObjectURL(zip);const a=byId("chatPackage");a.href=chatPackageUrl;a.hidden=false;
+ if(!copy)a.click();
+ const copied=await copyPromise;
+ say("chatStatus",copy?(copied?"Copied rich content. Paste into ChatGPT; if either image is missing, attach the deal package below.":"Clipboard blocked. Download or drag the single deal package below into ChatGPT."): "Deal package ready. Attach the ZIP to ChatGPT and say Make it.");
+ }catch(e){say("chatStatus","Could not prepare the images. Try adding the product image again.");}
+ finally{chatBusy=false;byId("copyChat").disabled=byId("downloadChat").disabled=false;}
+ }
+ byId("copyChat").addEventListener("click",()=>prepareChat(true));
+ byId("downloadChat").addEventListener("click",()=>prepareChat(false));
+ byId("chatPackage").addEventListener("dragstart",e=>{if(chatPackageUrl)e.dataTransfer.setData("DownloadURL","application/zip:PantryPeeps-Deal.zip:"+chatPackageUrl);});
+ byId("newDeal").addEventListener("click",()=>{clearChatPackage();say("chatStatus","");});
+ 
+ byId("shareDeal").addEventListener("click",async()=>{if(!validWebUrl(byId("dealLink").value.trim())){say("generalStatus","Enter the deal link before sharing.");return;}const text=dealText();const source=URL.createObjectURL(new Blob([serializeSvg()],{type:"image/svg+xml;charset=utf-8"}));const imageSrc=selectedProduct?.element.getAttribute("href");try{const files=[new File([await pngBlob(await renderCanvas(source))],"PantryPeeps-Facebook-Deal-Frame.png",{type:"image/png"})];if(imageSrc)files.push(new File([await pngBlob(await renderCanvas(imageSrc))],"PantryPeeps-Item-Only.png",{type:"image/png"}));if(navigator.share&&navigator.canShare?.({files,text})){await navigator.share({files,text});say("generalStatus","Share sheet closed. Verify the recipient included both images and link.");}else{say("generalStatus","File sharing unavailable here. Download both images and copy deal link + description.");}}catch(e){say("generalStatus",e.name==="AbortError"?"Sharing canceled.":"Could not share files. Use downloads and copy deal link.");}finally{URL.revokeObjectURL(source);}});
 byId("newDeal").addEventListener("click",()=>{importGeneration++;["dealLink","dealNote","importImageUrl"].forEach(id=>byId(id).value="");say("importStatus","");});
 
 
@@ -867,7 +925,7 @@ const rows=lines.map(l=>({...l,text:l.text.trim()})).filter(l=>l.text),raw=rows.
 if(/\bwalmart\b/i.test(joined))out.retailer="WALMART";else if(/\bamazon\b|subscribe\s*(?:&|and)\s*save/i.test(joined))out.retailer="AMAZON";
 const noise=/^(?:visit the|shop the|brand\s*:|search\b|sponsored\b|amazon\b|walmart\b|deliver to|delivery\b|returns\b|free shipping|free delivery|add to cart|buy now|in stock|sign in|limited time|deal of|overall pick|best seller|top rated|size\s*:|flavou?r\s*:|style\s*:|color\s*:|quantity\s*:|price\b|save\b|coupon\b|subscribe\b|one.time purchase|list price|typical price|you save|with coupon|clip coupon|customer reviews|ratings\b|bought in|sold by|ships from|see more|options\b|product details|about this item|https?:|[0-9.]+\s*(?:stars|ratings|reviews))/i;
 const candidates=rows.filter(l=>l.text.length>=5&&/[a-z]{3}/i.test(l.text)&&!noise.test(l.text)&&!/\$|¢|%\s*off|★|^\d+[:.]\d+\s*(?:am|pm)?$/i.test(l.text));
-const title=candidates[0];if(title)out.productName=title.text;
+const title=candidates[0];if(title)out.productName=title.text.toUpperCase();
 const titleIndex=title?rows.indexOf(title):-1;
 const following=titleIndex>=0?rows.slice(titleIndex+1,titleIndex+5).filter(l=>!noise.test(l.text)&&!/\$|¢|%\s*off|★/.test(l.text)):[];
 const titleRegion=[title?.text||"",...following.map(l=>l.text)].join(" ");
@@ -877,17 +935,26 @@ const countValue=count&&(count[1]||count[2]||count[3]);
 const weight=titleRegion.match(/\b(\d+(?:\.\d+)?)\s*(lbs?|pounds?|oz|ounces?)\b/i);
 const detail=following.find(l=>/^\s*(?:\d+(?:\.\d+)?\s*(?:oz|ounce|lb|pound|ct|count|pack)|\(?pack of|flavou?r|size)/i.test(l.text));
 if(detail&&!countValue)out.subhead=detail.text;
-if(countValue&&Number(countValue)>0){out.packInfo=countValue+" CT";out.calcCount=countValue;}else if(weight){out.packInfo=weight[0];}
+if(countValue&&Number(countValue)>0){
+ out.packInfo=countValue+" CT";out.calcCount=countValue;
+ if(/\bvariety\s+pack\b/i.test(titleRegion)){
+ out.subhead="VARIETY "+countValue+" PACK";
+ if(out.productName)out.productName=out.productName.replace(/\bvariety\s+pack\b/ig,"").replace(/\s{2,}/g," ").trim();
+ }else if(!out.subhead)out.subhead=countValue+" PACK";
+ }else if(weight){out.packInfo=weight[0];}
 const unit=joined.match(/(\$\s*\d+(?:\.\d{2})?|\d+(?:\.\d+)?\s*¢)\s*(?:\/|per\s+)\s*(lb|pound|oz|ounce|each|count|ct|unit)\b/i);
 if(unit&&!countValue){out.quantity=/lb|pound/i.test(unit[2])?"PER LB":/oz|ounce/i.test(unit[2])?"PER OZ":"EACH";if(weight&&((out.quantity==="PER LB"&&/lb|pound/i.test(weight[2]))||(out.quantity==="PER OZ"&&/oz|ounce/i.test(weight[2]))))out.calcCount=weight[1];if(!out.calcCount)out.unitPrice=unit[1].replace(/\s/g,"");}
 const amounts=[];
 const money=/\$\s*(\d{1,5}(?:,\d{3})*\.\d{2})(?!\d)/g;
-const finalLabel=/(?:price\s+(?:with|after)\s+(?:(?:all|the|your|applied)\s+)?(?:discounts?|coupons?|savings?)|(?:discounted|final|effective|deal|your)\s+price|after\s+(?:discounts?|coupons?|savings?)|price\s+at\s+checkout|total\s+after\s+(?:discounts?|coupons?)|you\s+pay|now\s+only|now)\b/i;
+const finalLabel=/(?:with\s+discounts?|price\s+(?:with|after)\s+(?:(?:all|the|your|applied)\s+)?(?:discounts?|coupons?|savings?)|(?:discounted|final|effective|deal|your)\s+price|after\s+(?:discounts?|coupons?|savings?)|price\s+at\s+checkout|total\s+after\s+(?:discounts?|coupons?)|you\s+pay|now\s+only|now)\b/i;
 for(let i=0;i<rows.length;i++){const l=rows[i],t=l.text,prev=rows[i-1]?.text||"",next=rows[i+1]?.text||"";
 for(const m of t.matchAll(money)){const before=t.slice(0,m.index),after=t.slice(m.index+m[0].length);
 if(/^\s*(?:\/|per\s+)\s*(?:lb|oz|ounce|pound|each|count|ct|unit)/i.test(after))continue;
-const explicitFinal=finalLabel.test(before)||(/^\s*$/.test(before)&&finalLabel.test(prev)&&!/\$/.test(prev))||(/^\s*$/.test(after)&&/^\s*(?:with|after)\s+(?:discounts?|coupons?|savings?)\b/i.test(next))||/^\s*(?:with|after)\s+(?:discounts?|coupons?|savings?)\b/i.test(after);
-if(!explicitFinal&&(/(?:save|saving|discount|coupon|off|list price|typical price|regular price|was|shipping|delivery|tax|minimum|credit|reward)\s*(?:of|up to|:|-)?\s*$/i.test(before)||/^\s*(?:off\b|coupon\b|savings?\b|discount\b)/i.test(after)))continue;
+// A negative amount is savings, never a payable price (including Subscribe & Save).
+ if(/[-−–—]\s*$/.test(before))continue;
+ if(/(?:coupon\s+savings?|subscribe\s*(?:&|and)\s*save|discount\s+applied|you\s+save)\s*:?\s*$/i.test(before)&&!finalLabel.test(before))continue;
+ const explicitFinal=finalLabel.test(before)||(/^\s*$/.test(before)&&finalLabel.test(prev)&&!/\$/.test(prev))||(/^\s*$/.test(after)&&/^\s*(?:with|after)\s+(?:discounts?|coupons?|savings?)\b/i.test(next))||/^\s*(?:with|after)\s+(?:discounts?|coupons?|savings?)\b/i.test(after);
+if(!explicitFinal&&(/(?:save|savings?|discount|coupon|off|list price|typical price|regular price|was|shipping|delivery|tax|minimum|credit|reward)\s*(?:of|up to|:|-)?\s*$/i.test(before)||/^\s*(?:off\b|coupon\b|savings?\b|discount\b)/i.test(after)))continue;
 if(!explicitFinal&&/^(?:save\b|you save|coupon\b|clip\b|list price|typical price|regular price|was\b|shipping\b|delivery\b)/i.test(t))continue;
 const val=Number(m[1].replace(/,/g,""));if(!Number.isFinite(val)||val<=0)continue;
 let score=explicitFinal?1000:0;
