@@ -1,0 +1,824 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pantry Peeps Deal Frame Editor</title>
+<style>
+:root{color-scheme:light;--ink:#0b192c;--cyan:#00bfe8;--yellow:#fde02f;--white:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:#eef2f5;color:#17202c;font:15px/1.4 Arial,sans-serif}
+header{padding:18px 22px;background:#0b192c;color:#fff;display:flex;justify-content:space-between;gap:16px;align-items:center}
+h1{font-size:21px;margin:0 0 3px}
+header p{margin:0;color:#dbe5ec;font-size:13px}
+.badge{white-space:nowrap;border:1px solid #6f8393;border-radius:99px;padding:6px 10px;font-size:12px}
+main{display:grid;grid-template-columns:minmax(300px,400px) minmax(420px,1fr);gap:18px;padding:18px;max-width:1600px;margin:auto}
+.panel{background:white;border:1px solid #d5dde3;border-radius:12px;padding:16px}
+.controls{max-height:calc(100vh - 120px);overflow:auto}
+h2{font-size:16px;margin:2px 0 12px}
+.group{border-bottom:1px solid #e5eaee;padding:0 0 13px;margin:0 0 13px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label{display:block;font-size:12px;font-weight:700;color:#364453}
+.fields>.full{grid-column:1/-1}
+input[type=text],input[type=number],textarea{width:100%;margin-top:4px;border:1px solid #b9c4cc;border-radius:7px;padding:8px 9px;font:14px Arial,sans-serif;color:#101820}
+input[type=file]{width:100%;margin-top:6px;font-size:12px}
+.deal-text input[type=text],.deal-text textarea{text-transform:uppercase}
+.text-color{display:flex;align-items:center;gap:6px;margin-top:5px;font-weight:400}
+.text-color select{min-width:0;border:1px solid #b9c4cc;border-radius:5px;padding:3px 5px;background:white;color:#101820}
+textarea{min-height:76px;resize:vertical}
+textarea.twoline-input{height:56px;min-height:56px;resize:vertical}
+input[type=color]{display:block;width:100%;height:36px;padding:2px;margin-top:4px;border:1px solid #b9c4cc;border-radius:7px;background:white}
+input[type=range]{width:100%;margin:9px 0}
+.small{font-size:11px;color:#5c6c78;margin:5px 0 0}
+button{border:0;border-radius:8px;background:#0b192c;color:#fff;font-weight:700;padding:10px 12px;cursor:pointer}
+button:hover{filter:brightness(1.14)}
+button:disabled{opacity:.55;cursor:not-allowed;filter:none}
+button.secondary{background:#e7edf1;color:#17202c}
+button.accent{background:#00a9d0}
+button.warn{background:#7e2929}
+.price-symbols{display:flex;gap:5px;margin-top:4px}
+.price-symbols button{min-width:43px;padding:5px 10px;font-size:16px;background:#fde02f;color:#0b192c}
+.preview svg #stickerLayer>g{cursor:grab;touch-action:none}
+.preview svg #stickerLayer>g:active{cursor:grabbing}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.action-stack{display:grid;gap:8px}
+.checkrow{display:flex;align-items:center;gap:7px;font-weight:400;margin-top:8px}
+.preview-wrap{display:grid;place-items:start center}
+.preview{width:min(100%,900px);aspect-ratio:1;box-shadow:0 5px 24px #0b192c1c;background:white}
+.preview svg{display:block;width:100%;height:100%}
+.preview svg text[data-edit-input]{cursor:text}
+.preview svg #productImages image{cursor:grab;touch-action:none}
+.preview svg #productImages image.dragging{cursor:grabbing}
+.notice{padding:10px 12px;border-radius:8px;background:#e9f8fb;border:1px solid #b4e8f1;font-size:12px;margin-bottom:12px}
+.paste-target{margin-top:8px;padding:12px;border:2px dashed #00a9d0;border-radius:8px;background:#f1fcfe;color:#17202c;font-size:12px;cursor:text;outline:none}
+.paste-target:focus{box-shadow:0 0 0 3px #00bfe855;border-color:#0b192c}
+.status{min-height:18px;font-size:12px;color:#315366;margin-top:7px}
+.crop-modal[hidden]{display:none}
+.crop-modal{position:fixed;inset:0;z-index:20;background:#081522c9;display:grid;place-items:center;padding:18px}
+.crop-dialog{width:min(100%,960px);max-height:95vh;overflow:auto;background:#fff;border-radius:14px;padding:16px;box-shadow:0 14px 50px #0006}
+.crop-dialog h2{margin:0 0 6px}
+.crop-stage-wrap{display:grid;place-items:center;overflow:auto;max-height:65vh;margin-top:12px;background:#e8edf1;border:1px solid #c6d0d8;border-radius:8px;padding:8px}
+.crop-stage{position:relative;touch-action:none;cursor:crosshair;user-select:none;line-height:0}
+#cropImage{display:block;max-width:none;max-height:none;pointer-events:none}
+#cropSelection{position:absolute;border:3px solid #fde02f;box-shadow:0 0 0 1px #07111b;pointer-events:none;background:#00bfe822;display:none}
+.crop-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+.crop-actions .status{flex:1 1 200px;margin:0}
+@media(max-width:900px){main{grid-template-columns:1fr}.controls{max-height:none}.preview-wrap{grid-row:1}.preview{width:min(100%,700px)}}
+@media(max-width:900px){main{padding:8px;gap:8px;min-width:0}.panel{padding:10px;min-width:0}header{padding:10px;flex-wrap:wrap}.preview-wrap{position:sticky;top:0;z-index:5;background:#eef2f5}.preview{width:min(100%,42vh)}.fields{grid-template-columns:repeat(2,minmax(0,1fr))}input[type=text],input[type=number],textarea,select{font-size:16px;max-width:100%}button{min-height:44px}.badge{white-space:normal}.crop-dialog{max-height:90dvh}} .calc{grid-column:1/-1;background:#f1fcfe;border:1px solid #b4e8f1;border-radius:8px;padding:10px}.calc select{width:100%;padding:8px}.group h2{color:#0b192c} </style>
+</head>
+<body>
+<header>
+  <div><h1>Pantry Peeps Deal Frame Editor</h1><p>Price symbols ($ and ¢) and draggable stickers</p></div>
+  <div class="badge">Image stays in your browser · no deal storage</div>
+</header>
+<main>
+<section class="panel controls" aria-label="Frame controls">
+  <div class="notice">Enter only the deal details provided to you. Do not add estimates, cart counts, popularity, urgency, savings, or other claims. Leave anything not provided blank. Nothing is sent to a server or saved between sessions.</div>
+
+  <div class="group">
+    <h2>Deal text & pricing</h2>
+    <a href="#stickers">Go to stickers</a>
+    <p class="small">These fields are live text on the frame. Edit here or double-click text in the preview to jump to its field. The image is exported when you click download.</p>
+    <div class="fields deal-text">
+      <div><label>Name of site<input id="retailer" type="text" placeholder="Only if provided"></label>
+        <label class="text-color">Text color <select id="retailerColor" aria-label="Name of site text color"><option value="">Default</option><option value="#b00020">Red</option><option value="#006b36">Green</option></select></label></div>
+      <div><label>Price label<input id="priceLabel" type="text" value="PRICE"></label>
+        <label class="text-color">Text color <select id="priceLabelColor" aria-label="Price label text color"><option value="">Default</option><option value="#b00020">Red</option><option value="#006b36">Green</option></select></label></div>
+      <div class="full"><label>Name of product<input id="productName" type="text" placeholder="Use the name provided"></label>
+        <label class="text-color">Text color <select id="productNameColor" aria-label="Name of product text color"><option value="">Default</option><option value="#b00020">Red</option><option value="#006b36">Green</option></select></label></div>
+      <div class="full"><label>Subhead / size / variety<input id="subhead" type="text" placeholder="Only if provided"></label>
+        <label class="text-color">Text color <select id="subheadColor" aria-label="Subhead text color"><option value="">Default</option><option value="#b00020">Red</option><option value="#006b36">Green</option></select></label></div>
+      <div>
+        <label for="price">Price · yellow panel (2 lines)</label>
+        <textarea id="price" class="twoline-input" placeholder="Only if provided; press Enter for line 2"></textarea>
+        <div class="price-symbols">
+          <button type="button" class="secondary" data-price-field="price" data-symbol="$" aria-label="Insert dollar sign into price">$</button>
+          <button type="button" class="secondary" data-price-field="price" data-symbol="¢" aria-label="Insert cent sign into price">¢</button>
+        </div>
+        <label class="text-color">Text color <select id="priceColor" aria-label="Price text color"><option value="">Default</option><option value="#b00020">Red</option><option value="#006b36">Green</option></select></label>
+      </div>
+      <div>
+        <label for="unitPrice">Unit price · white box</label>
+        <input id="unitPrice" type="text" placeholder="Only if provided">
+        <div class="price-symbols">
+          <button type="button" class="secondary" data-price-field="unitPrice" data-symbol="$" aria-label="Insert dollar sign into price per each">$</button>
+          <button type="button" class="secondary" data-price-field="unitPrice" data-symbol="¢" aria-label="Insert cent sign into price per each">¢</button>
+        </div>
+        <label class="text-color">Text color <select id="unitPriceColor" aria-label="Price per each text color"><option value="">Default</option><option value="#b00020">Red</option><option value="#006b36">Green</option></select></label>
+      </div>
+      <div class="calc"><h2>Unit price calculator</h2><div class="fields"><label>Quantity / weight<input id="calcCount" type="number" min="0.001" step="any" inputmode="decimal" placeholder="e.g. 24"></label><label>Unit<select id="calcUnit"><option>EACH</option><option>PER LB</option><option>PER OZ</option><option>PER BAG</option><option>PER CAN</option><option>PER PACK</option><option>PER BOTTLE</option><option>PER POUCH</option></select></label></div><label class="checkrow"><input type="checkbox" id="calcAuto" checked> Automatically calculate from price above</label><div class="actions"><button id="calcApply" type="button">Apply unit price</button></div><div id="calcStatus" class="status" aria-live="polite"></div></div><div><label>White-box note<input id="quantity" type="text" value="PER EACH" placeholder="Only if provided"></label>
+        <label class="text-color">Text color <select id="quantityColor" aria-label="White-box note text color"><option value="">Default</option><option value="#b00020">Red</option><option value="#006b36">Green</option></select></label></div>
+      <div><label>Size / pack info · yellow panel (2 lines)<textarea id="packInfo" class="twoline-input" placeholder="Only if provided; press Enter for line 2"></textarea></label>
+        <label class="text-color">Text color <select id="packInfoColor" aria-label="Size / pack info text color"><option value="">Default</option><option value="#b00020">Red</option><option value="#006b36">Green</option></select></label></div>
+      <div class="full"><label>Deal type · white bar<input id="promo" type="text" placeholder="Only the exact detail provided"></label>
+        <label class="text-color">Text color <select id="promoColor" aria-label="Deal type text color"><option value="">Default</option><option value="#b00020">Red</option><option value="#006b36">Green</option></select></label></div>
+      <div class="full"><label>Coalition tag<input id="footer" type="text" value="716 LITTLE FREE PANTRY COALITION"></label>
+        <label class="text-color">Text color <select id="footerColor" aria-label="Coalition tag text color"><option value="">Default</option><option value="#b00020">Red</option><option value="#006b36">Green</option></select></label></div>
+    </div>
+  </div>
+
+  <div class="group">
+    <h2>Product image</h2>
+    <label class="full">Add product images or deal screenshots<input id="imageInput" type="file" accept="image/*" multiple></label>
+    <label>Selected product image<select id="selectedProduct" disabled><option>No images added</option></select></label>
+    <div class="actions"><button id="clearImage" class="secondary" type="button" disabled>Remove selected image</button></div>
+    <div id="imagePasteTarget" class="paste-target" tabindex="0" contenteditable="true" role="textbox" aria-label="Paste screenshot or image from clipboard">Paste a screenshot or image here: click this box, then press Ctrl+V (or ⌘V on Mac). You can also paste while the editor is focused.</div>
+    <p class="small">You can load a product image or deal screenshot, then crop it before adding it to the frame.</p>
+    <label>Size in frame · <span id="imageZoomText">100%</span>
+      <input id="imageZoom" type="range" min="10" max="250" value="100" step="1">
+    </label>
+    <div class="actions"><button id="fitImage" class="secondary" type="button">Reset image position and size</button></div>
+    <p class="small">Choose an image from the list or click it in the preview. Drag it to move it, and use the slider to resize it.</p>
+    <div class="actions">
+      <button id="cropImageButton" class="accent" type="button">Crop product image</button>
+      <button id="removeBg" class="accent" type="button">Remove light background</button>
+      <button id="undoBg" class="secondary" type="button">Restore Background</button>
+    </div>
+    <label class="checkrow"><input id="showPlaceholder" type="checkbox" checked> Show “PRODUCT IMAGE” when no image is loaded</label>
+    <label>Background match amount <span id="toleranceText">60</span>
+      <input id="tolerance" type="range" min="15" max="130" value="60">
+    </label>
+    <p class="small">The background remover works on light, mostly plain backgrounds. Restore Background undoes background removal without resetting your crop, position or other edits.</p>
+    <div class="status" id="imageStatus" aria-live="polite"></div>
+  </div>
+
+  <div class="group">
+    <h2 id="stickers">Stickers</h2>
+    <div class="actions">
+      <button type="button" class="secondary" data-sticker="★" aria-label="Add star sticker">★</button>
+      <button type="button" class="secondary" data-sticker="♥" aria-label="Add heart sticker">♥</button>
+      <button type="button" class="secondary" data-sticker="SALE">SALE</button>
+      <button type="button" class="secondary" data-sticker="DEAL">DEAL</button>
+    </div>
+    <label>Upload a sticker image<input id="stickerInput" type="file" accept="image/*"></label>
+    <p class="small">Drag stickers anywhere on the frame. Click a sticker to select it. With a sticker focused, use the arrow keys to move it or Delete to remove it.</p>
+    <label>Selected sticker size <input id="stickerSize" type="range" min="40" max="900" value="210" disabled></label>
+    <button id="removeSticker" type="button" class="secondary" disabled>Remove selected sticker</button>
+    <div class="status" id="stickerStatus" aria-live="polite"></div>
+  </div>
+
+  <div class="group">
+    <h2>Frame colors</h2>
+    <div class="fields">
+      <label>Cyan background<input id="cyanColor" type="color" value="#00bfe8"></label>
+      <label>Yellow panels<input id="yellowColor" type="color" value="#fde02f"></label>
+      <label>Black outlines<input id="inkColor" type="color" value="#000000"></label>
+      <label>White panels<input id="whiteColor" type="color" value="#ffffff"></label>
+    </div>
+  </div>
+
+  <div class="group">
+    <h2>Text sizes</h2>
+    <div class="fields">
+      <label>Main name · max px<input id="titleSize" type="number" min="42" max="110" value="94"></label>
+      <label>Subhead · max px<input id="subSize" type="number" min="30" max="82" value="58"></label>
+      <label>Price · max px<input id="priceSize" type="number" min="100" max="230" value="194"></label>
+      <label>Deal type · max px<input id="promoSize" type="number" min="40" max="92" value="72"></label>
+    </div>
+    <p class="small">If a longer product name does not fit, reduce its text size here.</p>
+  </div>
+
+  <div class="group">
+    <h2>Deal controls</h2>
+    <div class="actions"><button id="newDeal" class="warn" type="button">New deal · clear everything</button></div>
+    <p class="small">Enter deal details in the fields above. Starting a new deal clears the current text, image, and stickers.</p>
+  </div>
+
+  <div class="action-stack">
+    <button id="downloadFrame" type="button">Download Facebook frame (PNG)</button>
+    <button id="downloadProduct" class="secondary" type="button">Download selected item image (PNG)</button>
+    <button id="downloadBoth" type="button">Download both PNG images</button>
+    <button id="downloadSvg" class="secondary" type="button">Download editable SVG</button>
+  </div>
+  <div class="status" id="generalStatus" aria-live="polite"></div>
+</section>
+
+<section class="panel preview-wrap" aria-label="Live frame preview">
+<div class="preview">
+<svg id="frame" xmlns="http://www.w3.org/2000/svg" width="1254" height="1254" viewBox="0 0 1254 1254">
+  <rect id="outerYellow" x="0" y="0" width="1254" height="1254" fill="#fde02f"/>
+  <rect id="outerBlack" x="12" y="12" width="1230" height="1230" fill="#000"/>
+  <rect id="cyanMain" x="23" y="23" width="1208" height="1209" fill="#00bfe8"/>
+  <rect id="thinTopLeft" x="78" y="61" width="168" height="10" fill="#000"/>
+  <rect id="thinTopRight" x="1008" y="61" width="166" height="10" fill="#000"/>
+  <rect id="retailerPill" x="260" y="23" width="734" height="80" rx="40" fill="#fff"/>
+  <text id="retailerText" x="627" y="79" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-size="62" font-weight="900" fill="#000"></text>
+
+  <text id="productTitle" x="627" y="209" text-anchor="middle" font-family="Arial Rounded MT Bold,Arial Rounded,Arial,sans-serif" font-size="94" font-weight="900" fill="#fde02f" stroke="#000" stroke-width="10" stroke-linejoin="round" paint-order="stroke fill"></text>
+  <text id="subheadText" x="627" y="291" text-anchor="middle" font-family="Arial Rounded MT Bold,Arial Rounded,Arial,sans-serif" font-size="58" font-weight="900" fill="#fde02f" stroke="#000" stroke-width="8" stroke-linejoin="round" paint-order="stroke fill"></text>
+
+  <defs><clipPath id="productClip"><rect x="31" y="314" width="669" height="672" rx="36"/></clipPath></defs>
+  <rect id="productSlot" x="28" y="311" width="675" height="678" rx="40" fill="#fff" stroke="#000" stroke-width="5"/>
+  <text id="productPlaceholder" x="365" y="679" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-size="54" font-weight="900" fill="#858585">PRODUCT IMAGE</text>
+  <g id="productImages" clip-path="url(#productClip)"></g>
+  <rect id="productSlotFrame" x="28" y="311" width="675" height="678" rx="40" fill="none" stroke="#000" stroke-width="5" pointer-events="none"/>
+
+  <g id="coalitionTag" clip-path="url(#productClip)" font-family="Arial Black,Arial,sans-serif" font-weight="900">
+    <path id="coalitionBand" d="M31 314 H700 V680 H642 V372 H31 Z" fill="#fde02f" pointer-events="none"/>
+    <text id="coalitionName" x="56" y="355" font-size="40" fill="#000">716 LITTLE FREE PANTRY</text>
+    <text id="coalitionSide" x="382" y="-657" transform="rotate(90)" font-size="40" fill="#000">COALITION</text>
+  </g>
+
+  <rect id="pricePanel" x="713" y="311" width="514" height="678" rx="40" fill="#fde02f" stroke="#000" stroke-width="5"/>
+  <text id="priceLabelText" x="970" y="375" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-size="64" font-weight="900" fill="#000">PRICE</text>
+  <text id="priceText" x="970" y="572" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-size="194" font-weight="900" fill="#000"></text>
+  <text id="perUnitLabel" x="970" y="669" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-size="72" font-weight="900" fill="#000" visibility="hidden"></text>
+  <rect id="qtyPanel" x="728" y="645" width="484" height="230" rx="30" fill="#fff" stroke="#000" stroke-width="5"/>
+  <text id="unitPriceText" x="970" y="745" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-size="110" font-weight="900" fill="#000"></text>
+  <text id="quantityText" x="970" y="831" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-size="70" font-weight="900" fill="#000">PER EACH</text>
+  <text id="packText" x="970" y="957" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-size="52" font-weight="900" fill="#000"></text>
+
+  <text id="websiteText" x="627" y="1090" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-size="74" font-weight="900" fill="#fff" stroke="#0b192c" stroke-width="9" stroke-linejoin="round" paint-order="stroke fill">Pantrypeeps.org</text>
+  <rect id="promoPanel" x="28" y="1120" width="1199" height="112" rx="38" fill="#fff" stroke="#000" stroke-width="5"/>
+  <text id="promoText" x="627" y="1201" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-size="72" font-weight="900" fill="#000"></text>
+  <rect id="insideBorder" x="17" y="17" width="1220" height="1220" fill="none" stroke="#000" stroke-width="5"/>
+  <g id="stickerLayer"></g>
+  <rect id="stickerSelection" fill="none" stroke="#0b192c" stroke-dasharray="5 4"
+    vector-effect="non-scaling-stroke" pointer-events="none" display="none"/>
+</svg>
+</div>
+</section>
+</main>
+<div id="cropModal" class="crop-modal" hidden>
+  <section class="crop-dialog" role="dialog" aria-modal="true" aria-labelledby="cropTitle">
+    <h2 id="cropTitle">Crop the product image</h2>
+    <p class="small">Drag over the item to draw a crop box. Drag again to adjust it. The crop is applied only when you choose “Use crop.”</p>
+    <div class="crop-stage-wrap">
+      <div id="cropStage" class="crop-stage">
+        <img id="cropImage" alt="Image being cropped">
+        <div id="cropSelection"></div>
+      </div>
+    </div>
+    <div class="crop-actions">
+      <button id="applyCrop" type="button" disabled>Use crop</button>
+      <button id="clearCrop" class="secondary" type="button">Clear selection</button>
+      <button id="cancelCrop" class="secondary" type="button">Cancel</button>
+      <div id="cropStatus" class="status" aria-live="polite">Drag around the product.</div>
+    </div>
+  </section>
+</div>
+<script>
+(function(){
+const ids=["retailer","priceLabel","productName","subhead","price","unitPrice","quantity","packInfo","promo","footer","cyanColor","yellowColor","inkColor","whiteColor","titleSize","subSize","priceSize","promoSize"];
+const byId=function(id){return document.getElementById(id)};
+const frame=byId("frame");
+const productImages = [];
+const productLayer = byId("productImages");
+const productSelect = byId("selectedProduct");
+let selectedProduct = null;
+let cropProduct = null;
+let productUploadGeneration = 0;
+let productUploadQueue = Promise.resolve();
+let cropSource=null;
+let cropStart=null;
+let cropRect=null;
+let cropDisplayWidth=0;
+let cropDisplayHeight=0;
+const mapping={
+ retailer:["retailerText"], priceLabel:["priceLabelText"], productName:["productTitle"], subhead:["subheadText"],
+ unitPrice:["unitPriceText"], quantity:["quantityText"],
+ promo:["promoText"], footer:["coalitionName","coalitionSide"], price:["priceText"], packInfo:["packText"]
+};
+function update(){
+ Object.entries(mapping).forEach(([inputId, [target]]) => {
+  const element = byId(target);
+  if (inputId !== "price" && inputId !== "packInfo" && inputId !== "footer") {
+   element.textContent = byId(inputId).value.toUpperCase();
+  }
+  const defaultColor = inputId === "productName" || inputId === "subhead"
+   ? byId("yellowColor").value : "#000";
+  element.setAttribute("fill", byId(inputId + "Color").value || defaultColor);
+ });
+ fitMultiLineText("price","priceText",456,"priceSize",194,56,112,572,[480,580]);
+ fitMultiLineText("packInfo","packText",440,null,52,24,42,957,[920,970]);
+ byId("cyanMain").setAttribute("fill",byId("cyanColor").value);
+ byId("outerYellow").setAttribute("fill",byId("yellowColor").value);
+ const tag = byId("footer").value.trim().toUpperCase();
+ const coalition = tag.match(/(?:^|\s)(COALITION)$/);
+ byId("coalitionName").textContent = coalition ? tag.slice(0, coalition.index) : tag;
+ byId("coalitionSide").textContent = coalition ? coalition[1] : "";
+ byId("coalitionSide").setAttribute("fill", byId("coalitionName").getAttribute("fill"));
+ byId("coalitionTag").setAttribute("visibility", tag ? "visible" : "hidden");
+ const band = byId("coalitionBand");
+ band.setAttribute("fill", byId("yellowColor").value);
+ band.setAttribute("d", coalition ? "M31 314 H700 V680 H642 V372 H31 Z" : "M31 314 H700 V372 H31 Z");
+ byId("pricePanel").setAttribute("fill",byId("yellowColor").value);
+ byId("retailerPill").setAttribute("fill",byId("whiteColor").value);
+ byId("productSlot").setAttribute("fill",byId("whiteColor").value);
+ byId("qtyPanel").setAttribute("fill",byId("whiteColor").value);
+ byId("promoPanel").setAttribute("fill",byId("whiteColor").value);
+ ["outerBlack","thinTopLeft","thinTopRight"].forEach(function(id){byId(id).setAttribute("fill",byId("inkColor").value)});
+ ["insideBorder","productSlot","productSlotFrame","pricePanel","qtyPanel","promoPanel","productTitle","subheadText"].forEach(function(id){byId(id).setAttribute("stroke",byId("inkColor").value)});
+ fitSvgText("retailerText",null,680,24,62);
+ fitSvgText("productTitle","titleSize",1120,34,110);
+ fitSvgText("subheadText","subSize",1120,28,82);
+ fitSvgText("priceLabelText",null,440,28,64);
+ fitSvgText("unitPriceText",null,440,32,110);
+ fitSvgText("quantityText",null,430,26,70);
+ fitSvgText("promoText","promoSize",1110,28,92);
+ fitSvgText("coalitionName",null,582,14,40);
+ byId("productPlaceholder").setAttribute("visibility", (!productImages.length && byId("showPlaceholder").checked) ? "visible" : "hidden");
+}
+function positionProduct(product) {
+ const width = 615 * product.zoom, height = 618 * product.zoom;
+ product.element.setAttribute("x", String(365.5 - width / 2 + product.x));
+ product.element.setAttribute("y", String(650 - height / 2 + product.y));
+ product.element.setAttribute("width", String(width));
+ product.element.setAttribute("height", String(height));
+}
+function selectProduct(product) {
+ selectedProduct = product;
+ productSelect.value = product ? String(productImages.indexOf(product)) : "";
+ const percent = product ? Math.round(product.zoom * 100) : 100;
+ byId("imageZoom").value = percent;
+ byId("imageZoomText").textContent = percent + "%";
+ for (const id of ["imageZoom", "fitImage", "clearImage", "cropImageButton", "removeBg", "undoBg", "downloadProduct", "downloadBoth"]) {
+  byId(id).disabled = !product;
+ }
+}
+function refreshProducts(product) {
+ const options = productImages.map((item, index) => new Option((index + 1) + ". " + item.name, index));
+ productSelect.replaceChildren(...(options.length ? options : [new Option("No images added", "")]));
+ productSelect.disabled = !options.length;
+ selectProduct(product);
+ update();
+}
+function layoutProducts() {
+ const columns = Math.ceil(Math.sqrt(productImages.length));
+ const rows = Math.ceil(productImages.length / columns);
+ productImages.forEach((product, index) => {
+  if (product.positioned) return;
+  const row = Math.floor(index / columns);
+  const inRow = Math.min(columns, productImages.length - row * columns);
+  product.zoom = Math.max(.1, Math.floor(100 * (columns === 1 ? 1 : .94 / columns)) / 100);
+  product.x = (index % columns - (inRow - 1) / 2) * 615 / columns;
+  product.y = (row - (rows - 1) / 2) * 618 / rows;
+  positionProduct(product);
+ });
+}
+function svgPoint(ev){const point=frame.createSVGPoint();point.x=ev.clientX;point.y=ev.clientY;return point.matrixTransform(frame.getScreenCTM().inverse())}
+function clampNumber(id,def,min,max){const n=Number(byId(id).value);return Math.min(max,Math.max(min,Number.isFinite(n)?n:def))}
+function fitSvgText(svgId,sizeInput,maxWidth,minSize,maxSize){
+ const el=byId(svgId);let size=sizeInput?clampNumber(sizeInput,maxSize,minSize,maxSize):maxSize;
+ el.removeAttribute("textLength");el.removeAttribute("lengthAdjust");
+ el.setAttribute("font-size",size);
+ if(!el.textContent.trim())return;
+ let measured=0;
+ try{measured=el.getComputedTextLength()}catch(e){measured=0}
+ while(measured>maxWidth&&size>minSize){size--;el.setAttribute("font-size",size);try{measured=el.getComputedTextLength()}catch(e){break}}
+ if(measured>maxWidth){el.setAttribute("textLength",String(maxWidth));el.setAttribute("lengthAdjust","spacingAndGlyphs")}
+}
+function fitMultiLineText(inputId,svgId,maxWidth,sizeInput,singleMax,minSize,twoLineMax,singleY,twoLineYs){
+ const input=byId(inputId),el=byId(svgId);
+ let lines=input.value.split(/\r?\n/).map(function(line){return line.trim().toUpperCase()}).filter(Boolean);
+ if(lines.length>2)lines=[lines[0],lines.slice(1).join(" ")];
+ function draw(){
+   while(el.firstChild)el.removeChild(el.firstChild);
+   lines.forEach(function(line,index){
+     const span=document.createElementNS("http://www.w3.org/2000/svg","tspan");
+     span.setAttribute("x","970");
+     span.setAttribute("y",lines.length===1?String(singleY):String(twoLineYs[index]));
+     span.textContent=line;el.appendChild(span);
+   });
+ }
+ draw();
+ if(!lines.length){el.removeAttribute("font-size");return}
+ let size=lines.length===1?singleMax:twoLineMax;
+ if(sizeInput)size=Math.min(size,clampNumber(sizeInput,singleMax,minSize,230));
+ el.setAttribute("font-size",String(size));
+ function width(){try{return Math.max.apply(null,Array.from(el.children).map(function(span){return span.getComputedTextLength()}))}catch(e){return 0}}
+ let measured=width();
+ while(measured>maxWidth&&size>minSize){size--;el.setAttribute("font-size",String(size));measured=width()}
+ if(measured>maxWidth){Array.from(el.children).forEach(function(span){span.setAttribute("textLength",String(maxWidth));span.setAttribute("lengthAdjust","spacingAndGlyphs")})}
+}
+ids.forEach(function(id){byId(id).addEventListener("input",update)});
+Object.keys(mapping).forEach(id => byId(id + "Color").addEventListener("change", update));
+document.querySelectorAll("[data-price-field]").forEach(button => {
+ button.addEventListener("click", () => {
+  const field = byId(button.dataset.priceField);
+  field.focus({preventScroll:true});
+  field.setRangeText(button.dataset.symbol, field.selectionStart, field.selectionEnd, "end");
+  update();
+ });
+});
+
+const stickerLayer = byId("stickerLayer");
+const stickerSelection = byId("stickerSelection");
+const stickerSize = byId("stickerSize");
+const removeSticker = byId("removeSticker");
+let selectedSticker = null;
+let stickerUploadGeneration = 0;
+
+function stickerElement(tag, attributes) {
+ const element = document.createElementNS(frame.namespaceURI, tag);
+ for (const [name, value] of Object.entries(attributes)) element.setAttribute(name, value);
+ return element;
+}
+function positionSticker(sticker) {
+ const scale = sticker.size / 100;
+ sticker.element.setAttribute("transform", `translate(${sticker.x} ${sticker.y}) scale(${scale})`);
+ if (sticker !== selectedSticker) return;
+ stickerSelection.setAttribute("x", sticker.x - sticker.width * scale / 2);
+ stickerSelection.setAttribute("y", sticker.y - sticker.height * scale / 2);
+ stickerSelection.setAttribute("width", sticker.width * scale);
+ stickerSelection.setAttribute("height", sticker.height * scale);
+}
+function selectSticker(sticker) {
+ selectedSticker = sticker;
+ stickerSize.disabled = removeSticker.disabled = !sticker;
+ stickerSelection.setAttribute("display", sticker ? "inline" : "none");
+ if (sticker) {
+  stickerSize.value = sticker.size;
+  positionSticker(sticker);
+ }
+}
+function deleteSticker(sticker) {
+ if (!sticker) return;
+ sticker.element.remove();
+ selectSticker(null);
+ say("stickerStatus", "Sticker removed.");
+}
+function addSticker(label, image = null) {
+ const width = image ? 100 * image.naturalWidth / Math.max(image.naturalWidth, image.naturalHeight) : 100;
+ const height = image ? 100 * image.naturalHeight / Math.max(image.naturalWidth, image.naturalHeight) : 100;
+ const element = stickerElement("g", {tabindex:0, "aria-label":label + " sticker"});
+ const offset = (stickerLayer.childElementCount % 6) * 26;
+ const sticker = {element, width, height, x:627 + offset, y:627 + offset, size:210};
+ if (image) {
+  element.append(stickerElement("image", {href:image.src, x:-width/2, y:-height/2, width, height, "pointer-events":"all"}));
+ } else {
+  element.append(stickerElement("circle", {r:49, fill:"#fde02f", stroke:"#0b192c", "stroke-width":2}));
+  const text = stickerElement("text", {y:label.length === 1 ? 22 : 10, "text-anchor":"middle",
+   "font-family":"Arial, sans-serif", "font-weight":"900", "font-size":label.length === 1 ? 60 : 26,
+   fill:"#0b192c", "pointer-events":"none"});
+  text.textContent = label;
+  element.append(text);
+ }
+ let drag = null;
+ element.addEventListener("focus", () => selectSticker(sticker));
+ element.addEventListener("pointerdown", event => {
+  if (event.button !== 0 || drag) return;
+  event.preventDefault();
+  element.focus({preventScroll:true});
+  selectSticker(sticker);
+  const point = svgPoint(event);
+  drag = {id:event.pointerId, dx:sticker.x - point.x, dy:sticker.y - point.y};
+  element.setPointerCapture(event.pointerId);
+ });
+ element.addEventListener("pointermove", event => {
+  if (drag?.id !== event.pointerId) return;
+  const point = svgPoint(event);
+  moveSticker(sticker, point.x + drag.dx, point.y + drag.dy);
+ });
+ element.addEventListener("lostpointercapture", () => { drag = null; });
+ element.addEventListener("keydown", event => {
+  if (event.key === "Delete") {
+   event.preventDefault();
+   deleteSticker(sticker);
+   return;
+  }
+  const direction = {ArrowUp:[0,-1], ArrowDown:[0,1], ArrowLeft:[-1,0], ArrowRight:[1,0]}[event.key];
+  if (!direction || !Array.isArray(direction)) return;
+  event.preventDefault();
+  const step = event.shiftKey ? 25 : 5;
+  moveSticker(sticker, sticker.x + direction[0] * step, sticker.y + direction[1] * step);
+ });
+ stickerLayer.append(element);
+ selectSticker(sticker);
+ say("stickerStatus", "Sticker added to the frame.");
+}
+function moveSticker(sticker, x, y) {
+ const {width, height} = frame.viewBox.baseVal;
+ sticker.x = Math.min(width, Math.max(0, x));
+ sticker.y = Math.min(height, Math.max(0, y));
+ positionSticker(sticker);
+}
+document.querySelectorAll("[data-sticker]").forEach(button => {
+ button.addEventListener("click", () => addSticker(button.dataset.sticker));
+});
+async function readLocalImage(file) {
+ const data = await new Promise((resolve, reject) => {
+  const reader = new FileReader();
+  reader.onload = () => resolve(reader.result);
+  reader.onerror = reject;
+  reader.readAsDataURL(file);
+ });
+ const image = new Image();
+ image.src = data;
+ await image.decode();
+ return image;
+}
+byId("stickerInput").addEventListener("change", async event => {
+ const [file] = event.target.files;
+ event.target.value = "";
+ if (!file) return;
+ const generation = stickerUploadGeneration;
+ try {
+  const image = await readLocalImage(file);
+  if (generation === stickerUploadGeneration) addSticker(file.name, image);
+ } catch {
+  if (generation === stickerUploadGeneration) say("stickerStatus", "Could not open that sticker image.");
+ }
+});
+stickerSize.addEventListener("input", () => {
+ if (!selectedSticker) return;
+ selectedSticker.size = Number(stickerSize.value);
+ positionSticker(selectedSticker);
+});
+removeSticker.addEventListener("click", () => deleteSticker(selectedSticker));
+frame.addEventListener("pointerdown", event => {
+ if (!stickerLayer.contains(event.target)) selectSticker(null);
+});
+
+byId("showPlaceholder").addEventListener("change",update);
+productSelect.addEventListener("change", () => selectProduct(productImages[Number(productSelect.value)]));
+byId("imageZoom").addEventListener("input", function(){
+ if (!selectedProduct) return;
+ selectedProduct.zoom = Number(this.value) / 100;
+ selectedProduct.positioned = true;
+ byId("imageZoomText").textContent = this.value + "%";
+ positionProduct(selectedProduct);
+});
+byId("fitImage").addEventListener("click", () => {
+ if (!selectedProduct) return;
+ selectedProduct.positioned = false;
+ layoutProducts();
+ selectProduct(selectedProduct);
+});
+function say(id,msg){byId(id).textContent=msg}
+function addProductImage(file, image) {
+ const element = stickerElement("image", {href:image.src, preserveAspectRatio:"xMidYMid meet", "pointer-events":"all"});
+ const product = {element, name:file.name || "Pasted image", baseImage:image, sourceImage:image,
+  zoom:1, x:0, y:0, positioned:false};
+ let drag = null;
+ element.addEventListener("pointerdown", event => {
+  if (event.button !== 0 || drag) return;
+  event.preventDefault();
+  selectProduct(product);
+  element.setPointerCapture(event.pointerId);
+  drag = {id:event.pointerId, point:svgPoint(event), x:product.x, y:product.y};
+  element.classList.add("dragging");
+ });
+ element.addEventListener("pointermove", event => {
+  if (!drag || drag.id !== event.pointerId) return;
+  const point = svgPoint(event);
+  product.x = drag.x + point.x - drag.point.x;
+  product.y = drag.y + point.y - drag.point.y;
+  product.positioned = true;
+  positionProduct(product);
+ });
+ element.addEventListener("lostpointercapture", () => {
+  drag = null;
+  element.classList.remove("dragging");
+ });
+ productImages.push(product);
+ productLayer.append(element);
+ layoutProducts();
+ refreshProducts(product);
+}
+function loadProductImages(files) {
+ const generation = productUploadGeneration;
+ productUploadQueue = productUploadQueue.then(async () => {
+  let failed = 0;
+  for (const file of files) {
+   if (generation !== productUploadGeneration) return;
+   try {
+    const image = await readLocalImage(file);
+    if (generation !== productUploadGeneration) return;
+    addProductImage(file, image);
+   } catch {
+    failed++;
+   }
+  }
+  if (generation !== productUploadGeneration) return;
+  const count = productImages.length;
+  say("imageStatus", count + (count === 1 ? " image on the frame." : " images on the frame.") +
+   (failed ? " Could not open " + failed + (failed === 1 ? " image." : " images.") : ""));
+ });
+}
+byId("clearImage").addEventListener("click", () => {
+ if (!selectedProduct) return;
+ const index = productImages.indexOf(selectedProduct);
+ selectedProduct.element.remove();
+ productImages.splice(index, 1);
+ layoutProducts();
+ refreshProducts(productImages[Math.min(index, productImages.length - 1)] || null);
+ say("imageStatus", "Selected image removed.");
+});
+byId("imageInput").addEventListener("change", function(){
+ const files = Array.from(this.files);
+ this.value = "";
+ if (files.length) loadProductImages(files);
+});
+document.addEventListener("paste", event => {
+ if (!byId("cropModal").hidden) return;
+ const files = Array.from(event.clipboardData?.items || [])
+  .filter(item => item.type.startsWith("image/"))
+  .map(item => item.getAsFile()).filter(Boolean);
+ if (!files.length) return;
+ event.preventDefault();
+ loadProductImages(files);
+});
+function paintCropSelection(){
+ const box=byId("cropSelection");
+ if(!cropRect||cropRect.width<2||cropRect.height<2){box.style.display="none";return}
+ box.style.display="block";box.style.left=cropRect.x+"px";box.style.top=cropRect.y+"px";
+ box.style.width=cropRect.width+"px";box.style.height=cropRect.height+"px";
+}
+function setCropSource(data){
+ cropSource=new Image();
+ cropSource.onload=function(){
+  const maxW=Math.max(180,Math.min(window.innerWidth-72,900));
+  const maxH=Math.max(180,Math.min(window.innerHeight*.62,620));
+  const scale=Math.min(1,maxW/cropSource.naturalWidth,maxH/cropSource.naturalHeight);
+  cropDisplayWidth=Math.max(1,Math.round(cropSource.naturalWidth*scale));
+  cropDisplayHeight=Math.max(1,Math.round(cropSource.naturalHeight*scale));
+  byId("cropImage").src=data;
+  byId("cropImage").style.width=cropDisplayWidth+"px";
+  byId("cropImage").style.height=cropDisplayHeight+"px";
+  byId("cropStage").style.width=cropDisplayWidth+"px";
+  byId("cropStage").style.height=cropDisplayHeight+"px";
+  cropStart=null;cropRect=null;paintCropSelection();
+  say("cropStatus","Drag around the product.");
+ };
+ cropSource.onerror=function(){say("cropStatus","This image could not be opened for cropping.")};
+ cropSource.src=data;
+}
+byId("cropImageButton").addEventListener("click",function(){
+ if (!selectedProduct) return;
+ cropProduct = selectedProduct;
+ byId("cropModal").hidden = false;
+ byId("applyCrop").disabled = true;
+ setCropSource(cropProduct.element.getAttribute("href"));
+ byId("cancelCrop").focus();
+});
+function cropPoint(ev){
+ const r=byId("cropStage").getBoundingClientRect();
+ return {x:Math.max(0,Math.min(cropDisplayWidth,ev.clientX-r.left)),y:Math.max(0,Math.min(cropDisplayHeight,ev.clientY-r.top))};
+}
+byId("cropStage").addEventListener("pointerdown",function(ev){
+ if(!cropSource)return;ev.preventDefault();byId("cropStage").setPointerCapture(ev.pointerId);
+ cropStart=cropPoint(ev);cropRect={x:cropStart.x,y:cropStart.y,width:0,height:0};paintCropSelection();
+});
+byId("cropStage").addEventListener("pointermove",function(ev){
+ if(!cropStart)return;const p=cropPoint(ev);
+ cropRect={x:Math.min(cropStart.x,p.x),y:Math.min(cropStart.y,p.y),width:Math.abs(p.x-cropStart.x),height:Math.abs(p.y-cropStart.y)};
+ paintCropSelection();
+});
+function finishCropDrag(){
+ if(!cropStart)return;cropStart=null;
+ const enough=cropRect&&cropRect.width>=12&&cropRect.height>=12;
+ byId("applyCrop").disabled=!enough;
+ if(enough){const sx=cropSource.naturalWidth/cropDisplayWidth,sy=cropSource.naturalHeight/cropDisplayHeight;
+  say("cropStatus","Selection: "+Math.round(cropRect.width*sx)+" × "+Math.round(cropRect.height*sy)+" pixels. Drag again to adjust.");
+ }else say("cropStatus","Make a larger crop around the product.");
+}
+byId("cropStage").addEventListener("pointerup",finishCropDrag);
+byId("cropStage").addEventListener("pointercancel",finishCropDrag);
+byId("clearCrop").addEventListener("click",function(){cropStart=null;cropRect=null;byId("applyCrop").disabled=true;paintCropSelection();say("cropStatus","Selection cleared. Drag around the product.")});
+byId("cancelCrop").addEventListener("click",function(){byId("cropModal").hidden=true});
+byId("cropModal").addEventListener("click",function(ev){if(ev.target===byId("cropModal"))byId("cropModal").hidden=true});
+document.addEventListener("keydown",function(ev){if(ev.key==="Escape"&&!byId("cropModal").hidden)byId("cropModal").hidden=true});
+byId("applyCrop").addEventListener("click",function(){
+ if(!cropSource||!cropRect||cropRect.width<12||cropRect.height<12){say("cropStatus","Select the product area first.");return}
+ const sx=cropSource.naturalWidth/cropDisplayWidth,sy=cropSource.naturalHeight/cropDisplayHeight;
+ const x=Math.round(cropRect.x*sx),y=Math.round(cropRect.y*sy);
+ const w=Math.max(1,Math.min(cropSource.naturalWidth-x,Math.round(cropRect.width*sx)));
+ const h=Math.max(1,Math.min(cropSource.naturalHeight-y,Math.round(cropRect.height*sy)));
+ const canvas=document.createElement("canvas");canvas.width=w;canvas.height=h;
+ canvas.getContext("2d").drawImage(cropSource,x,y,w,h,0,0,w,h);
+ const product = cropProduct;
+ const data = canvas.toDataURL("image/png");
+ const cropped = new Image();
+ product.element.setAttribute("href", data);
+ product.sourceImage = cropped;
+ product.beforeBg = null;
+ cropped.src = data;
+ byId("cropModal").hidden = true;
+ say("imageStatus", "Crop applied to the selected image.");
+});
+byId("tolerance").addEventListener("input",function(){byId("toleranceText").textContent=byId("tolerance").value});
+byId("removeBg").addEventListener("click",function(){
+ if (!selectedProduct) return;
+ const sourceImage = selectedProduct.sourceImage;
+ selectedProduct.beforeBg = sourceImage;
+ const w=sourceImage.naturalWidth,h=sourceImage.naturalHeight;
+ if(!w||!h){say("imageStatus","The selected image could not be read.");return}
+ const canvas=document.createElement("canvas");canvas.width=w;canvas.height=h;
+ const ctx=canvas.getContext("2d",{willReadFrequently:true});ctx.drawImage(sourceImage,0,0);
+ const img=ctx.getImageData(0,0,w,h),d=img.data;
+ const samplePoints=[[1,1],[w-2,1],[1,h-2],[w-2,h-2]];
+ let sr=0,sg=0,sb=0;
+ samplePoints.forEach(function(p){const i=(p[1]*w+p[0])*4;sr+=d[i];sg+=d[i+1];sb+=d[i+2]});
+ const br=sr/4,bg=sg/4,bb=sb/4;
+ const tol=Number(byId("tolerance").value),soft=22,total=w*h;
+ const seen=new Uint8Array(total),queue=new Uint32Array(total);
+ let head=0,tail=0;
+ function push(pos){if(pos<0||pos>=total||seen[pos])return;const k=pos*4,dr=d[k]-br,dg=d[k+1]-bg,db=d[k+2]-bb,dist=Math.sqrt(dr*dr+dg*dg+db*db);if(dist<=tol+soft){seen[pos]=1;queue[tail++]=pos}}
+ for(let x=0;x<w;x++){push(x);push((h-1)*w+x)}
+ for(let y=1;y<h-1;y++){push(y*w);push(y*w+w-1)}
+ while(head<tail){
+  const pos=queue[head++],k=pos*4,dist=Math.sqrt((d[k]-br)*(d[k]-br)+(d[k+1]-bg)*(d[k+1]-bg)+(d[k+2]-bb)*(d[k+2]-bb));
+  d[k+3]=Math.round(d[k+3]*Math.max(0,Math.min(1,(dist-tol)/soft)));
+  const x=pos%w,y=(pos/w)|0;
+  if(x>0)push(pos-1);if(x<w-1)push(pos+1);if(y>0)push(pos-w);if(y<h-1)push(pos+w);
+ }
+ ctx.putImageData(img,0,0);selectedProduct.element.setAttribute("href",canvas.toDataURL("image/png"));
+ say("imageStatus","Light background removed. Review the product edges; Undo removal restores the original.");
+});
+byId("undoBg").addEventListener("click", () => {
+ if (!selectedProduct) return;
+ if (!selectedProduct.beforeBg) {say("imageStatus","No background removal to undo.");return;}
+ selectedProduct.sourceImage = selectedProduct.beforeBg;
+ selectedProduct.element.setAttribute("href", selectedProduct.beforeBg.src);
+ selectedProduct.beforeBg = null;
+ say("imageStatus", "Background restored; other edits retained.");
+});
+function downloadPng(canvas, filename, statusId){
+ canvas.toBlob(function(blob){
+  if (!blob || blob.type !== "image/png") {
+   say(statusId, "This browser could not create a PNG download.");
+   return;
+  }
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = filename + ".png";
+  link.click();
+  setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
+  const size = (blob.size / 1024).toFixed(1);
+  say(statusId, `PNG downloaded · ${size} KB · ${canvas.width} × ${canvas.height} px`);
+ }, "image/png");
+}
+byId("downloadProduct").addEventListener("click", function(){
+ if (!selectedProduct) return;
+ const img = new Image();
+ img.onload = function(){
+  const canvas = document.createElement("canvas");
+  canvas.width = img.naturalWidth;
+  canvas.height = img.naturalHeight;
+  canvas.getContext("2d").drawImage(img, 0, 0);
+  downloadPng(canvas, "PantryPeeps-Item-Only", "generalStatus");
+ };
+ img.onerror = function(){ say("generalStatus", "Could not read the product image."); };
+ img.src = selectedProduct.element.getAttribute("href");
+});
+function serializeSvg(){const clone=frame.cloneNode(true);clone.querySelector("#stickerSelection").remove();clone.setAttribute("xmlns","http://www.w3.org/2000/svg");clone.setAttribute("width","1254");clone.setAttribute("height","1254");return new XMLSerializer().serializeToString(clone)}
+byId("downloadSvg").addEventListener("click",function(){
+ const blob=new Blob([serializeSvg()],{type:"image/svg+xml;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");
+ a.href=url;a.download="PantryPeeps-Deal-Frame.svg";a.click();setTimeout(function(){URL.revokeObjectURL(url)},1000);
+ say("generalStatus","Editable SVG downloaded. Text, panels, borders, and the product image remain separate objects.");
+});
+byId("downloadFrame").addEventListener("click", function(){
+ const svg = new Blob([serializeSvg()], {type: "image/svg+xml;charset=utf-8"});
+ const url = URL.createObjectURL(svg);
+ const img = new Image();
+ img.onload = function(){
+  URL.revokeObjectURL(url);
+  const canvas = document.createElement("canvas");
+  canvas.width = img.naturalWidth;
+  canvas.height = img.naturalHeight;
+  canvas.getContext("2d").drawImage(img, 0, 0);
+  downloadPng(canvas, "PantryPeeps-Facebook-Deal-Frame", "generalStatus");
+ };
+ img.onerror = function(){
+  URL.revokeObjectURL(url);
+  say("generalStatus", "Could not render the Facebook frame.");
+ };
+ img.src = url;
+});
+byId("downloadBoth").addEventListener("click", function(){
+ if (!selectedProduct) return;
+ byId("downloadFrame").click();
+ byId("downloadProduct").click();
+});
+byId("newDeal").addEventListener("click",function(){
+ ["retailer","productName","subhead","price","unitPrice","packInfo","promo"].forEach(function(id){byId(id).value=""});
+ Object.keys(mapping).forEach(id => { byId(id + "Color").value = ""; });
+ byId("priceLabel").value="PRICE";byId("quantity").value="PER EACH";byId("footer").value="716 LITTLE FREE PANTRY COALITION";
+ byId("imageInput").value = "";
+ productUploadGeneration++;
+ productImages.length = 0;
+ productLayer.replaceChildren();
+ cropProduct = cropSource = null;
+ byId("cropModal").hidden = true;
+ byId("showPlaceholder").checked = false;
+ refreshProducts(null);
+ stickerUploadGeneration++;
+ stickerLayer.replaceChildren();
+ selectSticker(null);
+ say("stickerStatus","");
+ say("imageStatus","");say("generalStatus","New deal started. Text, images, and stickers are cleared.");
+});
+Object.keys(mapping).forEach(function(inputId){
+ mapping[inputId].forEach(function(svgId){
+  const text=byId(svgId);text.setAttribute("data-edit-input",inputId);text.setAttribute("title","Double-click to edit this frame text");
+  text.addEventListener("dblclick",function(){byId(inputId).focus();byId(inputId).select()});
+ });
+});
+function calculateUnit(apply){const raw=byId("price").value.trim();const match=raw.match(/^\$?\s*(\d+(?:\.\d{1,2})?)$/);const cents=raw.match(/^(\d+(?:\.\d+)?)\s*¢$/);const count=Number(byId("calcCount").value);const total=match?Number(match[1]):cents?Number(cents[1])/100:NaN;if(!Number.isFinite(total)||!(count>0)){say("calcStatus","Enter one total price and a positive quantity.");return;}const n=Math.round(total/count*100);const value=n<100?n+"¢":"$"+(n/100).toFixed(2);say("calcStatus",value+" "+byId("calcUnit").value);if(apply){byId("unitPrice").value=value;byId("quantity").value=byId("calcUnit").value;update();}}["price","calcCount","calcUnit","calcAuto"].forEach(id=>byId(id).addEventListener("input",()=>calculateUnit(byId("calcAuto").checked)));byId("calcApply").addEventListener("click",()=>calculateUnit(true));["unitPrice","quantity"].forEach(id=>byId(id).addEventListener("input",()=>{byId("calcAuto").checked=false;}));byId("newDeal").addEventListener("click",()=>{byId("calcCount").value="";byId("calcUnit").selectedIndex=0;byId("calcAuto").checked=true;say("calcStatus","");});const sizes={titleSize:"productName",subSize:"subhead",priceSize:"price",promoSize:"promo"};Object.entries(sizes).forEach(([id,target])=>{const node=byId(id).closest("label");byId(target).closest("div").append(node);});const sizeGroup=Array.from(document.querySelectorAll(".group")).find(g=>g.querySelector("h2")?.textContent==="Text sizes");if(sizeGroup)sizeGroup.remove();refreshProducts(null);
+})();
+
+</script>
+</body>
+</html>
