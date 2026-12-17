@@ -80,7 +80,7 @@ button.warn{background:#7e2929}
     <a href="#stickers">Go to stickers</a>
     <p class="small">These fields are live text on the frame. Edit here or double-click text in the preview to jump to its field. The image is exported when you click download.</p>
     <div class="fields deal-text">
-      <div><label>Name of site<input id="retailer" type="text" placeholder="Only if provided"></label>
+      <div><label>Store<input id="retailer" type="text" placeholder="Enter any store"></label><div class="actions" aria-label="Quick store choices"><button type="button" class="secondary" data-store="AMAZON">Amazon</button><button type="button" class="secondary" data-store="WALMART">Walmart</button></div>
         <label class="text-color">Text color <select id="retailerColor" aria-label="Name of site text color"><option value="">Default</option><option value="#b00020">Red</option><option value="#006b36">Green</option></select></label></div>
       <div><label>Price label<input id="priceLabel" type="text" value="PRICE"></label>
         <label class="text-color">Text color <select id="priceLabelColor" aria-label="Price label text color"><option value="">Default</option><option value="#b00020">Red</option><option value="#006b36">Green</option></select></label></div>
@@ -816,6 +816,7 @@ Object.keys(mapping).forEach(function(inputId){
   text.addEventListener("dblclick",function(){byId(inputId).focus();byId(inputId).select()});
  });
 });
+document.querySelectorAll("[data-store]").forEach(button=>button.addEventListener("click",()=>{byId("retailer").value=button.dataset.store;update();}));
 function calculateUnit(apply){const raw=byId("price").value.trim();const match=raw.match(/^\$?\s*(\d+(?:\.\d{1,2})?)$/);const cents=raw.match(/^(\d+(?:\.\d+)?)\s*¢$/);const count=Number(byId("calcCount").value);const total=match?Number(match[1]):cents?Number(cents[1])/100:NaN;if(!Number.isFinite(total)||!(count>0)){say("calcStatus","Enter one total price and a positive quantity.");return;}const n=Math.round(total/count*100);const value=n<100?n+"¢":"$"+(n/100).toFixed(2);say("calcStatus",value+" "+byId("quantity").value);if(apply){byId("unitPrice").value=value;update();}}["price","calcCount","calcAuto"].forEach(id=>byId(id).addEventListener("input",()=>calculateUnit(byId("calcAuto").checked)));byId("calcApply").addEventListener("click",()=>calculateUnit(true));byId("unitPrice").addEventListener("input",()=>{byId("calcAuto").checked=false;});byId("quantity").addEventListener("input",()=>calculateUnit(false));byId("newDeal").addEventListener("click",()=>{byId("calcCount").value="";byId("calcAuto").checked=true;say("calcStatus","");});const sizes={titleSize:"productName",subSize:"subhead",priceSize:"price",promoSize:"promo"};Object.entries(sizes).forEach(([id,target])=>{const node=byId(id).closest("label");byId(target).closest("div").append(node);});const sizeGroup=Array.from(document.querySelectorAll(".group")).find(g=>g.querySelector("h2")?.textContent==="Text sizes");if(sizeGroup)sizeGroup.remove();refreshProducts(null);
 })();
 
