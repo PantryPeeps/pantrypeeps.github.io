@@ -85,7 +85,7 @@ button.warn{background:#7e2929}
         <label class="text-color">Text color <select id="retailerColor" aria-label="Name of site text color"><option value="">Default</option><option value="#b00020">Red</option><option value="#006b36">Green</option></select></label></div>
       <div><label>Price label<input id="priceLabel" type="text" value="PRICE"></label>
         <label class="text-color">Text color <select id="priceLabelColor" aria-label="Price label text color"><option value="">Default</option><option value="#b00020">Red</option><option value="#006b36">Green</option></select></label></div>
-      <div class="full"><label>Name of product<input id="productName" type="text" placeholder="Use the name provided"></label>
+      <div class="full"><label>Name of product<textarea id="productName" class="twoline-input" rows="2" placeholder="Product name"></textarea></label>
         <label class="text-color">Text color <select id="productNameColor" aria-label="Name of product text color"><option value="">Default</option><option value="#b00020">Red</option><option value="#006b36">Green</option></select></label></div>
       <div class="full"><label>Subhead / size / variety<input id="subhead" type="text" placeholder="Only if provided"></label>
         <label class="text-color">Text color <select id="subheadColor" aria-label="Subhead text color"><option value="">Default</option><option value="#b00020">Red</option><option value="#006b36">Green</option></select></label></div>
@@ -172,7 +172,7 @@ button.warn{background:#7e2929}
     <h2>Text sizes</h2>
     <div class="fields">
       <label>Main name · max px<input id="titleSize" type="number" min="42" max="110" value="110"></label>
-      <label>Subhead · max px<input id="subSize" type="number" min="30" max="82" value="58"></label>
+      <label>Subhead · max px<input id="subSize" type="number" min="30" max="82" value="82"></label>
       <label>Price · max px<input id="priceSize" type="number" min="100" max="230" value="194"></label>
       <label>Deal type · max px<input id="promoSize" type="number" min="40" max="92" value="92"></label>
     </div>
@@ -311,8 +311,7 @@ function update(){
  ["outerBlack","thinTopLeft","thinTopRight"].forEach(function(id){byId(id).setAttribute("fill",byId("inkColor").value)});
  ["insideBorder","productSlot","productSlotFrame","pricePanel","qtyPanel","promoPanel","productTitle","subheadText"].forEach(function(id){byId(id).setAttribute("stroke",byId("inkColor").value)});
  fitSvgText("retailerText",null,680,24,62);
- fitSvgText("productTitle","titleSize",1120,34,110);
- fitSvgText("subheadText","subSize",1120,28,82);
+ fitProductHeading();
  fitSvgText("priceLabelText",null,440,28,64);
  fitSvgText("unitPriceText",null,440,32,110);
  fitSvgText("quantityText",null,430,26,70);
@@ -359,6 +358,23 @@ function layoutProducts() {
 }
 function svgPoint(ev){const point=frame.createSVGPoint();point.x=ev.clientX;point.y=ev.clientY;return point.matrixTransform(frame.getScreenCTM().inverse())}
 function clampNumber(id,def,min,max){const n=Number(byId(id).value);return Math.min(max,Math.max(min,Number.isFinite(n)?n:def))}
+function fitProductHeading(){
+ const title=byId("productTitle"),sub=byId("subheadText"),raw=byId("productName").value.trim().toUpperCase(),subText=byId("subhead").value.trim().toUpperCase(),maxW=1120;
+ const titleMax=clampNumber("titleSize",110,42,110),subMax=clampNumber("subSize",82,30,82);
+ title.removeAttribute("textLength");title.removeAttribute("lengthAdjust");sub.removeAttribute("textLength");sub.removeAttribute("lengthAdjust");
+ const words=raw.replace(/\s+/g," ").split(" ").filter(Boolean);
+ const manual=raw.split(/\n/).map(x=>x.trim()).filter(Boolean);
+ function measure(str,size){title.textContent=str;title.setAttribute("font-size",size);return title.getComputedTextLength();}
+ let lines=manual.length>1?[manual[0],manual.slice(1).join(" ")]:[raw];
+ if(manual.length<=1&&words.length>1&&measure(raw,titleMax)>maxW){let best=Infinity;for(let i=1;i<words.length;i++){const a=words.slice(0,i).join(" "),b=words.slice(i).join(" "),w=Math.max(measure(a,titleMax),measure(b,titleMax));if(w<best){best=w;lines=[a,b];}}}
+ let size=Math.min(titleMax,lines.length===2?(subText?72:100):110);
+ while(size>34&&lines.some(x=>measure(x,size)>maxW))size--;
+ title.replaceChildren();title.setAttribute("font-size",size);
+ const ys=lines.length===2?(subText?[170,237]:[188,288]):[209];
+ lines.forEach((str,i)=>{const t=document.createElementNS("http://www.w3.org/2000/svg","tspan");t.setAttribute("x","627");t.setAttribute("y",ys[i]);t.textContent=str;title.append(t);if(t.getComputedTextLength()>maxW){t.setAttribute("textLength",maxW);t.setAttribute("lengthAdjust","spacingAndGlyphs");}});
+ sub.textContent=subText;sub.setAttribute("y",lines.length===2?298:291);sub.setAttribute("font-size",Math.min(subMax,lines.length===2?50:82));let ss=Number(sub.getAttribute("font-size"));while(ss>28&&sub.getComputedTextLength()>maxW)sub.setAttribute("font-size",--ss);
+ if(sub.getComputedTextLength()>maxW){sub.setAttribute("textLength",maxW);sub.setAttribute("lengthAdjust","spacingAndGlyphs");}
+}
 function fitSvgText(svgId,sizeInput,maxWidth,minSize,maxSize){
  const el=byId(svgId);let size=sizeInput?clampNumber(sizeInput,maxSize,minSize,maxSize):maxSize;
  el.removeAttribute("textLength");el.removeAttribute("lengthAdjust");
@@ -860,24 +876,26 @@ const count=titleRegion.match(explicitCount)||joined.match(explicitCount);
 const countValue=count&&(count[1]||count[2]||count[3]);
 const weight=titleRegion.match(/\b(\d+(?:\.\d+)?)\s*(lbs?|pounds?|oz|ounces?)\b/i);
 const detail=following.find(l=>/^\s*(?:\d+(?:\.\d+)?\s*(?:oz|ounce|lb|pound|ct|count|pack)|\(?pack of|flavou?r|size)/i.test(l.text));
-if(detail)out.subhead=detail.text;
+if(detail&&!countValue)out.subhead=detail.text;
 if(countValue&&Number(countValue)>0){out.packInfo=countValue+" CT";out.calcCount=countValue;}else if(weight){out.packInfo=weight[0];}
 const unit=joined.match(/(\$\s*\d+(?:\.\d{2})?|\d+(?:\.\d+)?\s*¢)\s*(?:\/|per\s+)\s*(lb|pound|oz|ounce|each|count|ct|unit)\b/i);
 if(unit&&!countValue){out.quantity=/lb|pound/i.test(unit[2])?"PER LB":/oz|ounce/i.test(unit[2])?"PER OZ":"EACH";if(weight&&((out.quantity==="PER LB"&&/lb|pound/i.test(weight[2]))||(out.quantity==="PER OZ"&&/oz|ounce/i.test(weight[2]))))out.calcCount=weight[1];if(!out.calcCount)out.unitPrice=unit[1].replace(/\s/g,"");}
 const amounts=[];
 const money=/\$\s*(\d{1,5}(?:,\d{3})*\.\d{2})(?!\d)/g;
-for(let i=0;i<rows.length;i++){const l=rows[i],t=l.text;
-for(const m of t.matchAll(money)){const before=t.slice(0,m.index),after=t.slice(m.index+m[0].length);if(/^\s*(?:\/|per\s+)\s*(?:lb|oz|ounce|pound|each|count|ct|unit)/i.test(after))continue;
-if(/(?:save|saving|discount|coupon|off|list price|typical price|regular price|was|shipping|delivery|tax|minimum|credit|reward)\s*(?:of|up to|:|-)?\s*$/i.test(before)||/^\s*(?:off\b|coupon\b|savings?\b|discount\b)/i.test(after))continue;
-if(/^(?:save\b|you save|coupon\b|clip\b|list price|typical price|regular price|was\b|shipping\b|delivery\b)/i.test(t))continue;
+const finalLabel=/(?:price\s+(?:with|after)\s+(?:(?:all|the|your|applied)\s+)?(?:discounts?|coupons?|savings?)|(?:discounted|final|effective|deal|your)\s+price|after\s+(?:discounts?|coupons?|savings?)|price\s+at\s+checkout|total\s+after\s+(?:discounts?|coupons?)|you\s+pay|now\s+only|now)\b/i;
+for(let i=0;i<rows.length;i++){const l=rows[i],t=l.text,prev=rows[i-1]?.text||"",next=rows[i+1]?.text||"";
+for(const m of t.matchAll(money)){const before=t.slice(0,m.index),after=t.slice(m.index+m[0].length);
+if(/^\s*(?:\/|per\s+)\s*(?:lb|oz|ounce|pound|each|count|ct|unit)/i.test(after))continue;
+const explicitFinal=finalLabel.test(before)||(/^\s*$/.test(before)&&finalLabel.test(prev)&&!/\$/.test(prev))||(/^\s*$/.test(after)&&/^\s*(?:with|after)\s+(?:discounts?|coupons?|savings?)\b/i.test(next))||/^\s*(?:with|after)\s+(?:discounts?|coupons?|savings?)\b/i.test(after);
+if(!explicitFinal&&(/(?:save|saving|discount|coupon|off|list price|typical price|regular price|was|shipping|delivery|tax|minimum|credit|reward)\s*(?:of|up to|:|-)?\s*$/i.test(before)||/^\s*(?:off\b|coupon\b|savings?\b|discount\b)/i.test(after)))continue;
+if(!explicitFinal&&/^(?:save\b|you save|coupon\b|clip\b|list price|typical price|regular price|was\b|shipping\b|delivery\b)/i.test(t))continue;
 const val=Number(m[1].replace(/,/g,""));if(!Number.isFinite(val)||val<=0)continue;
-let score=0;if(/(?:deal price|your price|final price|total|now|subscribe\s*(?:&|and)\s*save price)\s*:?\s*$/i.test(before))score+=100;
+let score=explicitFinal?1000:0;
 if(/^\s*$/.test(before))score+=30;
 if(l.bbox)score+=Math.min(45,(l.bbox.y1-l.bbox.y0)*.6);
-if(/\b(?:one.time purchase|subscribe\s*(?:&|and)\s*save)\b/i.test(t))score+=10;
-const prev=rows[i-1]?.text||"";if(/^(?:coupon|save|you save|list price|typical price|was|discount)\s*:?\s*$/i.test(prev))score-=100;
-amounts.push({val,score});}}
-amounts.sort((x,y)=>y.score-x.score);if(amounts.length&&amounts[0].score>=0){const top=amounts[0],runner=amounts.find(x=>x.val!==top.val);if(!runner||top.score-runner.score>=8)out.price="$"+top.val.toFixed(2);}
+if(!explicitFinal&&/^(?:coupon|save|you save|list price|typical price|was|discount)\s*:?\s*$/i.test(prev))score-=100;
+amounts.push({val,score,explicitFinal});}}
+amounts.sort((x,y)=>y.score-x.score);if(amounts.length&&amounts[0].score>=0){const top=amounts[0],runner=amounts.find(x=>x.val!==top.val);if(!runner||top.score-runner.score>=8||top.explicitFinal&&!runner.explicitFinal)out.price="$"+top.val.toFixed(2);}
 const hasCoupon=/\bcoupon\b/i.test(joined),hasSS=/subscribe\s*(?:&|and)\s*save/i.test(joined);if(hasCoupon&&hasSS)out.promo="COUPON + SUBSCRIBE & SAVE";else if(hasCoupon)out.promo="COUPON";else if(hasSS)out.promo="SUBSCRIBE & SAVE";
 return out;}
 function showScreenshotFields(out){const box=byId("detectedDetails");box.replaceChildren();const labels={retailer:"Store",productName:"Product name",subhead:"Subheading",price:"Total price",unitPrice:"Unit price",quantity:"Unit label",packInfo:"Size / pack",calcCount:"Count / weight",promo:"Deal type"};Object.entries(out).forEach(([id,value])=>{const label=document.createElement("label");label.className="full";label.textContent=labels[id]||id;const input=document.createElement("input");input.type="text";input.value=value;input.dataset.detected=id;label.append(input);box.append(label);});byId("applyReadDetails").disabled=!Object.keys(out).length;}
