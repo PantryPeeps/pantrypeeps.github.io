@@ -106,7 +106,7 @@ button.warn{background:#7e2929}
         </div>
         <label class="text-color">Text color <select id="unitPriceColor" aria-label="Price per each text color"><option value="">Default</option><option value="#b00020">Red</option><option value="#006b36">Green</option></select></label>
       </div>
-      <div class="calc"><h2>Unit price calculator</h2><div class="fields"><label>Quantity / weight<input id="calcCount" type="number" min="0.001" step="any" inputmode="decimal" placeholder="e.g. 24"></label></div><label class="checkrow"><input type="checkbox" id="calcAuto" checked> Automatically calculate from price above</label><div class="actions"><button id="calcApply" type="button">Apply unit price</button></div><div id="calcStatus" class="status" aria-live="polite"></div></div><div><label>White-box note<input id="quantity" type="text" value="EACH" placeholder="Only if provided"></label>
+      <div class="calc"><h2>Unit price calculator</h2><div class="fields"><label>Quantity / weight<input id="calcCount" type="number" min="0.001" step="any" inputmode="decimal" placeholder="e.g. 24"></label></div><label class="checkrow"><input type="checkbox" id="calcAuto" checked> Auto-calculate unit price</label><div class="actions"><button id="calcApply" type="button">Apply unit price</button></div><div id="calcStatus" class="status" aria-live="polite"></div></div><div><label>Unit label<input id="quantity" type="text" value="EACH" placeholder="Only if provided"></label>
         <label class="text-color">Text color <select id="quantityColor" aria-label="White-box note text color"><option value="">Default</option><option value="#b00020">Red</option><option value="#006b36">Green</option></select></label></div>
       <div><label>Size / pack info · yellow panel (2 lines)<textarea id="packInfo" class="twoline-input" placeholder="Only if provided; press Enter for line 2"></textarea></label>
         <label class="text-color">Text color <select id="packInfoColor" aria-label="Size / pack info text color"><option value="">Default</option><option value="#b00020">Red</option><option value="#006b36">Green</option></select></label></div>
@@ -817,7 +817,22 @@ Object.keys(mapping).forEach(function(inputId){
  });
 });
 document.querySelectorAll("[data-store]").forEach(button=>button.addEventListener("click",()=>{byId("retailer").value=button.dataset.store;update();}));
-function calculateUnit(apply){const raw=byId("price").value.trim();const match=raw.match(/^\$?\s*(\d+(?:\.\d{1,2})?)$/);const cents=raw.match(/^(\d+(?:\.\d+)?)\s*¢$/);const count=Number(byId("calcCount").value);const total=match?Number(match[1]):cents?Number(cents[1])/100:NaN;if(!Number.isFinite(total)||!(count>0)){say("calcStatus","Enter one total price and a positive quantity.");return;}const n=Math.round(total/count*100);const value=n<100?n+"¢":"$"+(n/100).toFixed(2);say("calcStatus",value+" "+byId("quantity").value);if(apply){byId("unitPrice").value=value;update();}}["price","calcCount","calcAuto"].forEach(id=>byId(id).addEventListener("input",()=>calculateUnit(byId("calcAuto").checked)));byId("calcApply").addEventListener("click",()=>calculateUnit(true));byId("unitPrice").addEventListener("input",()=>{byId("calcAuto").checked=false;});byId("quantity").addEventListener("input",()=>calculateUnit(false));byId("newDeal").addEventListener("click",()=>{byId("calcCount").value="";byId("calcAuto").checked=true;say("calcStatus","");});const sizes={titleSize:"productName",subSize:"subhead",priceSize:"price",promoSize:"promo"};Object.entries(sizes).forEach(([id,target])=>{const node=byId(id).closest("label");byId(target).closest("div").append(node);});const sizeGroup=Array.from(document.querySelectorAll(".group")).find(g=>g.querySelector("h2")?.textContent==="Text sizes");if(sizeGroup)sizeGroup.remove();refreshProducts(null);
+function calculateUnit(apply){const raw=byId("price").value.trim();const match=raw.match(/^\$?\s*(\d+(?:\.\d{1,2})?)$/);const cents=raw.match(/^(\d+(?:\.\d+)?)\s*¢$/);const count=Number(byId("calcCount").value);const total=match?Number(match[1]):cents?Number(cents[1])/100:NaN;if(!Number.isFinite(total)||!(count>0)){say("calcStatus","Enter one total price and a positive quantity.");return;}const n=Math.round(total/count*100);const value=n<100?n+"¢":"$"+(n/100).toFixed(2);say("calcStatus",value+" "+byId("quantity").value);if(apply){byId("unitPrice").value=value;update();}}["price","calcCount","calcAuto"].forEach(id=>byId(id).addEventListener("input",()=>calculateUnit(byId("calcAuto").checked)));byId("calcApply").addEventListener("click",()=>calculateUnit(true));byId("unitPrice").addEventListener("input",()=>{byId("calcAuto").checked=false;});byId("quantity").addEventListener("input",()=>calculateUnit(false));byId("newDeal").addEventListener("click",()=>{byId("calcCount").value="";byId("calcAuto").checked=true;say("calcStatus","");});const dealFields=document.querySelector(".fields.deal-text");
+const originalGroup=dealFields.closest(".group");
+const fields={};
+["retailer","priceLabel","productName","subhead","price","unitPrice","quantity","packInfo","promo","footer"].forEach(id=>{fields[id]=byId(id).closest("div");});
+const sizeGroup=Array.from(document.querySelectorAll(".group")).find(g=>g.querySelector("h2")?.textContent==="Text sizes");
+Object.entries({titleSize:"productName",subSize:"subhead",priceSize:"price",promoSize:"promo"}).forEach(([id,target])=>fields[target].append(byId(id).closest("label")));
+function editorGroup(title,nodes){const group=document.createElement("div");group.className="group";const heading=document.createElement("h2");heading.textContent=title;group.append(heading);const grid=document.createElement("div");grid.className="fields deal-text";nodes.forEach(node=>{node.classList.add("full");grid.append(node);});group.append(grid);originalGroup.before(group);}
+editorGroup("Store",[fields.retailer]);
+editorGroup("Product name & subheading",[fields.productName,fields.subhead]);
+editorGroup("Price & pack size · yellow box",[fields.priceLabel,fields.price,fields.packInfo]);
+editorGroup("Unit price · white box",[byId("calcCount").closest(".calc"),fields.unitPrice,fields.quantity]);
+editorGroup("Deal type",[fields.promo]);
+editorGroup("Coalition tag",[fields.footer]);
+originalGroup.remove();if(sizeGroup)sizeGroup.remove();
+const tolerance=byId("tolerance").closest("label");byId("removeBg").closest(".actions").after(tolerance);
+refreshProducts(null);
 })();
 
 </script>
