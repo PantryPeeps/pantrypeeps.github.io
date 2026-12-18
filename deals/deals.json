@@ -2,6 +2,31 @@
   {
     "week": "2026-12-14",
     "retailer": "Amazon",
+    "category": "Hygiene",
+    "affiliate": true,
+    "deal_type": "discount",
+    "deal_badge": "LIMITED TIME DEAL",
+    "deal_info": "Check Amazon for current pricing and limited-time deal availability.",
+    "title": "Black Knit Winter Gloves – 16 Pairs",
+    "size": "16 pairs · Black · Small",
+    "note": "Fantastic price for bulk winter gear.",
+    "image": "assets/black-knit-winter-gloves-16-pairs.webp",
+    "slug": "black-knit-winter-gloves-16-pairs",
+    "search_terms": [
+      "winter gloves",
+      "black gloves",
+      "knit gloves",
+      "winter gear",
+      "16 pairs",
+      "bulk",
+      "care kits",
+      "Cooraby"
+    ],
+    "url": "https://link.amazon/B0fiH9X74"
+  },
+  {
+    "week": "2026-12-14",
+    "retailer": "Amazon",
     "category": "Pets",
     "affiliate": true,
     "deal_type": "stacked",
