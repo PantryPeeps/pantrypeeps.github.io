@@ -49,12 +49,16 @@ function contain(g,img,x,y,w,h){if(!img)return;let ratio=Math.min(w/img.naturalW
 function drawTile(g,item,x,y,w,h,m){
  rounded(g,x,y,w,h,22,C.white,C.ink,5);
  const info=m.rows.get(item),hasTags=info.tags.length>0;
- contain(g,item.img,x+12,y+12,w-24,h-(hasTags?172:142));
- const name=(item.name||'PRODUCT').toUpperCase(),lines=wrap(g,name,w-24,38,2);
- const nameY=y+h-(hasTags?153:123);
- lines.forEach((l,i)=>fit(g,l,x+w/2,nameY+i*34,w-22,38));
+ // Reserve a separate, opaque text band below the photo for readable titles.
+ const bandTop=y+h-(hasTags?184:154);
+ contain(g,item.img,x+14,y+12,w-28,bandTop-(y+12)-9);
+ g.fillStyle=C.white;g.fillRect(x+6,bandTop,w-12,y+h-49-bandTop);
+ g.strokeStyle='#dce5e9';g.lineWidth=2;g.beginPath();g.moveTo(x+15,bandTop);g.lineTo(x+w-15,bandTop);g.stroke();
+ const name=(item.name||'PRODUCT').toUpperCase(),lines=wrap(g,name,w-30,34,2);
+ const nameY=bandTop+(lines.length===1?39:21);
+ lines.forEach((l,i)=>fit(g,l,x+w/2,nameY+i*33,w-30,34));
  const size=(item.size||'').toUpperCase()+(number(item.qty)>1?' · ×'+item.qty:'');
- fit(g,size,x+w/2,y+h-(hasTags?89:66),w-22,22);
+ fit(g,size,x+w/2,y+h-(hasTags?92:62),w-24,22);
  if(hasTags){rounded(g,x+7,y+h-75,w-14,24,8,'#e3f8e7',null);fit(g,info.tags.join(' + '),x+w/2,y+h-63,w-26,21,'#14572b');}
  if(el('mode').value!=='none'){
   rounded(g,x+6,y+h-48,w-12,42,12,C.yellow,null);let price=item.price!==''?number(item.price):null;
