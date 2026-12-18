@@ -69,11 +69,11 @@ button.warn{background:#7e2929}
 <body>
 <header>
   <div><h1>Pantry Peeps Deal Frame Editor</h1></div>
-  <div class="badge">Image stays in your browser · no deal storage · v12.17.3</div>
+  <div class="badge">Image stays in your browser · no deal storage · v12.17.4</div>
 </header>
 <main>
 <section class="panel controls" aria-label="Frame controls">
-<div class="group" id="linkImportGroup"><h2>Affiliate link &amp; ChatGPT</h2><label>Affiliate link (website only)<input type="url" id="dealLink" placeholder="Paste Amazon or Walmart link" inputmode="url" autocomplete="off"></label><div class="actions"><button type="button" id="importDeal" hidden>Import</button><button type="button" class="secondary" id="openDeal">Open product</button></div><div class="status" id="importStatus" aria-live="polite"></div><label>Deal page description<input type="text" id="dealNote" placeholder="Optional deal page description"></label><div class="actions"><button id="copyChat" type="button" class="accent">Copy all 3 for ChatGPT</button><button id="downloadChat" type="button" class="secondary">Download deal package</button></div><div id="chatStatus" class="status" aria-live="polite"></div><a id="chatPackage" hidden download="PantryPeeps-Deal.zip">Download / drag deal package</a><input type="url" id="importImageUrl" hidden><button type="button" id="importImage" hidden>Load image</button></div>
+<div class="group" id="linkImportGroup"><h2>Affiliate link &amp; ChatGPT</h2><label>Affiliate link (website only)<input type="url" id="dealLink" placeholder="Paste Amazon or Walmart link" inputmode="url" autocomplete="off"></label><div class="actions"><button type="button" id="importDeal" hidden>Import</button><button type="button" class="secondary" id="openDeal">Open product</button></div><div class="status" id="importStatus" aria-live="polite"></div><label>Deal page description<input type="text" id="dealNote" placeholder="Optional deal page description"></label><div class="actions"><button id="copyChat" type="button" class="accent">Copy deal as 1 image</button><button id="downloadChat" type="button" class="secondary">Download deal package</button></div><div id="chatStatus" class="status" aria-live="polite"></div><a id="chatPackage" hidden download="PantryPeeps-Deal.zip">Download / drag deal package</a><input type="url" id="importImageUrl" hidden><button type="button" id="importImage" hidden>Load image</button></div>
 
 <div class="group" id="screenshotGroup"><h2>Screenshot → deal</h2><div class="actions"><button type="button" class="accent" id="chooseScreenshot">Add screenshot</button><button type="button" class="secondary" id="pasteScreenshot">Paste screenshot</button></div><input id="screenshotInput" type="file" accept="image/*" hidden><div id="screenshotStatus" class="status" aria-live="polite"></div><div id="screenshotReview" hidden><div class="actions"><button type="button" id="applyReadDetails">Apply details</button><button type="button" class="secondary" id="useAutoCrop">Use auto crop</button><button type="button" class="secondary" id="restoreScreenshot">Restore screenshot</button><button type="button" class="secondary" id="adjustScreenshot">Adjust crop</button></div><div id="detectedDetails" class="fields"></div></div></div>
   
@@ -874,8 +874,27 @@ function renderCanvas(src){return new Promise((resolve,reject)=>{const im=new Im
  }
  let chatPackageUrl=null,chatBusy=false;
  function clearChatPackage(){if(chatPackageUrl)URL.revokeObjectURL(chatPackageUrl);chatPackageUrl=null;byId("chatPackage").hidden=true;byId("chatPackage").removeAttribute("href");}
- function blobDataUrl(blob){return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(blob);});}
- const escapeHtml=t=>t.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ async function copySheet(framePng,itemPng,link,note){
+ const frameUrl=URL.createObjectURL(framePng),itemUrl=URL.createObjectURL(itemPng);
+ try{
+ const [f,p]=await Promise.all([renderCanvas(frameUrl),renderCanvas(itemUrl)]);
+ const gap=32,sideW=880,canvas=document.createElement("canvas"),ctx=canvas.getContext("2d");
+ const productScale=Math.min(1,sideW/p.width,700/p.height);
+ const pw=Math.round(p.width*productScale),ph=Math.round(p.height*productScale);
+ const wrap=(text,max,font)=>{ctx.font=font;const lines=[];for(const paragraph of text.split("\n")){let line="";for(const ch of paragraph){if(line&&ctx.measureText(line+ch).width>max){lines.push(line);line="";}line+=ch;}lines.push(line);}return lines;};
+ const bodyFont="30px Arial",linkFont="32px monospace";
+ const linkLines=wrap(link,sideW,linkFont),noteLines=wrap(note||"(No description supplied)",sideW,bodyFont);
+ const textY=116+ph+55;
+ canvas.width=gap+f.width+gap+sideW+gap;canvas.height=Math.max(116+f.height+gap,textY+140+(linkLines.length+noteLines.length)*42+gap);
+ ctx.fillStyle="#ffffff";ctx.fillRect(0,0,canvas.width,canvas.height);ctx.fillStyle="#0b192c";ctx.font="bold 36px Arial";ctx.fillText("MAKE IT — add this deal to PantryPeeps",gap,48);
+ ctx.font="bold 26px Arial";ctx.fillText("Facebook frame",gap,98);const x=gap+f.width+gap;ctx.fillText("Product-only image",x,98);
+ ctx.drawImage(f,gap,116);ctx.drawImage(p,x,116,pw,ph);
+ ctx.fillStyle="#0b192c";ctx.font="bold 30px Arial";ctx.fillText("Affiliate link (website only)",x,textY);
+ let y=textY+44;ctx.font=linkFont;for(const line of linkLines){ctx.fillText(line,x,y);y+=42;}
+ y+=22;ctx.font="bold 30px Arial";ctx.fillText("Deal description",x,y);y+=44;ctx.font=bodyFont;for(const line of noteLines){ctx.fillText(line,x,y);y+=42;}
+ return pngBlob(canvas);
+ }finally{URL.revokeObjectURL(frameUrl);URL.revokeObjectURL(itemUrl);}
+ }
  async function packageContents(svg,imageSrc,info){
  const source=URL.createObjectURL(new Blob([svg],{type:"image/svg+xml;charset=utf-8"}));
  try{
@@ -890,14 +909,14 @@ function renderCanvas(src){return new Promise((resolve,reject)=>{const im=new Im
  if(!validWebUrl(link)){say("chatStatus","Paste your affiliate link first.");byId("dealLink").focus();return;}
  if(!imageSrc){say("chatStatus","Add the product image first.");return;}
  clearChatPackage();chatBusy=true;byId("copyChat").disabled=byId("downloadChat").disabled=true;
- const info="Make it — add this deal to the PantryPeeps deals page.\n"+dealText();
+ const note=byId("dealNote").value.trim(),info="Make it — add this deal to the PantryPeeps deals page.\n"+dealText();
  say("chatStatus","Preparing both images and your exact affiliate link…");
  const prepared=packageContents(serializeSvg(),imageSrc,info);
  let copyPromise=Promise.resolve(false);
  if(copy&&navigator.clipboard?.write&&window.ClipboardItem){
  try{
- const html=prepared.then(async({framePng,itemPng})=>new Blob(['<p>'+escapeHtml(info).replace(/\n/g,"<br>")+'</p><img alt="Facebook frame" src="'+await blobDataUrl(framePng)+'"><img alt="Product only" src="'+await blobDataUrl(itemPng)+'">'],{type:"text/html"}));
- copyPromise=navigator.clipboard.write([new ClipboardItem({"text/plain":new Blob([info],{type:"text/plain"}),"text/html":html})]).then(()=>true,()=>false);
+ const png=prepared.then(({framePng,itemPng})=>copySheet(framePng,itemPng,link,note));
+ copyPromise=navigator.clipboard.write([new ClipboardItem({"image/png":png})]).then(()=>true,()=>false);
  }catch{}
  }
  try{
@@ -905,7 +924,7 @@ function renderCanvas(src){return new Promise((resolve,reject)=>{const im=new Im
  chatPackageUrl=URL.createObjectURL(zip);const a=byId("chatPackage");a.href=chatPackageUrl;a.hidden=false;
  if(!copy)a.click();
  const copied=await copyPromise;
- say("chatStatus",copy?(copied?"Copied rich content. Paste into ChatGPT; if either image is missing, attach the deal package below.":"Clipboard blocked. Download or drag the single deal package below into ChatGPT."): "Deal package ready. Attach the ZIP to ChatGPT and say Make it.");
+ say("chatStatus",copy?(copied?"Copied one image containing the frame, product-only image, affiliate link and note. Paste it into ChatGPT. For separate originals, use the deal package below.":"Image clipboard unavailable. Download the single deal package below and attach it to ChatGPT."): "Deal package ready. Attach the ZIP to ChatGPT and say Make it.");
  }catch(e){say("chatStatus","Could not prepare the images. Try adding the product image again.");}
  finally{chatBusy=false;byId("copyChat").disabled=byId("downloadChat").disabled=false;}
  }
