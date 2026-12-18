@@ -64,18 +64,83 @@ button.warn{background:#7e2929}
 .crop-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
 .crop-actions .status{flex:1 1 200px;margin:0}
 @media(max-width:900px){main{grid-template-columns:1fr}.controls{max-height:none}.preview-wrap{grid-row:1}.preview{width:min(100%,700px)}}
-@media(max-width:900px){main{padding:8px;gap:8px;min-width:0}.panel{padding:10px;min-width:0}header{padding:10px;flex-wrap:wrap}.preview-wrap{position:sticky;top:0;z-index:5;background:#eef2f5}.preview{width:min(100%,42vh)}.fields{grid-template-columns:repeat(2,minmax(0,1fr))}input[type=text],input[type=number],textarea,select{font-size:16px;max-width:100%}button{min-height:44px}.badge{white-space:normal}.crop-dialog{max-height:90dvh}} .calc{grid-column:1/-1;background:#f1fcfe;border:1px solid #b4e8f1;border-radius:8px;padding:10px}.calc select{width:100%;padding:8px}.group h2{color:#0b192c} .text-format-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:5px}.text-format-row .text-color{margin:0;flex:0 1 auto}.compact-size{display:flex;align-items:center;gap:4px;font-weight:400;white-space:nowrap}.compact-size input[type=number]{width:62px;max-width:62px;margin:0;padding:4px;font-size:14px}.calc .fields{display:flex;align-items:end;flex-wrap:wrap;gap:8px}.count-field{flex:1 1 85px;min-width:0}.unit-switch{display:flex;gap:4px;flex:0 0 auto}.unit-switch button{background:#e7edf1;color:#0b192c;padding:7px 10px;min-height:36px}.unit-switch button[aria-pressed=true]{background:#fde02f;box-shadow:inset 0 0 0 1px #0b192c}.calc h2{margin-bottom:6px}.calc .actions{margin-top:6px}@media(max-width:900px){.compact-size input[type=number]{font-size:16px}.unit-switch button{min-height:44px}} #linkImportGroup input[type=url]{width:100%;margin:4px 0 8px;padding:9px;border:1px solid #b9c4cc;border-radius:7px;font-size:16px;min-width:0}#linkImportGroup .status:empty{display:none}#linkImportGroup .status{overflow-wrap:anywhere} #screenshotGroup .status:empty{display:none}#screenshotReview[hidden]{display:none}#detectedDetails{margin-top:8px;font-size:12px}#detectedDetails label{overflow-wrap:anywhere}#detectedDetails input{font-size:16px}#screenshotGroup .actions{margin-top:4px}#linkImportGroup [hidden]{display:none!important} #chatPackage{display:inline-block;padding:8px 12px;margin-top:6px;background:#fde02f;color:#0b192c;font-weight:700;border-radius:7px;text-decoration:none}#chatStatus:empty{display:none}</style>
+@media(max-width:900px){main{padding:8px;gap:8px;min-width:0}.panel{padding:10px;min-width:0}header{padding:10px;flex-wrap:wrap}.preview-wrap{position:sticky;top:0;z-index:5;background:#eef2f5}.preview{width:min(100%,42vh)}.fields{grid-template-columns:repeat(2,minmax(0,1fr))}input[type=text],input[type=number],textarea,select{font-size:16px;max-width:100%}button{min-height:44px}.badge{white-space:normal}.crop-dialog{max-height:90dvh}} .calc{grid-column:1/-1;background:#f1fcfe;border:1px solid #b4e8f1;border-radius:8px;padding:10px}.calc select{width:100%;padding:8px}.group h2{color:#0b192c} .text-format-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:5px}.text-format-row .text-color{margin:0;flex:0 1 auto}.compact-size{display:flex;align-items:center;gap:4px;font-weight:400;white-space:nowrap}.compact-size input[type=number]{width:62px;max-width:62px;margin:0;padding:4px;font-size:14px}.calc .fields{display:flex;align-items:end;flex-wrap:wrap;gap:8px}.count-field{flex:1 1 85px;min-width:0}.unit-switch{display:flex;gap:4px;flex:0 0 auto}.unit-switch button{background:#e7edf1;color:#0b192c;padding:7px 10px;min-height:36px}.unit-switch button[aria-pressed=true]{background:#fde02f;box-shadow:inset 0 0 0 1px #0b192c}.calc h2{margin-bottom:6px}.calc .actions{margin-top:6px}@media(max-width:900px){.compact-size input[type=number]{font-size:16px}.unit-switch button{min-height:44px}} #linkImportGroup input[type=url]{width:100%;margin:4px 0 8px;padding:9px;border:1px solid #b9c4cc;border-radius:7px;font-size:16px;min-width:0}#linkImportGroup .status:empty{display:none}#linkImportGroup .status{overflow-wrap:anywhere} #screenshotGroup .status:empty{display:none}#screenshotReview[hidden]{display:none}#detectedDetails{margin-top:8px;font-size:12px}#detectedDetails label{overflow-wrap:anywhere}#detectedDetails input{font-size:16px}#screenshotGroup .actions{margin-top:4px}#linkImportGroup [hidden]{display:none!important} #chatPackage{display:inline-block;padding:8px 12px;margin-top:6px;background:#fde02f;color:#0b192c;font-weight:700;border-radius:7px;text-decoration:none}#chatStatus:empty{display:none}
+/* Desktop workspace: wide, compact editing area; smaller preview with output beside it. */
+[hidden]{display:none!important}
+.controls{display:grid;align-content:start;gap:10px;overflow:visible;max-height:none}
+.controls .group{margin:0;padding:10px;border:1px solid #d5dde3;border-radius:9px;min-width:0}
+.controls .group h2{margin:0 0 7px;font-size:15px}
+.controls .fields{gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.controls .fields>div{min-width:0}
+.controls button{padding:7px 10px}
+.controls .actions{margin-top:5px;gap:5px}
+.controls input[type=text],.controls input[type=number],.controls textarea{padding:6px 8px;margin-top:3px}
+.controls textarea.twoline-input{height:44px;min-height:44px}
+.controls .text-format-row{gap:5px}
+.controls .text-color{font-size:11px}
+.controls .price-symbols{display:inline-flex;margin-top:3px}
+.controls .price-symbols button{min-width:28px;padding:3px 6px}
+.controls .calc{margin:0;padding:8px}
+.controls .calc h2{font-size:13px!important}
+.controls .calc .fields{gap:5px}
+.controls .calc .unit-switch button{padding:6px 8px}
+.controls .calc .checkrow{display:inline-flex;margin:4px 10px 4px 0}
+.controls .calc .actions{display:inline-flex;margin:4px 0}
+.controls .calc .status:empty,.status:empty{display:none}.transfer-panel .group> .actions:empty{display:none}
+.controls details summary,.transfer-panel details summary{cursor:pointer;font-size:12px;font-weight:700;color:#364453}
+.controls details[open]>summary,.transfer-panel details[open]>summary{margin-bottom:6px}
+.controls .style-options{display:grid;gap:8px}
+.controls .style-options .group{border:0;padding:4px 0}
+.controls .image-tools{margin-top:7px}
+.controls .image-tools .group{border:0;padding:4px 0}
+.controls .image-tools .group h2{display:none}
+.controls .image-tools .paste-target{padding:6px}
+.transfer-panel{min-width:0;align-self:start;padding:12px}
+.transfer-panel .group{padding:0;margin:0;border:0}
+.transfer-panel h2{margin:0 0 6px;font-size:16px}
+.transfer-panel .actions{margin-top:7px;gap:6px}
+.transfer-panel .actions>button{flex:1 1 auto;padding:9px 10px}
+.transfer-panel .action-stack{display:flex;flex-wrap:wrap;gap:6px}
+.transfer-panel .action-stack button{padding:7px 9px}
+.transfer-panel label{margin-top:5px}
+.transfer-panel .status{margin-top:5px}
+.transfer-panel .more-exports{margin-top:8px}
+.transfer-panel .reset-row{margin-top:10px;display:flex;justify-content:flex-end}
+.transfer-panel .reset-row button{padding:6px 9px;font-size:12px}
+@media(min-width:901px){
+ main{grid-template-columns:minmax(0,2.1fr) minmax(285px,1fr);grid-template-areas:"controls preview" "controls transfer";grid-template-rows:auto 1fr;gap:12px;padding:12px;align-items:start}
+ .controls{grid-area:controls;grid-template-columns:minmax(0,1fr) minmax(0,1.18fr);grid-template-areas:"source source" "name pricing" "promo pricing" "style pricing";padding:10px}
+ .controls #screenshotGroup{grid-area:source}
+ .controls #productTextGroup{grid-area:name}
+ .controls #priceGroup{grid-area:pricing}
+ .controls #promoGroup{grid-area:promo}
+ .controls #styleGroup{grid-area:style}
+ .preview-wrap{grid-area:preview;padding:8px;position:static}
+ .preview{width:min(100%,42vh,460px)}
+ .transfer-panel{grid-area:transfer;margin-top:0}
+ .mobile-share{display:none!important}
+ header{padding:10px 16px}
+}
+@media(max-width:900px){
+ main{grid-template-columns:minmax(0,1fr)}
+ .controls{grid-row:2}
+ .preview-wrap{grid-row:1}
+ .transfer-panel{grid-row:3}
+ .controls button{min-height:40px}
+ .controls .calc .fields{display:flex}
+}
+</style>
 </head>
 <body>
 <header>
   <div><h1>Pantry Peeps Deal Frame Editor</h1></div>
-  <div class="badge">Image stays in your browser · no deal storage · v12.17.4</div>
+  <div class="badge">Image stays in your browser · no deal storage · v12.17.5</div>
 </header>
 <main>
 <section class="panel controls" aria-label="Frame controls">
-<div class="group" id="linkImportGroup"><h2>Affiliate link &amp; ChatGPT</h2><label>Affiliate link (website only)<input type="url" id="dealLink" placeholder="Paste Amazon or Walmart link" inputmode="url" autocomplete="off"></label><div class="actions"><button type="button" id="importDeal" hidden>Import</button><button type="button" class="secondary" id="openDeal">Open product</button></div><div class="status" id="importStatus" aria-live="polite"></div><label>Deal page description<input type="text" id="dealNote" placeholder="Optional deal page description"></label><div class="actions"><button id="copyChat" type="button" class="accent">Copy deal as 1 image</button><button id="downloadChat" type="button" class="secondary">Download deal package</button></div><div id="chatStatus" class="status" aria-live="polite"></div><a id="chatPackage" hidden download="PantryPeeps-Deal.zip">Download / drag deal package</a><input type="url" id="importImageUrl" hidden><button type="button" id="importImage" hidden>Load image</button></div>
+<div class="group" id="linkImportGroup"><h2>Finish &amp; share</h2><label>Affiliate link (website only)<input type="url" id="dealLink" placeholder="Paste Amazon or Walmart link" inputmode="url" autocomplete="off"></label><div class="actions"><button type="button" id="importDeal" hidden>Import</button><button type="button" class="secondary" id="openDeal">Open product</button></div><div class="status" id="importStatus" aria-live="polite"></div><label>Deal page description<input type="text" id="dealNote" placeholder="Deal page description"></label><div class="actions"><button id="copyChat" type="button" class="accent">Copy deal for ChatGPT</button></div><div id="chatStatus" class="status" aria-live="polite"></div><a id="chatPackage" hidden download="PantryPeeps-Deal.zip">Download package if paste fails</a><input type="url" id="importImageUrl" hidden><button type="button" id="importImage" hidden>Load image</button></div>
 
-<div class="group" id="screenshotGroup"><h2>Screenshot → deal</h2><div class="actions"><button type="button" class="accent" id="chooseScreenshot">Add screenshot</button><button type="button" class="secondary" id="pasteScreenshot">Paste screenshot</button></div><input id="screenshotInput" type="file" accept="image/*" hidden><div id="screenshotStatus" class="status" aria-live="polite"></div><div id="screenshotReview" hidden><div class="actions"><button type="button" id="applyReadDetails">Apply details</button><button type="button" class="secondary" id="useAutoCrop">Use auto crop</button><button type="button" class="secondary" id="restoreScreenshot">Restore screenshot</button><button type="button" class="secondary" id="adjustScreenshot">Adjust crop</button></div><div id="detectedDetails" class="fields"></div></div></div>
+<div class="group" id="screenshotGroup"><h2>Product image &amp; screenshot</h2><div class="actions"><button type="button" class="accent" id="chooseScreenshot">Add screenshot</button><button type="button" class="secondary" id="pasteScreenshot">Paste screenshot</button></div><input id="screenshotInput" type="file" accept="image/*" hidden><div id="screenshotStatus" class="status" aria-live="polite"></div><div id="screenshotReview" hidden><div class="actions"><button type="button" class="secondary" id="useAutoCrop">Auto crop</button><button type="button" class="secondary" id="adjustScreenshot">Adjust crop</button><button type="button" class="secondary" id="restoreScreenshot">Original screenshot</button></div><div id="detectedDetails" hidden></div><button type="button" id="applyReadDetails" hidden>Apply details</button></div></div>
   
 
   <div class="group">
@@ -121,7 +186,7 @@ button.warn{background:#7e2929}
   </div>
 
   <div class="group">
-    <h2>Product image</h2>
+    <h2>Image adjustments</h2>
     <label class="full">Add product image<input id="imageInput" type="file" accept="image/*"></label>
     <label>Selected product image<select id="selectedProduct" disabled><option>No images added</option></select></label>
     <div class="actions"><button id="clearImage" class="secondary" type="button" disabled>Remove selected image</button></div>
@@ -181,17 +246,14 @@ button.warn{background:#7e2929}
     
   </div>
 
-  <div class="group">
+  <div class="group" id="resetGroup">
     <h2>Deal controls</h2>
     <div class="actions"><button id="newDeal" class="warn" type="button">New deal · clear everything</button></div>
     
   </div>
 
   <div class="action-stack">
-    <button id="shareDeal" type="button" class="accent">Share deal + link</button><button id="copyDeal" type="button" class="secondary">Copy deal link + description</button><button id="downloadFrame" type="button">Download Facebook frame (PNG)</button>
-    <button id="downloadProduct" class="secondary" type="button">Download selected item image (PNG)</button>
-    <button id="downloadBoth" type="button">Download both PNG images</button>
-    <button id="downloadSvg" class="secondary" type="button">Download editable SVG</button>
+    <button id="downloadFrame" type="button">Download Facebook frame</button><button id="shareDeal" type="button" class="accent mobile-share">Share deal</button><button id="downloadProduct" class="secondary" type="button">Download product image</button><button id="downloadChat" type="button" class="secondary">Download package (if paste fails)</button><button id="copyDeal" hidden type="button">Copy link</button><button id="downloadBoth" hidden type="button">Download both</button><button id="downloadSvg" hidden type="button">Download SVG</button>
   </div>
   <div class="status" id="generalStatus" aria-live="polite"></div>
 </section>
@@ -1017,14 +1079,40 @@ Object.entries({titleSize:"productName",subSize:"subhead",priceSize:"price",prom
  const compact=document.createElement("label");compact.className="compact-size";compact.textContent="Size";compact.append(sizeInput);row.append(compact);
  sizeInput.setAttribute("aria-label",target+" font size");oldLabel.remove();
 });
-function editorGroup(title,nodes){const group=document.createElement("div");group.className="group";const heading=document.createElement("h2");heading.textContent=title;group.append(heading);const grid=document.createElement("div");grid.className="fields deal-text";nodes.forEach(node=>{node.classList.add("full");grid.append(node);});group.append(grid);originalGroup.before(group);}
-editorGroup("Store",[fields.retailer]);
-editorGroup("Product name & subheading",[fields.productName,fields.subhead]);
-editorGroup("Pricing",[fields.priceLabel,fields.price,byId("calcCount").closest(".calc"),fields.unitPrice,fields.quantity,fields.packInfo]);
-editorGroup("Deal type",[fields.promo]);
-editorGroup("Coalition tag",[fields.footer]);
+
+function editorGroup(id,title,nodes){
+ const group=document.createElement("div");group.className="group";group.id=id;
+ const heading=document.createElement("h2");heading.textContent=title;group.append(heading);
+ const grid=document.createElement("div");grid.className="fields deal-text";
+ nodes.forEach(([node,full])=>{node.classList.toggle("full",!!full);grid.append(node);});
+ group.append(grid);originalGroup.before(group);return group;
+}
+const named=editorGroup("productTextGroup","Product details",[[fields.retailer,true],[fields.productName,true],[fields.subhead,true]]);
+const pricing=editorGroup("priceGroup","Price & unit price",[[fields.priceLabel,false],[fields.price,false],[fields.packInfo,true],[byId("calcCount").closest(".calc"),true],[fields.unitPrice,false],[fields.quantity,false]]);
+const promoGroup=editorGroup("promoGroup","Deal type",[[fields.promo,true]]);
 originalGroup.remove();if(sizeGroup)sizeGroup.remove();
+// Keep image imports, crop and original image controls together.
+const sourceGroup=byId("screenshotGroup"),imageGroup=byId("imageInput").closest(".group");
+const imageDetails=document.createElement("details");imageDetails.className="image-tools";
+const imageSummary=document.createElement("summary");imageSummary.textContent="Image upload, size & background";imageDetails.append(imageSummary,imageGroup);sourceGroup.append(imageDetails);
 const tolerance=byId("tolerance").closest("label");byId("removeBg").closest(".actions").after(tolerance);
+// Optional styling is out of the regular deal workflow.
+const style=document.createElement("details");style.className="group";style.id="styleGroup";
+const styleSummary=document.createElement("summary");styleSummary.textContent="Optional: frame colors, stickers & coalition tag";style.append(styleSummary);
+const styleBody=document.createElement("div");styleBody.className="style-options";
+const colorGroup=byId("cyanColor").closest(".group"),stickerGroup=byId("stickers").closest(".group");
+const footerGroup=document.createElement("div");footerGroup.className="group";const footerFields=document.createElement("div");footerFields.className="fields deal-text";footerFields.append(fields.footer);footerGroup.append(footerFields);
+styleBody.append(colorGroup,stickerGroup,footerGroup);style.append(styleBody);promoGroup.after(style);
+// Output controls sit below the smaller preview, not in the editing form.
+const transfer=document.createElement("section");transfer.className="panel transfer-panel";transfer.setAttribute("aria-label","Finish and share");
+const linkGroup=byId("linkImportGroup"),actions=document.querySelector(".action-stack");
+const mainActions=byId("copyChat").closest(".actions");
+mainActions.append(byId("downloadFrame"),byId("shareDeal"));byId("openDeal").classList.add("secondary");byId("openDeal").textContent="Open product link";
+const more=document.createElement("details");more.className="more-exports";
+const moreSummary=document.createElement("summary");moreSummary.textContent="Product image & backup";more.append(moreSummary,actions);actions.append(byId("openDeal"));
+const reset=document.createElement("div");reset.className="reset-row";byId("newDeal").textContent="New deal";reset.append(byId("newDeal"));byId("resetGroup").remove();
+transfer.append(linkGroup,more,byId("generalStatus"),reset);document.querySelector("main").append(transfer);
+// Keep text color and size right beside their field; normal input edits stay visible.
 refreshProducts(null);
 })();
 
