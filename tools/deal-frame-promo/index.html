@@ -2,11 +2,11 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PantryPeeps Buy 5 Deal Frame</title>
 <style>
 :root{--ink:#0b192c;--cyan:#00bfe8;--yellow:#fde02f}*{box-sizing:border-box}body{margin:0;color:var(--ink);font:15px Arial,sans-serif;background:#eef2f5}header{background:var(--ink);color:white;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}h1{margin:0;font-size:20px}header a{color:white;font-size:13px}main{display:grid;grid-template-columns:minmax(330px,1fr) minmax(0,1fr);gap:12px;max-width:1500px;margin:auto;padding:12px;align-items:start}.panel{background:white;border:1px solid #d4dfe5;border-radius:10px;padding:12px;min-width:0}.controls{display:grid;gap:10px}.group{border:1px solid #d9e2e7;border-radius:8px;padding:10px}.group h2{font-size:15px;margin:0 0 7px}button{border:0;border-radius:7px;padding:9px 12px;background:var(--ink);color:white;font-weight:bold;cursor:pointer}button.primary{background:var(--yellow);color:var(--ink)}button.secondary{background:#e6eef2;color:var(--ink)}button:disabled{opacity:.5;cursor:not-allowed}.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.row button{flex:1 1 auto}input[type=text],input[type=url],input[type=number],textarea,select{display:block;width:100%;min-width:0;margin:4px 0 0;border:1px solid #b9c4cc;border-radius:6px;padding:7px;font:14px Arial;background:white;color:var(--ink)}label{display:block;font-size:12px;font-weight:bold;color:#385164}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.grid .wide{grid-column:1/-1}summary{cursor:pointer;font-size:14px;font-weight:bold;padding:9px;background:#f0f5f7;border-radius:6px;display:flex;gap:8px;align-items:center;list-style:none}summary:before{content:"▸"}details[open]>summary:before{content:"▾"}summary .value{flex:1;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;font-weight:normal}details[open] .grid{margin-top:8px}details:not([open]).group{padding:0}.preview{position:sticky;top:8px;display:grid;justify-items:center;gap:10px}.preview canvas{width:min(100%,65vh,700px);height:auto;display:block;border:1px solid #adb8c1}.finish{width:100%;display:grid;gap:8px}.status{font-size:12px;color:#315366;margin:6px 0 0;white-space:pre-wrap}.status:empty{display:none}.tile-thumb{width:40px;height:40px;object-fit:contain;background:white;border-radius:4px}.tile-edit img{width:84px;height:84px;object-fit:contain;border:1px solid #e1e6ea}.money{background:#fff7cc;border:1px solid #e0ce5f;border-radius:7px;padding:8px;font-size:13px;line-height:1.45}.hint{font-size:12px;color:#516675}.warning{color:#9a3500;font-weight:bold}#cropDialog{border:1px solid #80929f;border-radius:10px;max-width:94vw;max-height:94vh;padding:12px}#cropDialog::backdrop{background:#092034aa}#cropCanvas{display:block;max-width:85vw;max-height:66vh;touch-action:none;cursor:crosshair}#cropDialog .row{margin-top:8px}@media(max-width:850px){main{grid-template-columns:1fr;padding:8px}.preview{position:static;grid-row:1}.preview canvas{width:min(100%,55vh)}header{flex-wrap:wrap}button{min-height:40px}input[type=text],input[type=url],input[type=number],textarea,select{font-size:16px}}[hidden]{display:none!important}
-</style></head><body>
+.stack-options{padding:9px;background:#f1faf2;border:1px solid #b8dcbf;border-radius:8px}.stack-options>b{display:block;color:#14572b;font-size:13px}.stack-options .grid{margin-top:6px!important}.stack-options input,.stack-options select{background:white}</style></head><body>
 <header><h1>PantryPeeps · Buy 5, Save 25% Frame</h1><a href="../deal-frame-mobile/">Individual deal frame</a></header>
 <main><section class="panel controls">
 <div class="group"><h2>Cart screenshot</h2><div class="row"><button class="primary" id="paste">Paste cart screenshot</button><button class="secondary" id="upload">Add screenshot</button><button class="secondary" id="reset">New deal</button></div><input type="file" accept="image/*" id="file" hidden><p class="status" id="readStatus" aria-live="polite"></p><div class="row" style="margin-top:7px"><button class="secondary" id="example">Load tea & treats example</button></div></div>
-<details class="group" open><summary>Promotion <span class="value" id="promoSummary"></span></summary><div class="grid"><label>Store<input type="text" id="store" value="AMAZON"></label><label>Buy quantity<input id="buy" type="number" value="5" min="1" max="20"></label><label>Discount %<input id="percent" type="number" value="25" min="0" max="100" step=".01"></label><label>Cart subtotal override ($)<input id="override" type="number" min="0" step=".01" placeholder="From products"></label><label class="wide">Tile price display<select id="mode"><option value="after">After discount (with original crossed out)</option><option value="before">Original prices only</option><option value="none">No individual prices</option></select></label></div><p class="money" id="totals"></p></details>
+<details class="group" open><summary>Promotion <span class="value" id="promoSummary"></span></summary><div class="grid"><label>Store<input type="text" id="store" value="AMAZON"></label><label>Buy quantity<input id="buy" type="number" value="5" min="1" max="20"></label><label>Discount %<input id="percent" type="number" value="25" min="0" max="100" step=".01"></label><label>Cart subtotal override ($)<input id="override" type="number" min="0" step=".01" placeholder="From products"></label><label class="wide">Tile price display<select id="mode"><option value="after">After promotion + extra savings (cross out original)</option><option value="before">Original prices only</option><option value="none">No individual prices</option></select></label><label class="wide">Extra percentage discounts calculated from<select id="stackBase"><option value="original">Original item price</option><option value="after">Item price after promotion</option></select></label></div><p class="money" id="totals"></p></details>
 <div id="tiles"></div>
 <details class="group"><summary>Optional frame settings</summary><div class="grid"><label class="wide">Footer text<input type="text" id="footer" value="PANTRYPEEPS.ORG"></label><label class="wide">Small caption<input type="text" id="caption" value="EXAMPLE COMBINATION · CHECK AVAILABILITY"></label></div></details>
 </section>
@@ -18,24 +18,54 @@
 <script>
 (()=>{
 const el=id=>document.getElementById(id), canvas=el('frame'),ctx=canvas.getContext('2d'),C={ink:'#0b192c',cyan:'#00bfe8',yellow:'#fde02f',white:'#fff'};
-const blank=()=>({name:'',size:'',price:'',qty:1,src:'',img:null,active:true});
+const blank=()=>({name:"",size:"",price:"",qty:1,src:"",img:null,active:true,ss:"",coupon:"",couponType:"percent",couponScope:"once"});
 let items=Array.from({length:5},blank), original=null, workerPromise=null, reading=0, cropIndex=-1, cropBox=null, cropStart=null;
 const status=(id,t)=>el(id).textContent=t;
 function image(src){return new Promise((resolve,reject)=>{let i=new Image();i.onload=()=>resolve(i);i.onerror=reject;i.src=src;});}
 function fileImage(file){return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>image(r.result).then(resolve,reject);r.onerror=reject;r.readAsDataURL(file);});}
 function cents(n){return '$'+Number(n).toFixed(2)} function number(v){return Number.isFinite(+v)&&+v>=0?+v:0}
-function math(){const active=items.filter(i=>i.active),count=active.reduce((n,i)=>n+Math.max(1,Math.floor(number(i.qty))),0),need=Math.max(1,Math.floor(number(el('buy').value))),pct=Math.min(100,number(el('percent').value)),complete=active.length>0&&active.every(i=>i.price!==''&&Number.isFinite(+i.price)&&+i.price>=0),subtotal=el('override').value!==''?number(el('override').value):active.reduce((n,i)=>n+number(i.price)*Math.max(1,Math.floor(number(i.qty))),0),ready=(complete||el('override').value!=='')&&count===need;return {count,need,pct,subtotal,ready,complete,after:Math.round(subtotal*(100-pct))/100};}
+function roundMoney(v){return Math.round((v+Number.EPSILON)*100)/100}
+function stackInfo(i,pct,eligible,baseMode){
+ const qty=Math.max(1,Math.floor(number(i.qty))),price=number(i.price),base=price*qty,promotion=eligible?base*pct/100:0,remaining=Math.max(0,base-promotion);
+ const basis=baseMode==="after"?remaining:base,ss=Math.min(100,number(i.ss)),coupon=number(i.coupon),units=i.couponScope==="each"?qty:1;
+ const ssSaving=eligible?basis*ss/100:0,couponSaving=eligible?(i.couponType==="dollar"?coupon*units:(basis/qty)*Math.min(100,coupon)/100*units):0;
+ const extra=Math.min(remaining,ssSaving+couponSaving);
+ const tags=[];if(ss>0)tags.push(ss+"% S&S");if(coupon>0)tags.push((i.couponType==="dollar"?cents(coupon):Math.min(100,coupon)+"%")+" COUPON"+(qty>1&&i.couponScope!=="each"?" (1)":""));
+ return {qty,base,promotion,extra,after:Math.max(0,remaining-extra),tags};
+}
+function math(){
+ const active=items.filter(i=>i.active),count=active.reduce((n,i)=>n+Math.max(1,Math.floor(number(i.qty))),0),need=Math.max(1,Math.floor(number(el('buy').value))),pct=Math.min(100,number(el('percent').value));
+ const complete=active.length>0&&active.every(i=>i.price!==''&&Number.isFinite(+i.price)&&+i.price>=0);
+ const subtotal=el('override').value!==''?number(el('override').value):active.reduce((n,i)=>n+number(i.price)*Math.max(1,Math.floor(number(i.qty))),0);
+ const ready=(complete||el('override').value!=='')&&count===need,baseMode=el('stackBase').value,rows=new Map(active.map(i=>[i,stackInfo(i,pct,ready&&complete,baseMode)]));
+ const promoTotal=roundMoney(subtotal*(100-pct)/100),hasExtras=active.some(i=>number(i.ss)>0||number(i.coupon)>0);
+ const extra=ready&&complete?Math.min(promoTotal,roundMoney(active.reduce((n,i)=>n+rows.get(i).extra,0))):0;
+ return {count,need,pct,subtotal,ready,complete,hasExtras,extra,promoTotal,after:roundMoney(promoTotal-extra),rows};
+}
 function rounded(g,x,y,w,h,r,fill,stroke,line=5){g.beginPath();g.roundRect(x,y,w,h,r);g.fillStyle=fill;g.fill();if(stroke){g.lineWidth=line;g.strokeStyle=stroke;g.stroke();}}
 function fit(g,text,x,y,w,fontSize,color=C.ink,weight=900,align='center'){let size=fontSize;g.font=weight+' '+size+'px Arial Black, Arial, sans-serif';while(g.measureText(text).width>w&&size>14){g.font=weight+' '+(--size)+'px Arial Black, Arial, sans-serif'}g.fillStyle=color;g.textAlign=align;g.textBaseline='middle';g.fillText(text,x,y);return size}
 function wrap(g,text,width,size,maxLines=2){g.font='900 '+size+'px Arial Black,Arial,sans-serif';let rows=[''];for(let word of String(text).split(/\s+/)){let i=rows.length-1;if(rows[i]&&g.measureText(rows[i]+' '+word).width>width&&rows.length<maxLines)rows.push(word);else rows[i]+=(rows[i]?' ':'')+word;}return rows;}
 function contain(g,img,x,y,w,h){if(!img)return;let ratio=Math.min(w/img.naturalWidth,h/img.naturalHeight);let dw=img.naturalWidth*ratio,dh=img.naturalHeight*ratio;g.drawImage(img,x+(w-dw)/2,y+(h-dh)/2,dw,dh);}
 function drawTile(g,item,x,y,w,h,m){
-rounded(g,x,y,w,h,22,C.white,C.ink,5);
-contain(g,item.img,x+12,y+12,w-24,h-142);
-const name=(item.name||'PRODUCT').toUpperCase(),lines=wrap(g,name,w-24,38,2);
-lines.forEach((l,i)=>fit(g,l,x+w/2,y+h-123+i*34,w-22,38));
-const size=(item.size||'').toUpperCase()+(number(item.qty)>1?' · ×'+item.qty:'');fit(g,size,x+w/2,y+h-66,w-22,22);
-if(el('mode').value!=='none'){rounded(g,x+6,y+h-48,w-12,42,12,C.yellow,null);let price=item.price!==''?number(item.price):null;if(price!==null){let show=el('mode').value==='after'&&m.ready;if(show){let old=cents(price);fit(g,old,x+w*.26,y+h-28,w*.35,25);g.strokeStyle=C.ink;g.lineWidth=3;g.beginPath();g.moveTo(x+w*.12,y+h-28);g.lineTo(x+w*.40,y+h-28);g.stroke();fit(g,cents(price*(1-m.pct/100)),x+w*.70,y+h-27,w*.5,38);}else fit(g,cents(price),x+w/2,y+h-27,w-20,38);}}
+ rounded(g,x,y,w,h,22,C.white,C.ink,5);
+ const info=m.rows.get(item),hasTags=info.tags.length>0;
+ contain(g,item.img,x+12,y+12,w-24,h-(hasTags?172:142));
+ const name=(item.name||'PRODUCT').toUpperCase(),lines=wrap(g,name,w-24,38,2);
+ const nameY=y+h-(hasTags?153:123);
+ lines.forEach((l,i)=>fit(g,l,x+w/2,nameY+i*34,w-22,38));
+ const size=(item.size||'').toUpperCase()+(number(item.qty)>1?' · ×'+item.qty:'');
+ fit(g,size,x+w/2,y+h-(hasTags?89:66),w-22,22);
+ if(hasTags){rounded(g,x+7,y+h-75,w-14,24,8,'#e3f8e7',null);fit(g,info.tags.join(' + '),x+w/2,y+h-63,w-26,21,'#14572b');}
+ if(el('mode').value!=='none'){
+  rounded(g,x+6,y+h-48,w-12,42,12,C.yellow,null);let price=item.price!==''?number(item.price):null;
+  if(price!==null){
+   let show=el('mode').value==='after'&&m.ready&&m.complete;
+   if(show){let old=cents(price);fit(g,old,x+w*.26,y+h-28,w*.35,25);g.strokeStyle=C.ink;g.lineWidth=3;g.beginPath();g.moveTo(x+w*.12,y+h-28);g.lineTo(x+w*.40,y+h-28);g.stroke();
+    const avg=info.qty>1&&info.extra>0&&item.couponScope!=='each'&&number(item.coupon)>0?' AVG':'';
+    fit(g,cents(info.after/info.qty)+avg,x+w*.70,y+h-27,w*.54,38);
+   }else fit(g,cents(price),x+w/2,y+h-27,w-20,38);
+  }
+ }
 }
 function render(){
 const m=math();ctx.fillStyle=C.yellow;ctx.fillRect(0,0,1254,1254);ctx.fillStyle=C.ink;ctx.fillRect(10,10,1234,1234);ctx.fillStyle=C.cyan;ctx.fillRect(21,21,1212,1212);
@@ -45,24 +75,32 @@ let active=items.filter(i=>i.active), positions=[[34,240],[440,240],[846,240],[3
 active.slice(0,5).forEach((i,n)=>drawTile(ctx,i,...positions[n],374,426,m));
 rounded(ctx,846,690,374,426,22,C.yellow,C.ink,5);fit(ctx,'EXAMPLE CART',1033,734,340,39);
 fit(ctx,'BEFORE DISCOUNT',1033,787,340,30);fit(ctx,m.complete||el('override').value!==''?cents(m.subtotal):'—',1033,835,340,65);
-fit(ctx,m.ready?'EST. AFTER '+m.pct+'%':'ADD '+Math.max(0,m.need-m.count)+' / CHECK QTY',1033,908,344,30);
-rounded(ctx,862,944,342,112,16,C.white,C.ink,4);fit(ctx,m.ready?cents(m.after):'—',1033,1000,320,82);
-fit(ctx,m.ready?'YOU SAVE '+cents(m.subtotal-m.after):'CHECK PROMOTION TERMS',1033,1084,338,28);
+if(m.hasExtras){
+ fit(ctx,m.ready?'AFTER '+m.pct+'%: '+cents(m.promoTotal):'CHECK QUANTITY',1033,884,340,30);
+ fit(ctx,m.ready&&m.complete?'EXTRA SAVINGS: '+cents(m.extra):'ENTER ITEM PRICES',1033,920,340,28,'#14572b');
+ fit(ctx,'EST. FINAL TOTAL',1033,957,340,27);
+ rounded(ctx,862,979,342,78,16,C.white,C.ink,4);fit(ctx,m.ready&&m.complete?cents(m.after):'—',1033,1018,320,68);
+ fit(ctx,m.ready&&m.complete?'YOU SAVE '+cents(m.subtotal-m.after):'CHECK PROMOTION TERMS',1033,1084,338,28);
+}else{
+ fit(ctx,m.ready?'EST. AFTER '+m.pct+'%':'ADD '+Math.max(0,m.need-m.count)+' / CHECK QTY',1033,908,344,30);
+ rounded(ctx,862,944,342,112,16,C.white,C.ink,4);fit(ctx,m.ready?cents(m.after):'—',1033,1000,320,82);
+ fit(ctx,m.ready?'YOU SAVE '+cents(m.subtotal-m.after):'CHECK PROMOTION TERMS',1033,1084,338,28);
+}
 fit(ctx,el('footer').value.toUpperCase(),627,1158,1140,58,C.white);
 fit(ctx,el('caption').value.toUpperCase(),627,1210,1150,25,C.ink);
 status('promoSummary','Buy '+m.need+' · '+m.pct+'% off');
-el('totals').textContent=(m.complete||el('override').value!==''?'Subtotal '+cents(m.subtotal):'Enter all item prices')+(m.ready?' · Est. total '+cents(m.after)+' · Save '+cents(m.subtotal-m.after):' · '+m.count+' of '+m.need+' items; no discounted estimate until quantity and prices match.');
-items.forEach((i,n)=>{const t=el('sum'+n);if(t)t.textContent=i.active?(i.name||'Empty')+(i.price!==''?' · '+cents(number(i.price)):''):'Removed';});
+el('totals').textContent=(m.complete||el('override').value!==''?'Subtotal '+cents(m.subtotal):'Enter all item prices')+(m.ready&&(!m.hasExtras||m.complete)?' · After promotion '+cents(m.promoTotal)+(m.hasExtras?' · Extra savings '+cents(m.extra):'')+' · Est. final '+cents(m.after)+' · Save '+cents(m.subtotal-m.after):' · '+m.count+' of '+m.need+' items; enter all prices and matching quantities for savings.')+(m.hasExtras?' · Verify eligibility and final total at checkout.':'');
+items.forEach((i,n)=>{const t=el('sum'+n);if(t)t.textContent=i.active?(i.name||'Empty')+(i.price!==''?' · '+cents(number(i.price)):'')+(m.rows.get(i)?.tags.length?' · '+m.rows.get(i).tags.join(' + '):''):'Removed';});
 }
 function rebuild(){el('tiles').replaceChildren();items.forEach((i,n)=>{
-const d=document.createElement('details');d.className='group';d.innerHTML='<summary><img class="tile-thumb" alt="" id="thumb'+n+'">Item '+(n+1)+'<span class="value" id="sum'+n+'"></span></summary><div class="grid tile-edit"><label class="wide">Product name<input data-k="name" type="text"></label><label>Size / pack<input data-k="size" type="text"></label><label>Price before discount ($)<input data-k="price" type="number" min="0" step=".01"></label><label>Quantity<input data-k="qty" type="number" min="1" max="20"></label><label>Include tile<input data-k="active" type="checkbox"></label><div class="wide row"><button type="button" class="secondary" data-action="image">Replace image</button><button type="button" class="secondary" data-action="crop">Crop from screenshot</button><button type="button" class="secondary" data-action="clear">Clear item</button></div><input type="file" accept="image/*" hidden></div>';
+const d=document.createElement('details');d.className='group';d.innerHTML='<summary><img class="tile-thumb" alt="" id="thumb'+n+'">Item '+(n+1)+'<span class="value" id="sum'+n+'"></span></summary><div class="grid tile-edit"><label class="wide">Product name<input data-k="name" type="text"></label><label>Size / pack<input data-k="size" type="text"></label><label>Price before discount ($)<input data-k="price" type="number" min="0" step=".01"></label><label>Quantity<input data-k="qty" type="number" min="1" max="20"></label><label>Include tile<input data-k="active" type="checkbox"></label><div class="wide stack-options"><b>Stack extra savings</b><div class="grid"><label>Subscribe &amp; Save %<input data-k="ss" type="number" min="0" max="100" step=".01" placeholder="0"></label><label>Coupon amount<input data-k="coupon" type="number" min="0" step=".01" placeholder="0"></label><label>Coupon type<select data-k="couponType"><option value="percent">% off</option><option value="dollar">$ off</option></select></label><label>Coupon applies to<select data-k="couponScope"><option value="once">One unit</option><option value="each">Each unit</option></select></label></div></div><div class="wide row"><button type="button" class="secondary" data-action="image">Replace image</button><button type="button" class="secondary" data-action="crop">Crop from screenshot</button><button type="button" class="secondary" data-action="clear">Clear item</button></div><input type="file" accept="image/*" hidden></div>';
 el('tiles').append(d);const thumb=el('thumb'+n);if(i.src)thumb.src=i.src;else thumb.hidden=true;
-d.querySelectorAll('[data-k]').forEach(input=>{const k=input.dataset.k;if(k==='active')input.checked=i.active;else input.value=i[k];input.addEventListener('input',()=>{i[k]=k==='active'?input.checked:input.value;render();});});
+d.querySelectorAll('[data-k]').forEach(input=>{const k=input.dataset.k;if(k==='active')input.checked=i.active;else input.value=i[k]??'';input.addEventListener('input',()=>{i[k]=k==='active'?input.checked:input.value;render();});});
 const file=d.querySelector('input[type=file]');d.querySelector('[data-action=image]').onclick=()=>file.click();file.onchange=async()=>{if(file.files[0]){let img=await fileImage(file.files[0]);i.src=img.src;i.img=img;i.active=true;thumb.src=i.src;thumb.hidden=false;d.querySelector('[data-k=active]').checked=true;render();}};
 d.querySelector('[data-action=crop]').onclick=()=>openCrop(n);d.querySelector('[data-action=clear]').onclick=()=>{items[n]=blank();items[n].active=false;rebuild();};
 d.addEventListener('toggle',()=>{if(d.open)el('tiles').querySelectorAll('details').forEach(o=>{if(o!==d)o.open=false;});});
 });render();}
-async function loadExample(){reading++;original=null;items=await Promise.all(JSON.parse(el('sample').textContent).map(async i=>({...i,img:await image(i.src),active:true})));el('buy').value=5;el('percent').value=25;el('override').value='';el('store').value='AMAZON';el('link').value='';el('note').value='';status('linkStatus','');status('readStatus','Example loaded from your screenshot. Add your affiliate link when ready.');rebuild();}
+async function loadExample(){reading++;original=null;items=await Promise.all(JSON.parse(el('sample').textContent).map(async i=>({...blank(),...i,img:await image(i.src),active:true})));el('buy').value=5;el('percent').value=25;el('override').value='';el('store').value='AMAZON';el('link').value='';el('note').value='';status('linkStatus','');status('readStatus','Example loaded from your screenshot. Add your affiliate link when ready.');rebuild();}
 function clear(){reading++;original=null;items=Array.from({length:5},blank);el('override').value='';el('link').value='';el('note').value='';status('linkStatus','');status('readStatus','');rebuild();}
 function cropImage(img,x,y,w,h){let c=document.createElement('canvas');c.width=Math.max(1,Math.round(w));c.height=Math.max(1,Math.round(h));c.getContext('2d').drawImage(img,x,y,w,h,0,0,c.width,c.height);return c;}
 function productBounds(c){const w=c.width,h=c.height,g=c.getContext('2d'),d=g.getImageData(0,0,w,h).data,rows=[];function fg(x,y){const k=(y*w+x)*4,a=d[k],b=d[k+1],c=d[k+2];return Math.min(a,b,c)<225||Math.max(a,b,c)-Math.min(a,b,c)>13&&Math.min(a,b,c)<244}
@@ -77,7 +115,7 @@ function openCrop(n){if(!original){status('readStatus','Add a cart screenshot to
 function point(e){let r=el('cropCanvas').getBoundingClientRect();return {x:(e.clientX-r.left)*el('cropCanvas').width/r.width,y:(e.clientY-r.top)*el('cropCanvas').height/r.height}}
 function paintCrop(){let c=el('cropCanvas'),g=c.getContext('2d');g.drawImage(original,0,0);if(cropBox){g.strokeStyle='#00bfe8';g.lineWidth=5;g.strokeRect(cropBox.x,cropBox.y,cropBox.w,cropBox.h);}}
 el('cropCanvas').onpointerdown=e=>{cropStart=point(e);e.target.setPointerCapture(e.pointerId);};el('cropCanvas').onpointermove=e=>{if(!cropStart)return;let p=point(e);cropBox={x:Math.min(p.x,cropStart.x),y:Math.min(p.y,cropStart.y),w:Math.abs(p.x-cropStart.x),h:Math.abs(p.y-cropStart.y)};paintCrop();};el('cropCanvas').onpointerup=()=>cropStart=null;el('cancelCrop').onclick=()=>el('cropDialog').close();el('useCrop').onclick=async()=>{if(!cropBox||cropBox.w<5||cropBox.h<5)return;let src=cropImage(original,cropBox.x,cropBox.y,cropBox.w,cropBox.h).toDataURL('image/png');items[cropIndex].src=src;items[cropIndex].img=await image(src);items[cropIndex].active=true;el('cropDialog').close();rebuild();};
-el('example').onclick=loadExample;el('reset').onclick=clear;for(const id of ['store','buy','percent','override','mode','footer','caption'])el(id).addEventListener('input',render);el('link').oninput=()=>status('linkStatus',el('link').value.trim()?'✓ Link entered':'');
+el('example').onclick=loadExample;el('reset').onclick=clear;for(const id of ['store','buy','percent','override','mode','stackBase','footer','caption'])el(id).addEventListener('input',render);el('link').oninput=()=>status('linkStatus',el('link').value.trim()?'✓ Link entered':'');
 el('download').onclick=()=>{canvas.toBlob(blob=>{const a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download='PantryPeeps-Buy-5-Deal.png';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);},'image/png');};
 function copySheet(){let c=document.createElement('canvas');c.width=2250;c.height=1400;let g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.fillStyle=C.ink;g.textBaseline='top';g.font='bold 32px Arial';g.fillText('MAKE IT — add this promotion to PantryPeeps',28,18);g.font='bold 25px Arial';g.fillText('Facebook frame',28,67);g.drawImage(canvas,28,103);let x=1310;g.fillText('Product-only images',x,67);let active=items.filter(i=>i.active);active.forEach((i,n)=>{let col=n%3,row=Math.floor(n/3),xx=x+col*300,yy=108+row*310;contain(g,i.img,xx,yy,280,235);fit(g,i.name,xx+140,yy+255,280,21);fit(g,i.size,xx+140,yy+280,280,17);});g.textAlign='left';g.textBaseline='top';g.font='bold 28px Arial';g.fillText('Affiliate link (website only)',x,755);g.font='28px monospace';let y=797;let link=el('link').value.trim(),line='';for(const ch of link){if(g.measureText(line+ch).width>880){g.fillText(line,x,y);y+=36;line='';}line+=ch;}g.fillText(line,x,y);y+=60;g.font='bold 28px Arial';g.fillText('Deal description',x,y);y+=40;g.font='28px Arial';line='';for(const word of el('note').value.trim().split(/\s+/)){if(line&&g.measureText(line+' '+word).width>880){g.fillText(line,x,y);y+=36;line='';}line+=(line?' ':'')+word;}g.fillText(line,x,y);return new Promise((resolve,reject)=>c.toBlob(b=>b?resolve(b):reject(Error('PNG failed')),'image/png'));}
 el('copy').onclick=async()=>{let link=el('link').value.trim();try{let u=new URL(link);if(!/^https?:$/.test(u.protocol))throw Error();}catch{status('exportStatus','Paste your promotion affiliate link first.');el('link').focus();return;}try{await navigator.clipboard.write([new ClipboardItem({'image/png':copySheet()})]);status('exportStatus','Copied! Paste the single image into ChatGPT.');}catch{let b=await copySheet(),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download='PantryPeeps-Promotion-ChatGPT.png';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);status('exportStatus','Clipboard unavailable: attach the downloaded combined image.');}};
