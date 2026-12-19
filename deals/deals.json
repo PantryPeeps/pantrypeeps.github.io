@@ -2,6 +2,29 @@
   {
     "week": "2026-12-14",
     "retailer": "Amazon",
+    "category": "Pantry Food",
+    "affiliate": true,
+    "deal_type": "subscribe-save",
+    "deal_badge": "SUBSCRIBE & SAVE",
+    "deal_info": "Check Amazon for current pricing and Subscribe & Save eligibility.",
+    "title": "Betty Crocker Fudge Brownie Mix – 8 Pack",
+    "size": "8 count · 10.25 oz each",
+    "note": "Great winter pantry item. Lots of hacks available to make them with zero fridge (egg). Soda trick, banana, applesauce, mayo...",
+    "image": "assets/betty-crocker-fudge-brownie-mix-8-pack.webp",
+    "slug": "betty-crocker-fudge-brownie-mix-8-pack",
+    "search_terms": [
+      "Betty Crocker",
+      "brownie mix",
+      "fudge",
+      "baking",
+      "8 pack",
+      "pantry"
+    ],
+    "url": "https://link.amazon/B0dBpNP1S"
+  },
+  {
+    "week": "2026-12-14",
+    "retailer": "Amazon",
     "category": "Household",
     "affiliate": true,
     "deal_type": "subscribe-save",
