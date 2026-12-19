@@ -359,3 +359,17 @@
 .promotion-card .card-action { justify-content:center; }
 .promotion-card .deal-callout { text-align:center; }
 @media(max-width:560px) { .promo-tiles {grid-template-columns:repeat(6,minmax(0,1fr));} .promo-tile {grid-column:span 2;} .promo-tile:nth-child(4){grid-column:2 / span 2;} .promo-tile:nth-child(5){grid-column:4 / span 2;} }
+
+/* Independent first-order promotion examples, isolated from older promotion cards. */
+.promotion-examples .promotion-visual{padding:14px;gap:10px}
+.promotion-examples .promo-example-label{font-size:clamp(1.06rem,2.5vw,1.45rem);font-weight:900;line-height:1.15}
+.promotion-examples .promo-tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.promotion-examples .promo-tile{grid-column:auto!important;display:flex;align-items:center;gap:5px;padding:8px;justify-content:flex-start}
+.promotion-examples .promo-example-image{width:100%;height:clamp(90px,14vw,140px);max-height:140px;object-fit:contain}
+.promotion-examples .promo-tile-label{font-size:clamp(.9rem,1.6vw,1.14rem);line-height:1.2;margin-top:4px}
+.promotion-examples .promo-tile-size{color:var(--muted);font-size:.84rem;text-align:center;line-height:1.2}
+.promotion-examples .card-content .size:empty{display:none}
+.promotion-examples .card-content h4{font-size:clamp(1.2rem,2.4vw,1.55rem)}
+.promotion-examples .promotion-terms{font-size:.85rem;color:var(--muted);margin:0 0 7px}
+.promotion-examples .retailer-link{background:#fde02f;color:#0b192c;border:2px solid #0b192c;border-radius:8px;padding:10px 15px}
+@media(max-width:560px){.promotion-examples .promo-tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.promotion-examples .promo-tile{padding:6px}.promotion-examples .promo-example-image{height:100px}.promotion-examples .promo-tile-size{font-size:.75rem}}

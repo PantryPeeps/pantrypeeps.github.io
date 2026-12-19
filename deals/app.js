@@ -33,7 +33,23 @@ function dealCard(deal) {
   const card = element("article", "card");
   card.id = deal.slug;
   if (deal.layout === "promotion") card.classList.add("promotion-card");
-  if (deal.layout === "promotion") {
+  if (deal.layout === "promotion" && Array.isArray(deal.promotion_items) && deal.promotion_items.length) {
+    card.classList.add("promotion-examples");
+    const product = element("div", "product promotion-visual");
+    product.append(element("div", "promo-heading", deal.promotion_heading), element("div", "promo-example-label", deal.promotion_subheading));
+    const tiles = element("div", "promo-tiles");
+    for (const item of deal.promotion_items) {
+      const tile = element("div", "promo-tile");
+      const img = element("img", "promo-example-image");
+      img.src = item.image;
+      img.alt = item.name;
+      img.loading = "lazy";
+      tile.append(img, element("div", "promo-tile-label", item.name), element("div", "promo-tile-size", item.size));
+      tiles.append(tile);
+    }
+    product.append(tiles);
+    card.append(product);
+  } else if (deal.layout === "promotion") {
     const product = element("div", "product promotion-visual");
     const title = element("div", "promo-heading", "BUILD YOUR OWN BARGAIN");
     product.append(title, element("div", "promo-example-label", "EXAMPLE SELECTIONS"));
@@ -90,16 +106,20 @@ function dealCard(deal) {
     element("p", "size", deal.size),
     element("p", "note", deal.note)
   );
+  if (card.classList.contains("promotion-examples")) {
+    body.append(element("p", "promotion-terms", deal.deal_info));
+  } else {
   const callout = element("div", "deal-callout deal-callout-" + (deal.deal_type || "info"));
   callout.append(
     element("strong", "deal-callout-title", deal.deal_badge || "Deal information"),
     element("span", "", deal.deal_info || ("Check " + deal.retailer + " for current pricing and offer availability."))
   );
   body.append(callout);
+  }
   if (deal.layout !== "promotion") body.append(element("p", "pricing-label", pricingLabel));
   const action = element("div", "card-action");
   if (deal.url) {
-    const link = element("a", "retailer-link", deal.layout === "promotion" ? "Shop Eligible Items on " + deal.retailer : "Check Today’s Price on " + deal.retailer);
+    const link = element("a", "retailer-link", card.classList.contains("promotion-examples") ? "Explore Eligible Deals on " + deal.retailer : deal.layout === "promotion" ? "Shop Eligible Items on " + deal.retailer : "Check Today’s Price on " + deal.retailer);
     link.href = deal.url;
     link.target = "_blank";
     link.rel = "nofollow sponsored noopener";

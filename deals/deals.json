@@ -2,6 +2,69 @@
   {
     "week": "2026-12-14",
     "retailer": "Amazon",
+    "category": "Pantry Food",
+    "affiliate": true,
+    "layout": "promotion",
+    "deal_type": "promotion",
+    "deal_badge": "FIRST SUBSCRIBE & SAVE",
+    "promotion_heading": "EXTRA SAVINGS ON YOUR FIRST SUBSCRIBE & SAVE ORDER",
+    "promotion_subheading": "OVER 1,000 QUALIFYING ITEMS",
+    "promotion_items": [
+      {
+        "name": "Nabisco Team Favorites",
+        "size": "30 snack packs",
+        "image": "assets/amazon-first-subscribe-save-promotion-nabisco-team-favorites.webp"
+      },
+      {
+        "name": "Ritz Bits Peanut Butter & Cheese",
+        "size": "20 pack",
+        "image": "assets/amazon-first-subscribe-save-promotion-ritz-bits.webp"
+      },
+      {
+        "name": "Nabisco Cookies & Crackers",
+        "size": "50 pack",
+        "image": "assets/amazon-first-subscribe-save-promotion-nabisco-cookies-crackers.webp"
+      },
+      {
+        "name": "Ritz Original Family Size",
+        "size": "3 boxes · 17.8 oz each",
+        "image": "assets/amazon-first-subscribe-save-promotion-ritz-original.webp"
+      },
+      {
+        "name": "Nutter Butter Sandwich Cookies",
+        "size": "10 pack · 3.5 oz each",
+        "image": "assets/amazon-first-subscribe-save-promotion-nutter-butter.webp"
+      },
+      {
+        "name": "Halls Honey Lemon Cough Drops",
+        "size": "20 pack",
+        "image": "assets/amazon-first-subscribe-save-promotion-halls-honey-lemon.webp"
+      }
+    ],
+    "title": "Find Your Next Pantry Bargain",
+    "size": "",
+    "note": "Shop eligible items individually — no bundle purchase required.",
+    "deal_info": "First-order coupon eligibility and offers may vary by account. Check Amazon for terms.",
+    "slug": "amazon-first-subscribe-save-promotion",
+    "search_terms": [
+      "Amazon",
+      "Subscribe & Save",
+      "first order",
+      "coupon",
+      "Nabisco",
+      "Ritz Bits",
+      "crackers",
+      "snack packs",
+      "Nutter Butter",
+      "Halls",
+      "cough drops",
+      "pantry"
+    ],
+    "url": "https://link.amazon/B0a7p3W17"
+  },
+  {
+    "week": "2026-12-14",
+    "retailer": "Amazon",
     "category": "Household",
     "affiliate": true,
     "deal_type": "discount",
