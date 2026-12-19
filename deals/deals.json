@@ -2,6 +2,31 @@
   {
     "week": "2026-12-14",
     "retailer": "Amazon",
+    "category": "Household",
+    "affiliate": true,
+    "deal_type": "discount",
+    "deal_badge": "LIMITED TIME DEAL",
+    "deal_info": "Check Amazon for current pricing and limited-time deal availability.",
+    "title": "Play-Doh – 42 Pack",
+    "size": "42 count · Assorted colors",
+    "note": "Great holiday stocking stuffer, good item for a giving tree, or split into individual pantry offerings.",
+    "image": "assets/play-doh-42-pack.webp",
+    "slug": "play-doh-42-pack",
+    "search_terms": [
+      "Play-Doh",
+      "play doh",
+      "modeling compound",
+      "toys",
+      "42 pack",
+      "stocking stuffer",
+      "giving tree",
+      "holiday"
+    ],
+    "url": "https://link.amazon/B0hywwuim"
+  },
+  {
+    "week": "2026-12-14",
+    "retailer": "Amazon",
     "category": "Pantry Food",
     "affiliate": true,
     "deal_type": "subscribe-save",
