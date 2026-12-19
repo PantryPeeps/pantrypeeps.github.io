@@ -1,0 +1,173 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PantryPeeps First Subscribe & Save Frame</title><style>
+:root{--ink:#0b192c;--cyan:#00bfe8;--yellow:#fde02f}*{box-sizing:border-box}body{margin:0;color:var(--ink);font:15px Arial,sans-serif;background:#eef2f5}header{background:var(--ink);color:white;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}h1{margin:0;font-size:20px}header a{color:white;font-size:13px}main{display:grid;grid-template-columns:minmax(330px,1fr) minmax(0,1fr);gap:12px;max-width:1500px;margin:auto;padding:12px;align-items:start}.panel{background:white;border:1px solid #d4dfe5;border-radius:10px;padding:12px;min-width:0}.controls{display:grid;gap:10px}.group{border:1px solid #d9e2e7;border-radius:8px;padding:10px}.group h2{font-size:15px;margin:0 0 7px}button{border:0;border-radius:7px;padding:9px 12px;background:var(--ink);color:white;font-weight:bold;cursor:pointer}button.primary{background:var(--yellow);color:var(--ink)}button.secondary{background:#e6eef2;color:var(--ink)}button:disabled{opacity:.5;cursor:not-allowed}.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.row button{flex:1 1 auto}input[type=text],input[type=url],input[type=number],textarea,select{display:block;width:100%;min-width:0;margin:4px 0 0;border:1px solid #b9c4cc;border-radius:6px;padding:7px;font:14px Arial;background:white;color:var(--ink)}label{display:block;font-size:12px;font-weight:bold;color:#385164}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.grid .wide{grid-column:1/-1}summary{cursor:pointer;font-size:14px;font-weight:bold;padding:9px;background:#f0f5f7;border-radius:6px;display:flex;gap:8px;align-items:center;list-style:none}summary:before{content:"▸"}details[open]>summary:before{content:"▾"}summary .value{flex:1;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;font-weight:normal}details[open] .grid{margin-top:8px}details:not([open]).group{padding:0}.preview{position:sticky;top:8px;display:grid;justify-items:center;gap:10px}.preview canvas{width:min(100%,65vh,700px);height:auto;display:block;border:1px solid #adb8c1}.finish{width:100%;display:grid;gap:8px}.status{font-size:12px;color:#315366;margin:6px 0 0;white-space:pre-wrap}.status:empty{display:none}.tile-thumb{width:40px;height:40px;object-fit:contain;background:white;border-radius:4px}.tile-edit img{width:84px;height:84px;object-fit:contain;border:1px solid #e1e6ea}.money{background:#fff7cc;border:1px solid #e0ce5f;border-radius:7px;padding:8px;font-size:13px;line-height:1.45}.hint{font-size:12px;color:#516675}.warning{color:#9a3500;font-weight:bold}#cropDialog{border:1px solid #80929f;border-radius:10px;max-width:94vw;max-height:94vh;padding:12px}#cropDialog::backdrop{background:#092034aa}#cropCanvas{display:block;max-width:85vw;max-height:66vh;touch-action:none;cursor:crosshair}#cropDialog .row{margin-top:8px}@media(max-width:850px){main{grid-template-columns:1fr;padding:8px}.preview{position:static;grid-row:1}.preview canvas{width:min(100%,55vh)}header{flex-wrap:wrap}button{min-height:40px}input[type=text],input[type=url],input[type=number],textarea,select{font-size:16px}}[hidden]{display:none!important}
+.stack-options{padding:9px;background:#f1faf2;border:1px solid #b8dcbf;border-radius:8px}.stack-options>b{display:block;color:#14572b;font-size:13px}.stack-options .grid{margin-top:6px!important}.stack-options input,.stack-options select{background:white}
+main{grid-template-columns:minmax(440px,1fr) minmax(450px,1.05fr);max-width:1550px}.preview canvas{width: min(100%,76vh,780px)}.group{margin-bottom:5px}.tile-edit{grid-template-columns:repeat(3,minmax(0,1fr))}.tile-edit .wide{grid-column:1/-1}.tile-edit .two{grid-column:span 2}.row button{white-space:normal}.hint{margin:6px 0}.small{font-size:12px}.toolbar{display:flex;gap:8px;flex-wrap:wrap}header nav{display:flex;gap:14px;flex-wrap:wrap} @media(max-width:930px){main{grid-template-columns:1fr}.preview{position:static;grid-row:1}.preview canvas{width:min(100%,65vh)}.tile-edit{grid-template-columns:repeat(2,minmax(0,1fr))}.tile-edit .two{grid-column:1/-1}}</style></head><body>
+<header><h1>PantryPeeps · First Subscribe &amp; Save</h1><nav><a href="../deal-frame-mobile/">Individual deal frame</a><a href="../deal-frame-promo/">Buy 5 promotion</a></nav></header>
+<main><section class="panel controls">
+<div class="group"><div class="grid"><label>First-order discount %<input id="percent" type="number" min="0" max="100" step=".01" value="35"></label><label>Number of products<select id="count"><option value="5">5</option><option value="6">6</option></select></label></div><p class="hint">Each item is a separate offer. Enter the price before the first-order discount; never enter a price that already includes it.</p><div class="row"><button id="reset" class="secondary">New frame</button><button id="example" class="secondary">Load example</button></div></div>
+<div id="tiles"></div><details class="group"><summary>Frame text</summary><div class="grid"><label class="wide">Footer<input id="footer" type="text" value="PANTRYPEEPS.ORG"></label><label class="wide">Fine print<input id="caption" type="text" value="SEPARATE OFFERS · ESTIMATED PRICES · ELIGIBILITY VARIES"></label></div></details></section>
+<section class="panel preview"><canvas id="frame" width="1254" height="1254" aria-label="Separate first Subscribe and Save deals"></canvas><div class="finish"><div class="row"><button class="primary" id="copy">Copy deals for ChatGPT</button><button id="download">Download Facebook frame</button></div><p class="status" id="exportStatus" aria-live="polite"></p></div></section></main>
+<dialog id="cropDialog"><b>Drag around the product image</b><canvas id="cropCanvas"></canvas><div class="row"><button id="useCrop" class="primary">Use crop</button><button id="cancelCrop" class="secondary">Cancel</button></div></dialog>
+<script>(()=>{'use strict';
+const el=id=>document.getElementById(id),canvas=el('frame'),ctx=canvas.getContext('2d'),C={ink:'#000',cyan:'#00bfe8',yellow:'#fde02f',white:'#fff'};
+const blank=()=>({name:'',size:'',price:'',extra:'',coupon:'',couponType:'percent',final:'',url:'',note:'',src:'',img:null,original:null});
+let items=Array.from({length:6},blank),selected=0,cropIndex=0,cropStart=null,cropBox=null,workerPromise=null,ocrQueue=Promise.resolve();
+const active=()=>items.slice(0,+el('count').value);
+const num=v=>Number.isFinite(+v)?Math.max(0,+v):0,pct=v=>Math.min(100,num(v)),money=v=>'$'+Number(v).toFixed(2);
+function estimate(i){if(i.final!==''&&Number.isFinite(+i.final)&&+i.final>=0)return +i.final;if(i.price===''||!Number.isFinite(+i.price)||+i.price<0)return null;let base=num(i.price),discount=pct(el('percent').value)+pct(i.extra)+(i.couponType==='percent'?pct(i.coupon):0);return Math.round(Math.max(0,base*(1-discount/100)-(i.couponType==='dollar'?num(i.coupon):0))*100)/100;}
+function image(src){return new Promise((resolve,reject)=>{let i=new Image();i.onload=()=>resolve(i);i.onerror=reject;i.src=src;});}
+function localImage(file){return new Promise((resolve,reject)=>{let r=new FileReader();r.onload=()=>image(r.result).then(resolve,reject);r.onerror=reject;r.readAsDataURL(file);});}
+function cropImage(img,x,y,w,h){let c=document.createElement('canvas');c.width=Math.max(1,Math.round(w));c.height=Math.max(1,Math.round(h));c.getContext('2d').drawImage(img,x,y,w,h,0,0,c.width,c.height);return c;}
+function rounded(g,x,y,w,h,r,fill,stroke,line=5){g.beginPath();g.roundRect(x,y,w,h,r);g.fillStyle=fill;g.fill();if(stroke){g.lineWidth=line;g.strokeStyle=stroke;g.stroke();}}
+function fit(g,text,x,y,w,fontSize,color=C.ink,weight=900,align='center'){let size=fontSize;g.font=weight+' '+size+'px Arial Black, Arial, sans-serif';while(g.measureText(text).width>w&&size>14){g.font=weight+' '+(--size)+'px Arial Black, Arial, sans-serif'}g.fillStyle=color;g.textAlign=align;g.textBaseline='middle';g.fillText(text,x,y);return size}
+function wrap(g,text,width,size,maxLines=2){g.font='900 '+size+'px Arial Black,Arial,sans-serif';let rows=[''];for(let word of String(text).split(/\s+/)){let i=rows.length-1;if(rows[i]&&g.measureText(rows[i]+' '+word).width>width&&rows.length<maxLines)rows.push(word);else rows[i]+=(rows[i]?' ':'')+word;}return rows;}
+function contain(g,img,x,y,w,h){if(!img)return;let ratio=Math.min(w/img.naturalWidth,h/img.naturalHeight);let dw=img.naturalWidth*ratio,dh=img.naturalHeight*ratio;g.drawImage(img,x+(w-dw)/2,y+(h-dh)/2,dw,dh);}
+function parseScreenshot(lines){
+const rows=lines.map(l=>({...l,text:l.text.trim()})).filter(l=>l.text),raw=rows.map(l=>l.text),joined=raw.join("\n"),out={quantity:"EACH"};
+if(/\bwalmart\b/i.test(joined))out.retailer="WALMART";else if(/\bamazon\b|subscribe\s*(?:&|and)\s*save|\bprime\b|visit the .+ store/i.test(joined))out.retailer="AMAZON";
+const noise=/^(?:visit the|shop the|brand\s*:|search\b|sponsored\b|amazon\b|walmart\b|deliver to|delivery\b|returns\b|free shipping|free delivery|add to cart|buy now|in stock|sign in|limited time|deal of|overall pick|best seller|top rated|size\s*:|flavou?r\s*:|style\s*:|color\s*:|quantity\s*:|price\b|save\b|coupon\b|subscribe\b|one.time purchase|list price|typical price|you save|with coupon|clip coupon|customer reviews|ratings\b|bought in|sold by|ships from|see more|options\b|product details|about this item|https?:|[0-9.]+\s*(?:stars|ratings|reviews))/i;
+const candidates=rows.filter(l=>l.text.length>=5&&/[a-z]{3}/i.test(l.text)&&!noise.test(l.text)&&!/\$|¢|%\s*off|★|^\d+[:.]\d+\s*(?:am|pm)?$/i.test(l.text));
+const storeAnchor=rows.find(l=>/^visit the .+ store\b/i.test(l.text));
+const afterStore=storeAnchor?candidates.filter(l=>rows.indexOf(l)>rows.indexOf(storeAnchor)&&(!l.bbox||!storeAnchor.bbox||(Math.abs(l.bbox.x0-storeAnchor.bbox.x0)<Math.max(35,(storeAnchor.bbox.x1-storeAnchor.bbox.x0)*.4)&&l.bbox.y0>=storeAnchor.bbox.y0))):[];
+const title=afterStore[0]||candidates.find(l=>! /(?:price history|\bday low price\b|search this page|\bprime\b|\barrives\b|gift options|refund\/replacement)/i.test(l.text));if(title)out.productName=title.text.toUpperCase();
+const titleIndex=title?rows.indexOf(title):-1;
+const following=titleIndex>=0?rows.slice(titleIndex+1,titleIndex+5).filter(l=>!noise.test(l.text)&&!/\$|¢|%\s*off|★/.test(l.text)):[];
+const titleRegion=[title?.text||"",...following.map(l=>l.text)].join(" ");
+const explicitCount=/\b(?:pack|case|box|set)\s+of\s+(\d{1,4})\b|\b(\d{1,4})\s*[- ]?\s*(?:count|ct|pack|pcs|pieces|cans|bottles|cups|pouches|bars|bags|rolls|boxes|packets|units|pairs?)\b|\b(?:count|number of items|unit count)\s*:\s*(\d{1,4})\b/i;
+const count=titleRegion.match(explicitCount)||joined.match(explicitCount);
+const countValue=count&&(count[1]||count[2]||count[3]);
+const weight=titleRegion.match(/\b(\d+(?:\.\d+)?)\s*(lbs?|pounds?|oz|ounces?)\b/i);
+const detail=following.find(l=>/^\s*(?:\d+(?:\.\d+)?\s*(?:oz|ounce|lb|pound|ct|count|pack)|\(?pack of|flavou?r|size)/i.test(l.text));
+if(detail&&!countValue)out.subhead=detail.text;
+if(countValue&&Number(countValue)>0){
+ const isPairs=new RegExp("\\b"+countValue+"\\s*[- ]?pairs?\\b","i").test(titleRegion);
+ out.packInfo=countValue+(isPairs?" PAIRS":" CT");out.calcCount=countValue;
+ if(isPairs){
+ out.productName=out.productName.replace(new RegExp("^"+countValue+"\\s*[- ]?PAIRS?\\s*","i"),"").replace(/\s+(?:STRETCHY|SOFT|WARM|COMFORTABLE|FOR MEN(?: AND)? WOMEN)\s*$/i,"").trim();
+ const color=rows.find(l=>/^color\s*:/i.test(l.text))?.text.match(/^color\s*:\s*([a-z]+(?:\s+[a-z]+)?)/i)?.[1];
+ out.subhead=countValue+" PAIRS"+(color?" · "+color.toUpperCase():"");
+ }
+ if(/\bvariety\s+pack\b/i.test(titleRegion)){
+ out.subhead="VARIETY "+countValue+" PACK";
+ if(out.productName)out.productName=out.productName.replace(/\bvariety\s+pack\b/ig,"").replace(/\s{2,}/g," ").trim();
+ }else if(!out.subhead)out.subhead=countValue+" PACK";
+ }else if(weight){out.packInfo=weight[0];}
+const unit=joined.match(/(\$\s*\d+(?:\.\d{2})?|\d+(?:\.\d+)?\s*¢)\s*(?:\/|per\s+)\s*(lb|pound|oz|ounce|each|count|ct|unit|pack|pair)\b/i);
+if(unit&&!countValue){out.quantity=/lb|pound/i.test(unit[2])?"PER LB":/oz|ounce/i.test(unit[2])?"PER OZ":"EACH";if(weight&&((out.quantity==="PER LB"&&/lb|pound/i.test(weight[2]))||(out.quantity==="PER OZ"&&/oz|ounce/i.test(weight[2]))))out.calcCount=weight[1];if(!out.calcCount)out.unitPrice=unit[1].replace(/\s/g,"");}
+const amounts=[];
+const money=/\$\s*(\d{1,5}(?:,\d{3})*\.\d{2}|[Qq]\d{2}|\d{1,5}\s+\d{2}|\d{3,7})(?![\d.])/g;
+const finalLabel=/(?:with\s+discounts?|price\s+(?:with|after)\s+(?:(?:all|the|your|applied)\s+)?(?:discounts?|coupons?|savings?)|(?:discounted|final|effective|deal|your)\s+price|after\s+(?:discounts?|coupons?|savings?)|price\s+at\s+checkout|total\s+after\s+(?:discounts?|coupons?)|you\s+pay|now\s+only|now)\b/i;
+for(let i=0;i<rows.length;i++){const l=rows[i],t=l.text,prev=rows[i-1]?.text||"",next=rows[i+1]?.text||"";
+for(const m of t.matchAll(money)){const before=t.slice(0,m.index),after=t.slice(m.index+m[0].length);
+if(/^\s*(?:\/|per\s+)\s*(?:lb|oz|ounce|pound|each|count|ct|unit|pack|pair)/i.test(after))continue;
+// A negative amount is savings, never a payable price (including Subscribe & Save).
+ if(/[-−–—]\s*$/.test(before))continue;
+ if(/(?:coupon\s+savings?|subscribe\s*(?:&|and)\s*save|discount\s+applied|you\s+save)\s*:?\s*$/i.test(before)&&!finalLabel.test(before))continue;
+ const explicitFinal=finalLabel.test(before)||(/^\s*$/.test(before)&&finalLabel.test(prev)&&!/\$/.test(prev))||(/^\s*$/.test(after)&&/^\s*(?:with|after)\s+(?:discounts?|coupons?|savings?)\b/i.test(next))||/^\s*(?:with|after)\s+(?:discounts?|coupons?|savings?)\b/i.test(after);
+if(!explicitFinal&&(/(?:save|savings?|discount|coupon|off|list price|typical price|regular price|was|shipping|delivery|tax|minimum|credit|reward)\s*(?:of|up to|:|-)?\s*$/i.test(before)||/^\s*(?:off\b|coupon\b|savings?\b|discount\b)/i.test(after)))continue;
+if(!explicitFinal&&/^(?:save\b|you save|coupon\b|clip\b|list price|typical price|regular price|was\b|shipping\b|delivery\b)/i.test(t))continue;
+const nearbyUnit=after.match(/\(?\s*\$\s*(\d+\.\d{2})\s*(?:\/|per\s+)\s*(?:pack|pair|each|count|ct|unit)\b/i);
+const token=m[1].replace(/[ ,]/g,"");const compact=!token.includes(".");
+let val=Number(token.replace(/Q/i,"9"));if(compact)val/=100;
+if(!Number.isFinite(val)||val<=0)continue;
+// Split-dollar OCR such as $Q99 is accepted only when arithmetic corroborates it.
+if(/q/i.test(token)&&!(nearbyUnit&&countValue&&Math.abs(val/Number(countValue)-Number(nearbyUnit[1]))<=.00501))continue;
+let score=explicitFinal?1000:0;
+if(nearbyUnit){score+=85;if(countValue&&Math.abs(val/Number(countValue)-Number(nearbyUnit[1]))<=.00501)score+=60;else if(countValue)score-=100;}
+if(compact&&!nearbyUnit&&!explicitFinal)score-=10;
+if(title?.bbox&&l.bbox){const delta=l.bbox.y0-title.bbox.y0;if(delta>=0&&delta<600&&Math.abs(l.bbox.x0-title.bbox.x0)<220)score+=Math.max(0,22-delta/40);}
+if(/^\s*$/.test(before))score+=30;
+if(l.bbox)score+=Math.min(45,(l.bbox.y1-l.bbox.y0)*.6);
+if(!explicitFinal&&/^(?:coupon|save|you save|list price|typical price|was|discount)\s*:?\s*$/i.test(prev))score-=100;
+amounts.push({val,score,explicitFinal});}}
+for(const a of amounts){a.score+=Math.min(36,12*(amounts.filter(b=>b.val===a.val).length-1));}
+amounts.sort((x,y)=>y.score-x.score);if(amounts.length&&amounts[0].score>=0){const top=amounts[0],runner=amounts.find(x=>x.val!==top.val);if(!runner||top.score-runner.score>=8||top.explicitFinal&&!runner.explicitFinal)out.price="$"+top.val.toFixed(2);}
+const hasCoupon=/\bcoupon\b/i.test(joined),hasSS=/subscribe\s*(?:&|and)\s*save/i.test(joined);if(hasCoupon&&hasSS)out.promo="COUPON + SUBSCRIBE & SAVE";else if(hasCoupon)out.promo="COUPON";else if(hasSS)out.promo="SUBSCRIBE & SAVE";else if(/limited.time deal/i.test(joined))out.promo="LIMITED TIME DEAL";else if(/90.day low price/i.test(joined))out.promo="90-DAY LOW PRICE";
+return out;}
+function leftProductRegion(pixels,w,h,cut) {
+ const limit=Math.max(1,Math.min(w,Math.floor(cut*w))),dens=new Float32Array(h);
+ const visible=(x,y)=>{const i=(y*w+x)*4,r=pixels[i],g=pixels[i+1],b=pixels[i+2];return pixels[i+3]>100&&(Math.min(r,g,b)<170||(Math.max(r,g,b)-Math.min(r,g,b)>35&&Math.min(r,g,b)<229));};
+ for(let y=0;y<h;y++){let n=0;for(let x=0;x<limit;x++)if(visible(x,y))n++;dens[y]=n/limit;}
+ const bands=[];let start=-1,last=-1;
+ for(let y=0;y<h;y++){if(dens[y]>.045){if(start<0)start=y;last=y;}else if(start>=0&&y-last>Math.max(8,h*.045)){bands.push([start,last]);start=-1;}}
+ if(start>=0)bands.push([start,last]);
+ const ranked=bands.map(([a,b])=>{let mass=0;for(let y=a;y<=b;y++)mass+=dens[y];return {a,b,mass};}).filter(z=>z.b-z.a>h*.075&&z.mass>h*.02&&z.a<h*.62).sort((a,b)=>b.mass-a.mass);
+ if(!ranked.length)return null;
+ const {a,b}=ranked[0];let x0=limit,x1=0;
+ for(let y=a;y<=b;y++)for(let x=0;x<limit;x++)if(visible(x,y)){x0=Math.min(x0,x);x1=Math.max(x1,x);}
+ if(x1-x0<limit*.2)return null;
+ const pad=Math.max(3,Math.round(limit*.02)),yp=Math.max(3,Math.round((b-a)*.018));
+ return {x:Math.max(0,x0-pad),y:Math.max(0,a-yp),right:Math.min(limit,x1+pad+1),bottom:Math.min(h,b+yp+1)};
+}
+function guessCrop(img,lines){
+const W=img.naturalWidth,H=img.naturalHeight,scale=Math.min(1,420/Math.max(W,H)),w=Math.round(W*scale),h=Math.round(H*scale),c=document.createElement("canvas");c.width=w;c.height=h;const ctx=c.getContext("2d",{willReadFrequently:true});ctx.drawImage(img,0,0,w,h);const d=ctx.getImageData(0,0,w,h).data;
+// Desktop listings have a main product column on the left of the title or store name.
+ const titleAnchor=lines.find(l=>l.bbox&&/^visit the .+ store/i.test(l.text.trim()))||lines.find(l=>l.bbox&&l.text.trim().length>25&&/[a-z]{4}/i.test(l.text)&&!/^\s*(?:deliver|search|visit|shop|price|free|buy|save|add|amazon|walmart)/i.test(l.text)&&!/[\$¢]/.test(l.text));
+ const cut=titleAnchor?.bbox?.x0/W;
+ if(cut>.24&&cut<.73){const region=leftProductRegion(d,w,h,cut-.022);if(region){const x=Math.floor(region.x/scale),y=Math.floor(region.y/scale);return {x,y,w:Math.min(W,Math.ceil(region.right/scale))-x,h:Math.min(H,Math.ceil(region.bottom/scale))-y};}}
+ const rows=new Float32Array(h),mask=new Uint8Array(h);for(const l of lines){const b=l.bbox;if(!b||!l.text.trim())continue;const y0=Math.max(0,Math.floor(b.y0*scale)-2),y1=Math.min(h,Math.ceil(b.y1*scale)+2);if((b.x1-b.x0)/W>.24)for(let y=y0;y<y1;y++)mask[y]=1;}
+for(let y=1;y<h-1;y++){let n=0;for(let x=Math.floor(w*.05);x<w*.95;x++){const i=(y*w+x)*4,r=d[i],g=d[i+1],b=d[i+2];if(d[i+3]>100&&Math.max(r,g,b)-Math.min(r,g,b)>24&&Math.min(r,g,b)<230)n++;}rows[y]=n/w;}
+const bands=[];let start=-1,last=-1;for(let y=Math.floor(h*.06);y<h*.94;y++){if(rows[y]>.055){if(start<0)start=y;last=y;}else if(start>=0&&y-last>Math.max(7,h*.028)){bands.push([start,last]);start=-1;}}if(start>=0)bands.push([start,last]);const ranked=bands.map(([a,b])=>{let mass=0,txt=0;for(let y=a;y<=b;y++){mass+=rows[y];txt+=mask[y];}return {a,b,score:mass*(1-.35*txt/Math.max(1,b-a+1))};}).filter(z=>z.b-z.a>h*.08).sort((a,b)=>b.score-a.score);if(!ranked.length)return null;
+const {a,b}=ranked[0];let x0=w,x1=0;for(let y=a;y<=b;y++)for(let x=Math.floor(w*.04);x<w*.96;x++){const i=(y*w+x)*4,r=d[i],g=d[i+1],bb=d[i+2];if(Math.max(r,g,bb)-Math.min(r,g,bb)>25&&Math.min(r,g,bb)<230){x0=Math.min(x0,x);x1=Math.max(x1,x);}}if(x1-x0<w*.09)return null;const pad=Math.max(8,w*.04),padY=Math.max(8,(b-a)*.12);const x=Math.max(0,Math.floor((x0-pad)/scale)),y=Math.max(0,Math.floor((a-padY)/scale)),right=Math.min(W,Math.ceil((x1+pad)/scale)),bottom=Math.min(H,Math.ceil((b+padY)/scale));if(right-x<10||bottom-y<10)return null;return {x,y,w:right-x,h:bottom-y};}
+function drawTile(i,x,y,w,h){
+ rounded(ctx,x,y,w,h,22,C.white,C.ink,5);
+ const imageH=235;contain(ctx,i.img,x+12,y+8,w-24,imageH);
+ if(!i.img)fit(ctx,'ADD PRODUCT IMAGE',x+w/2,y+imageH/2,w-30,25,'#6e7c83');
+ ctx.strokeStyle='#d5dce0';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x+15,y+248);ctx.lineTo(x+w-15,y+248);ctx.stroke();
+ const lines=wrap(ctx,(i.name||'PRODUCT NAME').toUpperCase(),w-24,34,2);
+ lines.forEach((l,n)=>fit(ctx,l,x+w/2,y+269+(lines.length===1?15:0)+n*31,w-24,34));
+ fit(ctx,i.size.toUpperCase(),x+w/2,y+329,w-24,24);
+ rounded(ctx,x+8,y+349,w-16,h-358,12,C.yellow,null);
+ const e=estimate(i);
+ if(i.price!==''&&e!==null&&num(i.price)>e){
+  const old=money(num(i.price));fit(ctx,'WAS '+old,x+w/2,y+365,w-24,23);
+  ctx.strokeStyle=C.ink;ctx.lineWidth=2;const tw=ctx.measureText('WAS '+old).width;ctx.beginPath();ctx.moveTo(x+w/2-tw/2,y+365);ctx.lineTo(x+w/2+tw/2,y+365);ctx.stroke();
+ }
+ fit(ctx,e===null?'—':money(e),x+w/2,y+403,w-28,58);
+ fit(ctx,'EST. PRICE',x+w/2,y+438,w-22,20);
+}
+function render(){
+ ctx.fillStyle=C.yellow;ctx.fillRect(0,0,1254,1254);ctx.fillStyle=C.ink;ctx.fillRect(10,10,1234,1234);ctx.fillStyle=C.cyan;ctx.fillRect(21,21,1212,1212);
+ rounded(ctx,295,34,664,62,31,C.white,null);fit(ctx,'AMAZON',627,66,620,55);
+ const title=pct(el('percent').value)+'% OFF';
+ ctx.font='900 108px Arial Black,Arial,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineJoin='round';ctx.lineWidth=9;ctx.strokeStyle=C.ink;ctx.strokeText(title,627,149);ctx.fillStyle=C.yellow;ctx.fillText(title,627,149);
+ fit(ctx,'FIRST SUBSCRIBE & SAVE',627,222,1150,53,C.ink);
+ const a=active(),w=378,h=459;
+ a.forEach((i,n)=>{const row=n<3?0:1, col=n<3?n:n-3,x=row===1&&a.length===5?237+col*402:36+col*402;drawTile(i,x,250+row*465,w,h)});
+ rounded(ctx,38,1183,1178,33,13,C.white,C.ink,3);fit(ctx,el('footer').value.toUpperCase(),627,1199,1100,29); 
+ // Footer shares the white strip with its concise eligibility note.
+ fit(ctx,el('caption').value.toUpperCase(),627,1225,1150,17,C.ink);
+ active().forEach((i,n)=>{let t=el('sum'+n);if(t)t.textContent=(i.name||'Empty')+(estimate(i)===null?'':' · '+money(estimate(i)))+(i.url?' · Link ✓':'');let d=el('estimate'+n);if(d)d.textContent=estimate(i)===null?'Enter price before discount or verified final price.':'Potential price: '+money(estimate(i));});
+}
+function rebuild(open=selected){
+ el('tiles').replaceChildren();active().forEach((i,n)=>{
+  let d=document.createElement('details');d.className='group';d.open=n===open;d.innerHTML='<summary><img class="tile-thumb" alt="">Item '+(n+1)+'<span class="value" id="sum'+n+'"></span></summary><div class="grid tile-edit"><div class="wide row"><button class="primary" data-action="paste">Paste screenshot</button><button class="secondary" data-action="screenshot">Add screenshot</button><button class="secondary" data-action="image">Product image</button><button class="secondary" data-action="crop">Adjust crop</button></div><p class="wide status" id="read'+n+'"></p><label class="two">Product name<input type="text" data-k="name"></label><label>Size / pack<input type="text" data-k="size"></label><label>Price before offers ($)<input type="number" min="0" step=".01" data-k="price"></label><label>First-order final price override ($)<input type="number" min="0" step=".01" data-k="final" placeholder="Optional"></label><p class="money" id="estimate'+n+'"></p><details class="wide"><summary>Extra savings (only if confirmed)</summary><div class="grid"><label>Extra S&amp;S %<input type="number" min="0" max="100" step=".01" data-k="extra"></label><label>Extra coupon<input type="number" min="0" step=".01" data-k="coupon"></label><label>Coupon type<select data-k="couponType"><option value="percent">%</option><option value="dollar">$</option></select></label><p class="hint wide">Percentages are estimated on the original price. Use the final price override if checkout calculates differently; do not count an already-included discount again.</p></div></details><label class="wide">Affiliate link (website only)<input type="url" data-k="url"></label><label class="wide">Deal description<textarea rows="2" data-k="note"></textarea></label><div class="wide row"><button class="secondary" data-action="clear">Clear item</button></div><input type="file" accept="image/*" hidden data-file="screenshot"><input type="file" accept="image/*" hidden data-file="image"></div>';
+  el('tiles').append(d);let thumb=d.querySelector('img');if(i.src)thumb.src=i.src;else thumb.hidden=true;
+  d.querySelectorAll('[data-k]').forEach(input=>{const k=input.dataset.k;input.value=i[k];input.oninput=()=>{i[k]=input.value;render();}});
+  d.querySelector('[data-action=paste]').onclick=async()=>{selected=n;try{for(const item of await navigator.clipboard.read()){let t=item.types.find(t=>t.startsWith('image/'));if(t){await accept(await item.getType(t),n,true);return;}}say(n,'Copy a screenshot first.');}catch{say(n,'Use Ctrl+V or Add screenshot.');}};
+  for(const kind of ['screenshot','image']){const f=d.querySelector('[data-file='+kind+']');d.querySelector('[data-action='+kind+']').onclick=()=>f.click();f.onchange=()=>{const file=f.files[0];f.value='';if(file)accept(file,n,kind==='screenshot');};}
+  d.querySelector('[data-action=crop]').onclick=()=>openCrop(n);
+  d.querySelector('[data-action=clear]').onclick=()=>{items[n]=blank();rebuild(n);};
+  d.addEventListener('toggle',()=>{if(d.open){selected=n;el('tiles').querySelectorAll(':scope > details').forEach(o=>{if(o!==d)o.open=false;});}});
+ });render();
+}
+function say(n,msg){let e=el('read'+n);if(e)e.textContent=msg;}
+async function ocr(){if(!workerPromise)workerPromise=(async()=>{if(!window.Tesseract){await new Promise((resolve,reject)=>{let s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/tesseract.js@6.0.1/dist/tesseract.min.js';s.onload=resolve;s.onerror=reject;document.head.append(s);});}return Tesseract.createWorker('eng',1);})().catch(e=>{workerPromise=null;throw e});return workerPromise;}
+function ocrLines(data){const b=data.blocks||[];return b.flatMap(b=>b.paragraphs||[]).flatMap(p=>p.lines||[]).map(l=>({text:l.text,bbox:l.bbox}));}
+function explicitBase(lines){for(let n=0;n<lines.length;n++){let t=lines[n].text;if(/one.time purchase|regular price|before (?:offers|discounts)/i.test(t)){let m=t.match(/\$\s*(\d+(?:[.,]\d{2}|\s+\d{2}))/);if(!m&&lines[n+1])m=lines[n+1].text.match(/^\s*\$\s*(\d+(?:[.,]\d{2}|\s+\d{2}))/);if(m)return m[1].replace(/[,\s]/,'.');}}return '';}
+async function accept(file,n,screenshot){const item=items[n];try{const img=await localImage(file);if(items[n]!==item)return;item.original=img;if(!screenshot){item.img=img;item.src=img.src;rebuild(n);return;}const rough=guessCrop(img,[]);if(rough){item.src=cropImage(img,rough.x,rough.y,rough.w,rough.h).toDataURL('image/png');item.img=await image(item.src);}else{item.src='';item.img=null;}rebuild(n);say(n,'Reading screenshot…');ocrQueue=ocrQueue.catch(()=>{}).then(async()=>{if(items[n]!==item||item.original!==img)return;try{const worker=await ocr(),r=await worker.recognize(img.src,{}, {blocks:true,text:true});if(items[n]!==item||item.original!==img)return;let lines=ocrLines(r.data);if(!lines.length)lines=r.data.text.split('\n').map(text=>({text}));const info=parseScreenshot(lines),rect=guessCrop(img,lines);if(rect){item.src=cropImage(img,rect.x,rect.y,rect.w,rect.h).toDataURL('image/png');item.img=await image(item.src);}if(!item.name&&info.productName)item.name=info.productName;if(!item.size&&(info.subhead||info.packInfo))item.size=info.subhead||info.packInfo;const base=explicitBase(lines);if(!item.price&&base)item.price=base;rebuild(selected);say(n,base?'Review the crop, title and price before sharing.':'Review crop and title. Enter the price before discounts or the verified final price; I did not assume the screenshot price was undiscounted.');}catch{say(n,'Text reader unavailable. Adjust crop and enter details manually.');}});}catch{say(n,'Image could not be opened.');}}
+document.addEventListener('paste',e=>{const f=[...e.clipboardData.files].find(x=>x.type.startsWith('image/'));if(f){e.preventDefault();accept(f,Math.min(selected,active().length-1),true);}});
+function openCrop(n){const i=items[n];if(!i.original){say(n,'Add a screenshot or product image first.');return;}cropIndex=n;cropBox=null;const c=el('cropCanvas');c.width=i.original.naturalWidth;c.height=i.original.naturalHeight;paintCrop();el('cropDialog').showModal();}
+function point(e){let c=el('cropCanvas'),r=c.getBoundingClientRect();return {x:Math.max(0,Math.min(c.width,(e.clientX-r.left)*c.width/r.width)),y:Math.max(0,Math.min(c.height,(e.clientY-r.top)*c.height/r.height))};}
+function paintCrop(){let c=el('cropCanvas'),g=c.getContext('2d');g.drawImage(items[cropIndex].original,0,0);if(cropBox){g.strokeStyle=C.cyan;g.lineWidth=5;g.strokeRect(cropBox.x,cropBox.y,cropBox.w,cropBox.h);}}
+el('cropCanvas').onpointerdown=e=>{cropStart=point(e);e.target.setPointerCapture(e.pointerId);};el('cropCanvas').onpointermove=e=>{if(!cropStart)return;let p=point(e);cropBox={x:Math.min(p.x,cropStart.x),y:Math.min(p.y,cropStart.y),w:Math.abs(p.x-cropStart.x),h:Math.abs(p.y-cropStart.y)};paintCrop();};el('cropCanvas').onpointerup=()=>cropStart=null;el('cancelCrop').onclick=()=>el('cropDialog').close();el('useCrop').onclick=async()=>{if(!cropBox||cropBox.w<5||cropBox.h<5)return;const i=items[cropIndex];i.src=cropImage(i.original,cropBox.x,cropBox.y,cropBox.w,cropBox.h).toDataURL('image/png');i.img=await image(i.src);el('cropDialog').close();rebuild(cropIndex);};
+function download(blob,name){const a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);}
+function blob(c){return new Promise((resolve,reject)=>c.toBlob(b=>b?resolve(b):reject(Error('Image export failed')),'image/png'));}
+function wrapText(g,text,x,y,w,step){let line='';for(const word of text.split(/\s+/)){if(line&&g.measureText(line+' '+word).width>w){g.fillText(line,x,y);y+=step;line='';}line+=(line?' ':'')+word;}if(line){g.fillText(line,x,y);y+=step;}return y;}
+function sheet(){const c=document.createElement('canvas'),g=c.getContext('2d');c.width=2500;const heights=active().map(i=>Math.max(245,160+Math.ceil((i.name.length+i.size.length)/45)*34+Math.ceil(i.url.length/58)*28+Math.ceil(i.note.length/60)*28));c.height=Math.max(1400,heights.reduce((a,b)=>a+b,100));g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.fillStyle=C.ink;g.font='bold 34px Arial';g.textBaseline='top';g.fillText('MAKE IT — add independent Subscribe & Save deals to PantryPeeps',28,20);g.drawImage(canvas,28,78);let y=76,index=0;for(const i of active()){const rowHeight=heights[index++];let x=1310;contain(g,i.img,x,y,200,190);g.textAlign='left';g.textBaseline='top';g.fillStyle=C.ink;g.font='bold 28px Arial';let yy=wrapText(g,i.name+' · '+i.size,x+220,y,925,32);g.font='24px Arial';yy=wrapText(g,'First S&S '+pct(el('percent').value)+'% · Estimated '+(estimate(i)===null?'unknown':money(estimate(i))),x+220,yy+4,925,28);g.font='24px monospace';yy=wrapText(g,i.url,x+220,yy+4,925,28);g.font='24px Arial';yy=wrapText(g,i.note,x+220,yy+4,925,28);g.strokeStyle='#ddd';g.beginPath();g.moveTo(x,y+rowHeight-20);g.lineTo(2465,y+rowHeight-20);g.stroke();y+=rowHeight;}return blob(c);}
+el('download').onclick=async()=>download(await blob(canvas),'PantryPeeps-First-Subscribe-Save.png');
+el('copy').onclick=async()=>{const s=el('exportStatus');if(active().some(i=>!i.name.trim()||!i.img||!/^https?:\/\/\S+$/.test(i.url.trim())||estimate(i)===null)){s.textContent='Complete each product name, image, price and affiliate link before copying.';return;}try{await navigator.clipboard.write([new ClipboardItem({'image/png':sheet()})]);s.textContent='Copied! Paste the single deal sheet into ChatGPT.';}catch{download(await sheet(),'PantryPeeps-First-Subscribe-Save-ChatGPT.png');s.textContent='Clipboard unavailable. Attach the downloaded sheet instead.';}};
+el('percent').oninput=render;el('footer').oninput=render;el('caption').oninput=render;el('count').onchange=()=>{selected=Math.min(selected,active().length-1);rebuild();};el('reset').onclick=()=>{if(!confirm('Clear all product details?'))return;items=Array.from({length:6},blank);selected=0;el('percent').value=35;el('count').value=5;el('exportStatus').textContent='';rebuild();};
+el('example').onclick=()=>{if(items.some(i=>i.name||i.src)&&!confirm('Replace current products with example data?'))return;items=Array.from({length:6},blank);const names=['Example cereal','Example coffee','Example soup','Example pasta','Example tea','Example oats'];const prices=['6.00','10.00','12.50','4.00','3.99','8.00'];items.forEach((i,n)=>{i.name=names[n];i.price=prices[n];});rebuild(0);};
+rebuild(0);
+})();</script></body></html>
