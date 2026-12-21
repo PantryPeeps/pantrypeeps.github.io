@@ -1020,7 +1020,8 @@ function loadOcr(){if(!ocrWorkerPromise)ocrWorkerPromise=(async()=>{if(!window.T
 function parseScreenshot(lines,W=0,H=0){
  const rows=lines.map(l=>({...l,text:String(l.text||'').trim()})).filter(l=>l.text),raw=rows.map(l=>l.text).join('\n'),boxes=W>0&&rows.some(l=>l.bbox),x=l=>l.bbox?.x0||0,y=l=>l.bbox?.y0||0,height=l=>(l.bbox?.y1||0)-(l.bbox?.y0||0);
  const store=rows.find(l=>/visit the .+ store\b/i.test(l.text)&&(!boxes||x(l)>W*.22&&x(l)<W*.78));
- const rightHeader=rows.find(l=>/^one.time purchase\b/i.test(l.text)&&(!boxes||x(l)>W*.60));
+ const walmartLabel=rows.find(l=>/price when purchased online/i.test(l.text)&&(!boxes||x(l)>W*.60));
+ const rightHeader=rows.find(l=>/^one.time purchase\b/i.test(l.text)&&(!boxes||x(l)>W*.60))||walmartLabel;
  const retailer=/walmart\s*cash|\bwalmart\b/i.test(raw)?"WALMART":/amazon|subscribe\s*(?:&|and)\s*save|visit the .+ store|\bprime\b/i.test(raw)?"AMAZON":'';
  const noise=/^(?:visit the|shop the|brand\s*:|search\b|sponsored\b|amazon\b|walmart\b|deliver|shipping|returns|free\b|add to cart|buy now|in stock|sign in|limited time|deal of|overall pick|best seller|top rated|size\s*:|flavou?r\s*:|style\s*:|color\s*:|quantity\s*:|price\b|save\b|coupon\b|subscribe\b|one.time purchase|list price|typical price|you save|with coupon|clip coupon|customer reviews|ratings\b|sold by|ships from|see more|options\b|product details|about this item|click to|https?:|\d+[kK]?\+?\s+bought)/i;
  const valid=l=>l.text.length>7&&/[a-z]{3}/i.test(l.text)&&!noise.test(l.text)&&!/\$|¢|%\s*off|search this page|price history|gift card|amazon visa|prime visa|delivery|review[s]?\b|^\d+\.\d/.test(l.text.toLowerCase());
@@ -1040,6 +1041,7 @@ function parseScreenshot(lines,W=0,H=0){
  let n=pack?Number(pack[1]||pack[2]):0;
  if(!n){const p=raw.match(/\b(?:pack|case|box|set)\s+of\s+(\d{1,4})\b|\b(\d{1,4})\s*[- ]?\s*(?:count|ct|pouches|sticks|tubes|packs)\b/i);if(p)n=Number(p[1]||p[2]);}
  let name=full.split(/\s+[–—-]\s+|,\s*(?:\d|urinary|skin|for |with )/i)[0].trim();
+ if(retailer==="WALMART"&&n>0&&/\bvariety\b/i.test(detail))name=name.replace(/\bvariety\s+pack\b/gi,'').replace(/\s+/g,' ').trim();
  if(/\bcreamy lickable cat treats\b/i.test(name))name=name.replace(/\s*&\s*wet food squeeze(?:\s+tubes)?$/i,'');
  const brand=store?.text.match(/visit the (.+?) store/i)?.[1];if(brand&&brand.length<35&&!name.toLowerCase().includes(brand.toLowerCase()))name=brand+' '+name;
  name=name.replace(/^(?:\d+\s*[- ]?(?:pairs?|count|pack|ct)\s+)|(?:\s*,?\s*\d+\s*[- ]?(?:snack\s+)?(?:pack|count|ct|pairs?|pouches|sticks|tubes))$/gi,'').trim();
@@ -1063,7 +1065,9 @@ function parseScreenshot(lines,W=0,H=0){
  const finalRe=/(?:price\s+(?:with|after)\s+(?:all\s+)?discounts?|(?:final|effective|discounted)\s+price|you\s+pay|price at checkout)\b/i;
  let final=null;
  for(let i=0;i<center.length;i++){if(finalRe.test(center[i].text)){let a=amount(center[i]);if(a===null&&center[i+1]&&!/coupon|cash|saving|delivery/i.test(center[i+1].text))a=amount(center[i+1]);if(a!=null){final=a;break;}}}
- let base=main??ss??one;
+ const walmartPriceRow=walmartLabel&&boxes?rightRows.filter(l=>y(l)<y(walmartLabel)&&y(walmartLabel)-y(l)<H*.24&&/\$/.test(l.text)&&!exclusions.test(l.text)&&!isUnitOnly(l)).sort((a,b)=>y(b)-y(a))[0]:null;
+ const walmartBase=walmartPriceRow?amount(walmartPriceRow):null;
+ let base=(retailer==="WALMART"?walmartBase:null)??main??ss??one;
  const hasSS=ss!==null&&/subscribe\s*(?:&|and)\s*save/i.test(raw);
  if(hasSS&&main!==null&&one!==null&&Math.abs(main-one)<.02&&Math.abs(ss-one)>.02)base=ss;
  else if(hasSS&&ss!==null&&(main===null||Math.abs(main-ss)>.02))base=ss;
