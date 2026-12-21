@@ -149,13 +149,13 @@ button.warn{background:#7e2929}
 <body>
 <header>
   <div><h1>Pantry Peeps Deal Frame Editor</h1><a href="../deal-frame-promo/" style="color:#fde02f;font-size:13px;font-weight:bold">Buy 5 / promotion frame</a> · <a href="../deal-frame-subscribe-save/" style="color:#fde02f;font-size:13px;font-weight:bold">First Subscribe &amp; Save frame</a></div>
-  <div class="badge">Image stays in your browser · no deal storage · v12.17.6</div>
+  <div class="badge">Image stays in your browser · no deal storage · v12.20.1</div>
 </header>
 <main>
 <section class="panel controls" aria-label="Frame controls">
 <div class="group" id="linkImportGroup"><h2>Finish &amp; share</h2><label>Affiliate link (website only)<input type="url" id="dealLink" placeholder="Paste Amazon or Walmart link" inputmode="url" autocomplete="off"></label><div class="actions"><button type="button" id="importDeal" hidden>Import</button><button type="button" class="secondary" id="openDeal">Open product</button></div><div class="status" id="importStatus" aria-live="polite"></div><label>Deal page description<input type="text" id="dealNote" placeholder="Deal page description"></label><div class="actions"><button id="copyChat" type="button" class="accent">Copy deal for ChatGPT</button></div><div id="chatStatus" class="status" aria-live="polite"></div><a id="chatPackage" hidden download="PantryPeeps-Deal.zip">Download package if paste fails</a><input type="url" id="importImageUrl" hidden><button type="button" id="importImage" hidden>Load image</button></div>
 
-<div class="group" id="screenshotGroup"><h2>Product image &amp; screenshot</h2><div class="actions"><button type="button" class="accent" id="chooseScreenshot">Add screenshot</button><button type="button" class="secondary" id="pasteScreenshot">Paste screenshot</button></div><input id="screenshotInput" type="file" accept="image/*" hidden><div id="screenshotStatus" class="status" aria-live="polite"></div><div id="screenshotReview" hidden><div class="actions"><button type="button" class="secondary" id="useAutoCrop">Auto crop</button><button type="button" class="secondary" id="adjustScreenshot">Adjust crop</button><button type="button" class="secondary" id="restoreScreenshot">Original screenshot</button></div><div id="detectedDetails" hidden></div><button type="button" id="applyReadDetails" hidden>Apply details</button></div></div>
+<div class="group" id="screenshotGroup"><h2>Product image &amp; screenshot</h2><div class="actions"><button type="button" class="accent" id="chooseScreenshot">Add screenshot</button><button type="button" class="secondary" id="pasteScreenshot">Paste screenshot</button><button type="button" class="warn" id="resetAtTop">New deal / reset</button></div><input id="screenshotInput" type="file" accept="image/*" hidden><div id="screenshotStatus" class="status" aria-live="polite"></div><div id="screenshotReview" hidden><div class="actions"><button type="button" class="secondary" id="useAutoCrop">Auto crop</button><button type="button" class="secondary" id="adjustScreenshot">Adjust crop</button><button type="button" class="secondary" id="restoreScreenshot">Original screenshot</button></div><div id="detectedDetails" hidden></div><button type="button" id="applyReadDetails" hidden>Apply details</button></div></div>
   
 
   <div class="group">
@@ -889,14 +889,18 @@ byId("downloadBoth").addEventListener("click", function(){
  byId("downloadProduct").click();
 });
 byId("newDeal").addEventListener("click",function(){
- ["retailer","productName","subhead","price","unitPrice","packInfo","promo"].forEach(function(id){byId(id).value=""});
+ ["retailer","productName","subhead","price","unitPrice","packInfo","promo","dealLink","dealNote","importImageUrl","screenshotInput","stickerInput"].forEach(function(id){byId(id).value=""});
+ importGeneration++;
+ say("importStatus","");
+ for(const id of ["titleSize","subSize","priceSize","promoSize"])byId(id).value=byId(id).defaultValue;
  Object.keys(mapping).forEach(id => { byId(id + "Color").value = ""; });
  byId("priceLabel").value="PRICE";byId("quantity").value="EACH";byId("footer").value="716 LITTLE FREE PANTRY COALITION";
  byId("imageInput").value = "";
  productUploadGeneration++;
  productImages.length = 0;
  productLayer.replaceChildren();
- cropProduct = cropSource = null;
+ cropProduct = cropSource = cropStart = cropRect = null;
+ byId("applyCrop").disabled=true;
  byId("cropModal").hidden = true;
  byId("showPlaceholder").checked = false;
  refreshProducts(null);
@@ -949,7 +953,7 @@ function renderCanvas(src){return new Promise((resolve,reject)=>{const im=new Im
  const tail=new Uint8Array(22),t=new DataView(tail.buffer);t.setUint32(0,0x06054b50,true);t.setUint16(8,entries.length,true);t.setUint16(10,entries.length,true);t.setUint32(12,centralSize,true);t.setUint32(16,offset,true);
  return new Blob([...parts,...central,tail],{type:"application/zip"});
  }
- let chatPackageUrl=null,chatBusy=false;
+ let chatPackageUrl=null,chatBusy=false,chatGeneration=0;
  function clearChatPackage(){if(chatPackageUrl)URL.revokeObjectURL(chatPackageUrl);chatPackageUrl=null;byId("chatPackage").hidden=true;byId("chatPackage").removeAttribute("href");}
  async function copySheet(framePng,itemPng,link,note){
  const frameUrl=URL.createObjectURL(framePng),itemUrl=URL.createObjectURL(itemPng);
@@ -985,30 +989,32 @@ function renderCanvas(src){return new Promise((resolve,reject)=>{const im=new Im
  const link=byId("dealLink").value.trim(),imageSrc=selectedProduct?.element.getAttribute("href");
  if(!validWebUrl(link)){say("chatStatus","Paste your affiliate link first.");const d=byId("dealLink").closest("details");if(d)d.open=true;byId("dealLink").focus();return;}
  if(!imageSrc){say("chatStatus","Add the product image first.");return;}
- clearChatPackage();chatBusy=true;byId("copyChat").disabled=byId("downloadChat").disabled=true;
+ const generation=++chatGeneration;clearChatPackage();chatBusy=true;byId("copyChat").disabled=byId("downloadChat").disabled=true;
  const note=byId("dealNote").value.trim(),info="Make it — add this deal to the PantryPeeps deals page.\n"+dealText();
  say("chatStatus","Preparing both images and your exact affiliate link…");
  const prepared=packageContents(serializeSvg(),imageSrc,info);
  let copyPromise=Promise.resolve(false);
  if(copy&&navigator.clipboard?.write&&window.ClipboardItem){
  try{
- const png=prepared.then(({framePng,itemPng})=>copySheet(framePng,itemPng,link,note));
+ const png=prepared.then(async({framePng,itemPng})=>{if(generation!==chatGeneration)throw Error("Deal reset");const sheet=await copySheet(framePng,itemPng,link,note);if(generation!==chatGeneration)throw Error("Deal reset");return sheet;});
  copyPromise=navigator.clipboard.write([new ClipboardItem({"image/png":png})]).then(()=>true,()=>false);
  }catch{}
  }
  try{
  const {zip}=await prepared;
+ if(generation!==chatGeneration)return;
  chatPackageUrl=URL.createObjectURL(zip);const a=byId("chatPackage");a.href=chatPackageUrl;a.hidden=false;
  if(!copy)a.click();
  const copied=await copyPromise;
+ if(generation!==chatGeneration)return;
  say("chatStatus",copy?(copied?"Copied one image containing the frame, product-only image, affiliate link and note. Paste it into ChatGPT. For separate originals, use the deal package below.":"Image clipboard unavailable. Download the single deal package below and attach it to ChatGPT."): "Deal package ready. Attach the ZIP to ChatGPT and say Make it.");
- }catch(e){say("chatStatus","Could not prepare the images. Try adding the product image again.");}
- finally{chatBusy=false;byId("copyChat").disabled=byId("downloadChat").disabled=false;}
+ }catch(e){if(generation===chatGeneration)say("chatStatus","Could not prepare the images. Try adding the product image again.");}
+ finally{if(generation===chatGeneration){chatBusy=false;byId("copyChat").disabled=byId("downloadChat").disabled=false;}}
  }
  byId("copyChat").addEventListener("click",()=>prepareChat(true));
  byId("downloadChat").addEventListener("click",()=>prepareChat(false));
  byId("chatPackage").addEventListener("dragstart",e=>{if(chatPackageUrl)e.dataTransfer.setData("DownloadURL","application/zip:PantryPeeps-Deal.zip:"+chatPackageUrl);});
- byId("newDeal").addEventListener("click",()=>{clearChatPackage();say("chatStatus","");});
+ byId("newDeal").addEventListener("click",()=>{chatGeneration++;chatBusy=false;byId("copyChat").disabled=byId("downloadChat").disabled=false;clearChatPackage();say("chatStatus","");});
  
  byId("shareDeal").addEventListener("click",async()=>{if(!validWebUrl(byId("dealLink").value.trim())){say("generalStatus","Enter the deal link before sharing.");return;}const text=dealText();const source=URL.createObjectURL(new Blob([serializeSvg()],{type:"image/svg+xml;charset=utf-8"}));const imageSrc=selectedProduct?.element.getAttribute("href");try{const files=[new File([await pngBlob(await renderCanvas(source))],"PantryPeeps-Facebook-Deal-Frame.png",{type:"image/png"})];if(imageSrc)files.push(new File([await pngBlob(await renderCanvas(imageSrc))],"PantryPeeps-Item-Only.png",{type:"image/png"}));if(navigator.share&&navigator.canShare?.({files,text})){await navigator.share({files,text});say("generalStatus","Share sheet closed. Verify the recipient included both images and link.");}else{say("generalStatus","File sharing unavailable here. Download both images and copy deal link + description.");}}catch(e){say("generalStatus",e.name==="AbortError"?"Sharing canceled.":"Could not share files. Use downloads and copy deal link.");}finally{URL.revokeObjectURL(source);}});
 byId("newDeal").addEventListener("click",()=>{importGeneration++;["dealLink","dealNote","importImageUrl"].forEach(id=>byId(id).value="");say("importStatus","");});
@@ -1142,7 +1148,7 @@ async function readScreenshot(file){const generation=++screenshotGeneration;prod
 if(generation!==screenshotGeneration)return;screenshotFields=parseScreenshot(lines,img.naturalWidth,img.naturalHeight);showScreenshotFields(screenshotFields);applyScreenshotFields();screenshotCrop=guessCrop(img,lines);if(!screenshotCrop&&img.naturalWidth/img.naturalHeight>1.35){const anchor=lines.find(l=>l.bbox&&/visit the .+ store/i.test(l.text));const cut=anchor&&anchor.bbox.x0/img.naturalWidth>.22&&anchor.bbox.x0/img.naturalWidth<.75?anchor.bbox.x0/img.naturalWidth-.025:.40;const W=img.naturalWidth,H=img.naturalHeight,scale=Math.min(1,520/Math.max(W,H)),c=document.createElement("canvas");c.width=Math.round(W*scale);c.height=Math.round(H*scale);let g=c.getContext("2d",{willReadFrequently:true});g.drawImage(img,0,0,c.width,c.height);const region=leftProductRegion(g.getImageData(0,0,c.width,c.height).data,c.width,c.height,cut);if(region){let x=Math.floor(region.x/scale),y=Math.floor(region.y/scale);screenshotCrop={x,y,w:Math.ceil(region.right/scale)-x,h:Math.ceil(region.bottom/scale)-y};}else screenshotCrop={x:0,y:0,w:Math.round(W*cut),h:H};}byId("useAutoCrop").disabled=!screenshotCrop;if(screenshotCrop){const crop=await screenshotImage(screenshotCrop);if(generation!==screenshotGeneration)return;setScreenshotProduct(crop);}say("screenshotStatus",(lines.length?"Details read. ":"Text not read. ")+(screenshotCrop?"Estimated crop applied. ":"No reliable crop found. ")+"Review before sharing.");}catch(e){if(generation===screenshotGeneration)say("screenshotStatus","Could not open screenshot.");}}
 byId("chooseScreenshot").addEventListener("click",()=>byId("screenshotInput").click());
 byId("screenshotInput").addEventListener("change",e=>{const file=e.target.files[0];e.target.value="";if(file)readScreenshot(file);});
-byId("pasteScreenshot").addEventListener("click",async()=>{try{const items=await navigator.clipboard.read();for(const item of items){const type=item.types.find(x=>x.startsWith("image/"));if(type){await readScreenshot(new File([await item.getType(type)],"Screenshot",{type}));return;}}say("screenshotStatus","No image on clipboard.");}catch{byId("imagePasteTarget").focus();say("screenshotStatus","Use your keyboard Paste command or Add screenshot.");}});
+byId("pasteScreenshot").addEventListener("click",async()=>{const generation=screenshotGeneration;try{const items=await navigator.clipboard.read();if(generation!==screenshotGeneration)return;for(const item of items){const type=item.types.find(x=>x.startsWith("image/"));if(type){const blob=await item.getType(type);if(generation!==screenshotGeneration)return;await readScreenshot(new File([blob],"Screenshot",{type}));return;}}say("screenshotStatus","No image on clipboard.");}catch{if(generation!==screenshotGeneration)return;byId("imagePasteTarget").focus();say("screenshotStatus","Use your keyboard Paste command or Add screenshot.");}});
 byId("applyReadDetails").addEventListener("click",applyScreenshotFields);
 byId("useAutoCrop").addEventListener("click",async()=>{if(screenshotOriginal&&screenshotCrop){const generation=screenshotGeneration;const im=await screenshotImage(screenshotCrop);if(generation===screenshotGeneration)setScreenshotProduct(im);}});
 byId("restoreScreenshot").addEventListener("click",()=>{if(screenshotOriginal)setScreenshotProduct(screenshotOriginal);});
@@ -1192,8 +1198,8 @@ const mainActions=byId("copyChat").closest(".actions");
 mainActions.append(byId("downloadFrame"),byId("shareDeal"));byId("openDeal").classList.add("secondary");byId("openDeal").textContent="Open product link";
 const more=document.createElement("details");more.className="more-exports";
 const moreSummary=document.createElement("summary");moreSummary.textContent="Product image & backup";more.append(moreSummary,actions);actions.append(byId("openDeal"));
-const reset=document.createElement("div");reset.className="reset-row";byId("newDeal").textContent="New deal";reset.append(byId("newDeal"));byId("resetGroup").remove();
-transfer.append(linkGroup,more,byId("generalStatus"),reset);document.querySelector("main").append(transfer);
+byId("newDeal").textContent="New deal / reset";mainActions.append(byId("newDeal"));byId("resetGroup").remove();
+transfer.append(linkGroup,more,byId("generalStatus"));document.querySelector("main").append(transfer);
 // Collapsed sections show current values; double-clicking preview text opens its editor.
 function refreshEditorSummaries(){
  const summaries={productTextGroup:[byId("productName").value,byId("subhead").value],priceGroup:[byId("price").value,[byId("unitPrice").value,byId("quantity").value].filter(Boolean).join(" "),byId("packInfo").value],promoGroup:[byId("promo").value]};
@@ -1202,6 +1208,8 @@ function refreshEditorSummaries(){
 const sections=[named,pricing,promoGroup,style];sections.forEach(el=>el.addEventListener("toggle",()=>{if(el.open)sections.forEach(other=>{if(other!==el)other.open=false;});}));
 const linkDetails=document.createElement("details");linkDetails.className="link-details";const ls=document.createElement("summary");ls.textContent="Affiliate link & description";linkDetails.append(ls);const ln=byId("dealLink").closest("label"),dn=byId("dealNote").closest("label");linkGroup.querySelector("h2").after(linkDetails);linkDetails.append(ln,dn);byId("dealLink").addEventListener("input",()=>ls.textContent=byId("dealLink").value.trim()?"Affiliate link & description ✓":"Affiliate link & description");
 byId("copyChat").addEventListener("click",()=>{if(!byId("dealLink").value.trim()){linkDetails.open=true;byId("dealLink").focus();}});
+byId("resetAtTop").addEventListener("click",()=>byId("newDeal").click());
+byId("newDeal").addEventListener("click",()=>{ls.textContent="Affiliate link & description";linkDetails.open=false;more.open=false;sections.forEach(el=>el.open=false);update();});
 refreshProducts(null);
 })();
 
