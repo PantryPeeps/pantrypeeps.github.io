@@ -1,6 +1,30 @@
 [
   {
     "week": "2026-12-14",
+    "retailer": "Amazon",
+    "category": "Pets",
+    "affiliate": true,
+    "deal_type": "stacked",
+    "deal_badge": "COUPON + SUBSCRIBE & SAVE",
+    "deal_info": "Check Amazon for current pricing, clippable coupon availability, and Subscribe & Save eligibility.",
+    "title": "Beloved Pets Creamy Lickable Cat Treats – Tuna & Chicken 40 Pack",
+    "size": "40 tubes · Tuna & chicken mix",
+    "note": "Great share item at a bargain price.",
+    "image": "assets/beloved-pets-creamy-lickable-cat-treats-40-pack.webp",
+    "slug": "beloved-pets-creamy-lickable-cat-treats-40-pack",
+    "search_terms": [
+      "Beloved Pets",
+      "cat treats",
+      "lickable treats",
+      "tuna",
+      "chicken",
+      "40 pack",
+      "pet pantry"
+    ],
+    "url": "https://link.amazon/B0aBGAhDr"
+  },
+  {
+    "week": "2026-12-14",
     "retailer": "Walmart",
     "category": "Pets",
     "affiliate": true,

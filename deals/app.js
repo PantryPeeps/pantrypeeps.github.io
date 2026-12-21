@@ -168,7 +168,7 @@ function render() {
 }
 
 function showLinkedDeal() {
-  const id = location.hash.slice(1);
+  const id = location.hash === "#ad" ? new URL(location.href).searchParams.get("deal") || "" : location.hash.slice(1);
   if (!/^[-a-z0-9]+$/.test(id)) return;
   const deal = deals.find(item => item.slug === id);
   if (!deal) { document.documentElement.classList.remove("deal-link-loading"); return; }
@@ -215,7 +215,7 @@ async function start() {
 
 function applyFilters() {
   if (location.hash && !["#deals", "#"].includes(location.hash)) {
-    history.replaceState(null, "", "#deals");
+    const url = new URL(location.href); url.searchParams.delete("deal"); url.hash = "deals"; history.replaceState(null, "", url);
   }
   render();
 }
