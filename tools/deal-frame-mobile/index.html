@@ -149,7 +149,7 @@ button.warn{background:#7e2929}
 <body>
 <header>
   <div><h1>Pantry Peeps Deal Frame Editor</h1><a href="../deal-frame-promo/" style="color:#fde02f;font-size:13px;font-weight:bold">Buy 5 / promotion frame</a> · <a href="../deal-frame-subscribe-save/" style="color:#fde02f;font-size:13px;font-weight:bold">First Subscribe &amp; Save frame</a></div>
-  <div class="badge">Image stays in your browser · no deal storage · v12.20.1</div>
+  <div class="badge">Image stays in your browser · no deal storage · v12.20.2</div>
 </header>
 <main>
 <section class="panel controls" aria-label="Frame controls">
@@ -1068,9 +1068,10 @@ function parseScreenshot(lines,W=0,H=0){
  const priceRows=center.filter(l=>/\$/.test(l.text)&&!exclusions.test(l.text)&&!isUnitOnly(l)&&!/^\s*[-−–]\s*\$/.test(l.text));
  let mainRow=priceRows.find(l=>/\$\s*\d+\.\d{2}\s*(?:\/|per)\s*(?:oz|ounce|lb|pound|each|pack|count|unit|pair)/i.test(l.text)&&/\$.*\$/.test(l.text))||priceRows.find(l=>Number.isFinite(l.normalizedPrice))||priceRows.find(l=>/^\s*(?:(?:now|current price|price)\s*:?\s*)?\$\s*\d+/i.test(l.text));
  const main=mainRow?amount(mainRow):null;
- const finalRe=/(?:price\s+(?:with|after)\s+(?:all\s+)?discounts?|(?:final|effective|discounted)\s+price|you\s+pay|price at checkout)\b/i;
+ const finalRe=/(?:price\s+(?:with|after)\s+(?:all\s+)?discounts?|(?:final|effective|discounted)\s+price|you\s+pay|price at checkout|^with\s+discounts?\s*:)/i;
  let final=null;
- for(let i=0;i<center.length;i++){if(finalRe.test(center[i].text)){let a=amount(center[i]);if(a===null&&center[i+1]&&!/coupon|cash|saving|delivery/i.test(center[i+1].text))a=amount(center[i+1]);if(a!=null){final=a;break;}}}
+ const finalRows=[...center,...rows.filter(l=>!center.includes(l))];
+ for(let i=0;i<finalRows.length;i++){if(finalRe.test(finalRows[i].text)){let a=amount(finalRows[i]);if(a===null&&finalRows[i+1]&&!/coupon|cash|saving|delivery/i.test(finalRows[i+1].text))a=amount(finalRows[i+1]);if(a!=null){final=a;break;}}}
  const walmartPriceRow=walmartLabel&&boxes?rightRows.filter(l=>y(l)<y(walmartLabel)&&y(walmartLabel)-y(l)<H*.24&&/\$/.test(l.text)&&!exclusions.test(l.text)&&!isUnitOnly(l)).sort((a,b)=>y(b)-y(a))[0]:null;
  const walmartBase=walmartPriceRow?amount(walmartPriceRow):null;
  let base=(retailer==="WALMART"?walmartBase:null)??main??ss??one;
@@ -1084,7 +1085,16 @@ function parseScreenshot(lines,W=0,H=0){
  for(const l of coupons){const p=l.text.match(/(\d+(?:\.\d+)?)\s*%\s*(?:off|coupon)/i),d=l.text.match(/\$\s*(\d+(?:\.\d{2})?)\s*(?:off|coupon)/i);if(p){coupon={pct:Number(p[1])};break;}if(d){coupon={dollars:Number(d[1])};break;}}
  if(retailer==="WALMART"&&cashLines.length){out.promo="WALMART CASH";if(cash!==null&&cash>0){out.packInfo='$'+cash.toFixed(2)+' CASH BACK';if(final===null&&base!==null&&base>=cash){final=base-cash;out.priceLabel="FINAL PRICE";}}}
  else if(coupons.length&&hasSS)out.promo="COUPON + SUBSCRIBE & SAVE";else if(coupons.length)out.promo="COUPON";else if(hasSS)out.promo="SUBSCRIBE & SAVE";else if(/limited.time deal/i.test(raw))out.promo="LIMITED TIME DEAL";
- if(final===null&&coupon&&base!==null&&retailer==="AMAZON"){const deduction=coupon.pct!=null?base*coupon.pct/100:coupon.dollars;if(deduction>0&&deduction<=base){final=base-deduction;out.priceLabel="EST. PRICE";}}
+ if(final===null&&coupon&&base!==null&&retailer==="AMAZON"){
+  // Amazon's first-order coupon can stack with S&S on the pre-subscription purchase price.
+  // Prefer an explicit one-time price (not a crossed-out list price); without it, use the displayed price as a conservative estimate.
+  const oneTimeRow=center.find(l=>/^one.time price\s*:/i.test(l.text));
+  const original=one??(oneTimeRow?amount(oneTimeRow):null);
+  const couponBase=hasSS&&original!==null&&original>=base?original:base;
+  const deductionCents=coupon.pct!=null?Math.round(couponBase*coupon.pct+1e-8):Math.round(coupon.dollars*100);
+  const baseCents=Math.round(base*100);
+  if(deductionCents>0&&deductionCents<=baseCents){final=(baseCents-deductionCents)/100;out.priceLabel="EST. PRICE";}
+ }
  if(final!==null&&out.priceLabel==="PRICE")out.priceLabel="FINAL PRICE";
  const v=final??base;if(v!==null&&v>=0)out.price='$'+(Math.round((v+Number.EPSILON)*100)/100).toFixed(2);
  return out;
