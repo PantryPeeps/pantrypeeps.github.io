@@ -4,7 +4,7 @@
     "retailer": "Amazon",
     "category": "Pets",
     "affiliate": true,
-    "deal_type": "info",
+    "deal_type": "discount",
     "deal_info": "Check Amazon for current pricing and availability.",
     "title": "Christmas Dog Bandanas – Red & Green Santa 100 Pack",
     "size": "100 bandanas · Christmas designs",
@@ -21,7 +21,8 @@
       "holiday",
       "pet pantry"
     ],
-    "url": "https://link.amazon/B0j1JiIqu"
+    "url": "https://link.amazon/B0j1JiIqu",
+    "deal_badge": "PRICE REDUCED"
   },
   {
     "week": "2026-12-21",
