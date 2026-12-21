@@ -2,6 +2,30 @@
   {
     "week": "2026-12-21",
     "retailer": "Amazon",
+    "category": "Pets",
+    "affiliate": true,
+    "deal_type": "info",
+    "deal_info": "Check Amazon for current pricing and availability.",
+    "title": "Christmas Dog Bandanas – Red & Green Santa 100 Pack",
+    "size": "100 bandanas · Christmas designs",
+    "note": "A lot of smiles these would bring.",
+    "image": "assets/christmas-dog-bandanas-red-green-100-pack.webp",
+    "slug": "christmas-dog-bandanas-red-green-100-pack",
+    "search_terms": [
+      "Christmas",
+      "dog bandanas",
+      "pet bandanas",
+      "cat bandanas",
+      "red green",
+      "100 pack",
+      "holiday",
+      "pet pantry"
+    ],
+    "url": "https://link.amazon/B0j1JiIqu"
+  },
+  {
+    "week": "2026-12-21",
+    "retailer": "Amazon",
     "category": "Pantry Food",
     "affiliate": true,
     "deal_type": "stacked",
