@@ -166,7 +166,7 @@
     "title": "Find Your Next Pantry Bargain",
     "size": "",
     "note": "Shop eligible items individually — no bundle purchase required.",
-    "deal_info": "First-order coupon eligibility and offers may vary by account. Check Amazon for terms.",
+    "deal_info": "Limited-time first-order offer. Coupon availability and eligibility may vary by account; check Amazon for current terms and expiration.",
     "slug": "amazon-first-subscribe-save-promotion",
     "search_terms": [
       "Amazon",
@@ -182,7 +182,8 @@
       "cough drops",
       "pantry"
     ],
-    "url": "https://link.amazon/B0a7p3W17"
+    "url": "https://link.amazon/B0a7p3W17",
+    "pinned": true
   },
   {
     "week": "2026-12-14",

@@ -139,12 +139,29 @@ function render() {
     (!categoryFilter.value || categoryFilter.value === deal.category) &&
     (!searchTerm || normalizeSearchText([deal.title, deal.retailer, deal.category, deal.note, deal.slug, ...(deal.search_terms || [])].join(" ")).includes(searchTerm))
   );
-  const weeks = [...new Set(visibleDeals.map(deal => deal.week))].sort().reverse();
+  const pinnedDeals = visibleDeals.filter(deal => deal.pinned === true);
+  const weeklyDeals = visibleDeals.filter(deal => deal.pinned !== true);
+  const weeks = [...new Set(weeklyDeals.map(deal => deal.week))].sort().reverse();
   count.textContent = visibleDeals.length + (visibleDeals.length === 1 ? " deal" : " deals");
   buttons.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.store === store)));
   weekPanel.replaceChildren();
-  if (weeks.length === 0) {
+  if (visibleDeals.length === 0) {
     weekPanel.append(element("p", "empty", "No deals match these filters."));
+  }
+
+  if (pinnedDeals.length) {
+    const section = element("section", "pinned-deals");
+    const heading = element("h2", "pinned-deals-heading", "📌 PINNED DEAL");
+    heading.id = "pinned-deals-heading";
+    section.setAttribute("aria-labelledby", heading.id);
+    const grid = element("div", "grid pinned-grid");
+    for (const deal of pinnedDeals) {
+      const card = dealCard(deal);
+      card.classList.add("pinned-card");
+      grid.append(card);
+    }
+    section.append(heading, grid);
+    weekPanel.append(section);
   }
 
   for (const week of weeks) {
@@ -155,7 +172,7 @@ function render() {
     section.append(heading);
 
     for (const category of categories) {
-      const groupDeals = visibleDeals.filter(deal => deal.week === week && deal.category === category);
+      const groupDeals = weeklyDeals.filter(deal => deal.week === week && deal.category === category);
       if (groupDeals.length === 0) continue;
       const group = element("section", "group");
       const grid = element("div", "grid");
