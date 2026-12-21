@@ -1,6 +1,29 @@
 [
   {
     "week": "2026-12-14",
+    "retailer": "Walmart",
+    "category": "Pets",
+    "affiliate": true,
+    "deal_type": "walmart-rewards",
+    "deal_badge": "WALMART CASH",
+    "deal_info": "Check the Walmart listing for the current Walmart Cash offer and confirm eligibility in your account.",
+    "title": "Pedigree Choice Cuts in Gravy Wet Dog Food – Variety 30 Pack",
+    "size": "30 pouches · 10 of each flavor",
+    "note": "Pouches of wet food are always a bit more winter hardy in the pantries. Follow the package storage instructions.",
+    "image": "assets/pedigree-choice-cuts-in-gravy-30-pack.webp",
+    "slug": "pedigree-choice-cuts-in-gravy-30-pack",
+    "search_terms": [
+      "Pedigree",
+      "Choice Cuts",
+      "wet dog food",
+      "variety pack",
+      "30 pouches",
+      "pet pantry"
+    ],
+    "url": "https://walmrt.us/4zhdKtK"
+  },
+  {
+    "week": "2026-12-14",
     "retailer": "Amazon",
     "category": "Pantry Food",
     "affiliate": true,
