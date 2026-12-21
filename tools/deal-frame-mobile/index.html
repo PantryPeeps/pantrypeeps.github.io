@@ -149,7 +149,7 @@ button.warn{background:#7e2929}
 <body>
 <header>
   <div><h1>Pantry Peeps Deal Frame Editor</h1><a href="../deal-frame-promo/" style="color:#fde02f;font-size:13px;font-weight:bold">Buy 5 / promotion frame</a> · <a href="../deal-frame-subscribe-save/" style="color:#fde02f;font-size:13px;font-weight:bold">First Subscribe &amp; Save frame</a></div>
-  <div class="badge">Image stays in your browser · no deal storage · v12.20.2</div>
+  <div class="badge">Image stays in your browser · no deal storage · v12.20.3</div>
 </header>
 <main>
 <section class="panel controls" aria-label="Frame controls">
@@ -1085,7 +1085,13 @@ function parseScreenshot(lines,W=0,H=0){
  for(const l of coupons){const p=l.text.match(/(\d+(?:\.\d+)?)\s*%\s*(?:off|coupon)/i),d=l.text.match(/\$\s*(\d+(?:\.\d{2})?)\s*(?:off|coupon)/i);if(p){coupon={pct:Number(p[1])};break;}if(d){coupon={dollars:Number(d[1])};break;}}
  if(retailer==="WALMART"&&cashLines.length){out.promo="WALMART CASH";if(cash!==null&&cash>0){out.packInfo='$'+cash.toFixed(2)+' CASH BACK';if(final===null&&base!==null&&base>=cash){final=base-cash;out.priceLabel="FINAL PRICE";}}}
  else if(coupons.length&&hasSS)out.promo="COUPON + SUBSCRIBE & SAVE";else if(coupons.length)out.promo="COUPON";else if(hasSS)out.promo="SUBSCRIBE & SAVE";else if(/limited.time deal/i.test(raw))out.promo="LIMITED TIME DEAL";
- if(final===null&&coupon&&base!==null&&retailer==="AMAZON"){
+ // "Applied to first order" without "at checkout" denotes an offer already reflected in the displayed price.
+// Keep the displayed amount rather than subtracting that coupon again.
+ const couponContext=coupons.map(l=>l.text).join(" ");
+ const couponAtCheckout=/\b(?:at|during)\s+checkout\b|\bcheckout\s+to\s+(?:the\s+)?first\s+order\b/i.test(couponContext);
+ const couponAlreadyApplied=!couponAtCheckout&&/\bapplied\s*(?:to|te|on)\s*(?:your\s+|the\s+)?first\s+order\b|\b(?:already\s+applied|included\s+in\s+(?:the\s+)?price)\b/i.test(couponContext);
+ if(final===null&&base!==null&&retailer==="AMAZON"&&couponAlreadyApplied){final=base;out.priceLabel="EST. PRICE";}
+ if(final===null&&coupon&&base!==null&&retailer==="AMAZON"&&!couponAlreadyApplied){
   // Amazon's first-order coupon can stack with S&S on the pre-subscription purchase price.
   // Prefer an explicit one-time price (not a crossed-out list price); without it, use the displayed price as a conservative estimate.
   const oneTimeRow=center.find(l=>/^one.time price\s*:/i.test(l.text));
