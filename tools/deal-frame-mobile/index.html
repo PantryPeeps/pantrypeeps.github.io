@@ -1015,71 +1015,98 @@ byId("newDeal").addEventListener("click",()=>{importGeneration++;["dealLink","de
 
 
 let screenshotGeneration=0,screenshotOriginal=null,screenshotCrop=null,screenshotProduct=null,screenshotFields={},ocrWorkerPromise=null;
-function loadOcr(){if(!ocrWorkerPromise)ocrWorkerPromise=(async()=>{if(!window.Tesseract){await new Promise((resolve,reject)=>{const tag=document.createElement("script");tag.src="https://cdn.jsdelivr.net/npm/tesseract.js@6.0.1/dist/tesseract.min.js";tag.onload=resolve;tag.onerror=reject;document.head.append(tag);});}return window.Tesseract.createWorker("eng",1,{workerPath:"https://cdn.jsdelivr.net/npm/tesseract.js@6.0.1/dist/worker.min.js",corePath:"https://cdn.jsdelivr.net/npm/tesseract.js-core@6.0.0",logger:m=>{if(m.status==="recognizing text"&&screenshotOriginal)say("screenshotStatus","Reading screenshot "+Math.round(m.progress*100)+"%");}});})().catch(e=>{ocrWorkerPromise=null;throw e;});return ocrWorkerPromise;}
-function parseScreenshot(lines){
-const rows=lines.map(l=>({...l,text:l.text.trim()})).filter(l=>l.text),raw=rows.map(l=>l.text),joined=raw.join("\n"),out={quantity:"EACH"};
-if(/\bwalmart\b/i.test(joined))out.retailer="WALMART";else if(/\bamazon\b|subscribe\s*(?:&|and)\s*save|\bprime\b|visit the .+ store/i.test(joined))out.retailer="AMAZON";
-const noise=/^(?:visit the|shop the|brand\s*:|search\b|sponsored\b|amazon\b|walmart\b|deliver to|delivery\b|returns\b|free shipping|free delivery|add to cart|buy now|in stock|sign in|limited time|deal of|overall pick|best seller|top rated|size\s*:|flavou?r\s*:|style\s*:|color\s*:|quantity\s*:|price\b|save\b|coupon\b|subscribe\b|one.time purchase|list price|typical price|you save|with coupon|clip coupon|customer reviews|ratings\b|bought in|sold by|ships from|see more|options\b|product details|about this item|https?:|[0-9.]+\s*(?:stars|ratings|reviews))/i;
-const candidates=rows.filter(l=>l.text.length>=5&&/[a-z]{3}/i.test(l.text)&&!noise.test(l.text)&&!/\$|¢|%\s*off|★|^\d+[:.]\d+\s*(?:am|pm)?$/i.test(l.text));
-const storeAnchor=rows.find(l=>/^visit the .+ store\b/i.test(l.text));
-const afterStore=storeAnchor?candidates.filter(l=>rows.indexOf(l)>rows.indexOf(storeAnchor)&&(!l.bbox||!storeAnchor.bbox||(Math.abs(l.bbox.x0-storeAnchor.bbox.x0)<Math.max(35,(storeAnchor.bbox.x1-storeAnchor.bbox.x0)*.4)&&l.bbox.y0>=storeAnchor.bbox.y0))):[];
-const title=afterStore[0]||candidates.find(l=>! /(?:price history|\bday low price\b|search this page|\bprime\b|\barrives\b|gift options|refund\/replacement)/i.test(l.text));if(title)out.productName=title.text.toUpperCase();
-const titleIndex=title?rows.indexOf(title):-1;
-const following=titleIndex>=0?rows.slice(titleIndex+1,titleIndex+5).filter(l=>!noise.test(l.text)&&!/\$|¢|%\s*off|★/.test(l.text)):[];
-const titleRegion=[title?.text||"",...following.map(l=>l.text)].join(" ");
-const explicitCount=/\b(?:pack|case|box|set)\s+of\s+(\d{1,4})\b|\b(\d{1,4})\s*[- ]?\s*(?:count|ct|pack|pcs|pieces|cans|bottles|cups|pouches|bars|bags|rolls|boxes|packets|units|pairs?)\b|\b(?:count|number of items|unit count)\s*:\s*(\d{1,4})\b/i;
-const count=titleRegion.match(explicitCount)||joined.match(explicitCount);
-const countValue=count&&(count[1]||count[2]||count[3]);
-const weight=titleRegion.match(/\b(\d+(?:\.\d+)?)\s*(lbs?|pounds?|oz|ounces?)\b/i);
-const detail=following.find(l=>/^\s*(?:\d+(?:\.\d+)?\s*(?:oz|ounce|lb|pound|ct|count|pack)|\(?pack of|flavou?r|size)/i.test(l.text));
-if(detail&&!countValue)out.subhead=detail.text;
-if(countValue&&Number(countValue)>0){
- const isPairs=new RegExp("\\b"+countValue+"\\s*[- ]?pairs?\\b","i").test(titleRegion);
- out.packInfo=countValue+(isPairs?" PAIRS":" CT");out.calcCount=countValue;
- if(isPairs){
- out.productName=out.productName.replace(new RegExp("^"+countValue+"\\s*[- ]?PAIRS?\\s*","i"),"").replace(/\s+(?:STRETCHY|SOFT|WARM|COMFORTABLE|FOR MEN(?: AND)? WOMEN)\s*$/i,"").trim();
- const color=rows.find(l=>/^color\s*:/i.test(l.text))?.text.match(/^color\s*:\s*([a-z]+(?:\s+[a-z]+)?)/i)?.[1];
- out.subhead=countValue+" PAIRS"+(color?" · "+color.toUpperCase():"");
+function loadOcr(){if(!ocrWorkerPromise)ocrWorkerPromise=(async()=>{if(!window.Tesseract){await new Promise((resolve,reject)=>{const tag=document.createElement("script");tag.src="https://cdn.jsdelivr.net/npm/tesseract.js@6.0.1/dist/tesseract.min.js";tag.onload=resolve;tag.onerror=reject;document.head.append(tag);});}const worker=await window.Tesseract.createWorker("eng",1,{workerPath:"https://cdn.jsdelivr.net/npm/tesseract.js@6.0.1/dist/worker.min.js",corePath:"https://cdn.jsdelivr.net/npm/tesseract.js-core@6.0.0",logger:m=>{if(m.status==="recognizing text"&&screenshotOriginal)say("screenshotStatus","Reading screenshot "+Math.round(m.progress*100)+"%");}});await worker.setParameters({tessedit_pageseg_mode:"11"});return worker;})().catch(e=>{ocrWorkerPromise=null;throw e;});return ocrWorkerPromise;}
+
+function parseScreenshot(lines,W=0,H=0){
+ const rows=lines.map(l=>({...l,text:String(l.text||'').trim()})).filter(l=>l.text),raw=rows.map(l=>l.text).join('\n'),boxes=W>0&&rows.some(l=>l.bbox),x=l=>l.bbox?.x0||0,y=l=>l.bbox?.y0||0,height=l=>(l.bbox?.y1||0)-(l.bbox?.y0||0);
+ const store=rows.find(l=>/visit the .+ store\b/i.test(l.text)&&(!boxes||x(l)>W*.22&&x(l)<W*.78));
+ const rightHeader=rows.find(l=>/^one.time purchase\b/i.test(l.text)&&(!boxes||x(l)>W*.60));
+ const retailer=/walmart\s*cash|\bwalmart\b/i.test(raw)?"WALMART":/amazon|subscribe\s*(?:&|and)\s*save|visit the .+ store|\bprime\b/i.test(raw)?"AMAZON":'';
+ const noise=/^(?:visit the|shop the|brand\s*:|search\b|sponsored\b|amazon\b|walmart\b|deliver|shipping|returns|free\b|add to cart|buy now|in stock|sign in|limited time|deal of|overall pick|best seller|top rated|size\s*:|flavou?r\s*:|style\s*:|color\s*:|quantity\s*:|price\b|save\b|coupon\b|subscribe\b|one.time purchase|list price|typical price|you save|with coupon|clip coupon|customer reviews|ratings\b|sold by|ships from|see more|options\b|product details|about this item|click to|https?:|\d+[kK]?\+?\s+bought)/i;
+ const valid=l=>l.text.length>7&&/[a-z]{3}/i.test(l.text)&&!noise.test(l.text)&&!/\$|¢|%\s*off|search this page|price history|gift card|amazon visa|prime visa|delivery|review[s]?\b|^\d+\.\d/.test(l.text.toLowerCase());
+ let anchor=store;
+ if(!anchor&&boxes)anchor=rows.filter(l=>x(l)>.23*W&&x(l)<.79*W&&y(l)<.42*H&&valid(l)).sort((a,b)=>height(b)-height(a)||y(a)-y(b))[0];
+ const left=anchor&&boxes?x(anchor)-W*.033:0,right=rightHeader&&boxes?x(rightHeader)-W*.016:W;
+ const center=anchor&&boxes?rows.filter(l=>x(l)>=left&&x(l)<right).sort((a,b)=>y(a)-y(b)):rows;
+ const si=store?center.findIndex(l=>l.text===store.text&&x(l)===x(store)&&y(l)===y(store)):-1;
+ const before=si>=0?center.slice(0,si).filter(valid):[];
+ let first=before[0]||center.slice(si>=0?si+1:0).find(valid);
+ let titleLines=[];
+ if(first){const start=center.indexOf(first);titleLines=[first];for(const l of center.slice(start+1,start+7)){if(!valid(l)||boxes&&(y(l)-y(titleLines.at(-1))>Math.max(70,H*.075)||Math.abs(x(l)-x(first))>W*.08))break;titleLines.push(l);}}
+ let full=titleLines.map(l=>l.text).join(' ').replace(/[—–]+/g,' – ').replace(/\s+/g,' ').trim();
+ const sizeRow=center.find(l=>/^size\s*:/i.test(l.text))?.text||'';
+ const detail=full+' '+sizeRow;
+ const pack=detail.match(/\b(?:pack|case|box|set)\s+of\s+(\d{1,4})\b|\b(\d{1,4})\s*[- ]?\s*(?:snack\s+packs?|count|ct|packs?|pcs|pieces|cans|bottles|cups|pouches|bars|bags|rolls|boxes|packets|units|pairs?|sticks?|tubes?)\b/i);
+ let n=pack?Number(pack[1]||pack[2]):0;
+ if(!n){const p=raw.match(/\b(?:pack|case|box|set)\s+of\s+(\d{1,4})\b|\b(\d{1,4})\s*[- ]?\s*(?:count|ct|pouches|sticks|tubes|packs)\b/i);if(p)n=Number(p[1]||p[2]);}
+ let name=full.split(/\s+[–—-]\s+|,\s*(?:\d|urinary|skin|for |with )/i)[0].trim();
+ if(/\bcreamy lickable cat treats\b/i.test(name))name=name.replace(/\s*&\s*wet food squeeze(?:\s+tubes)?$/i,'');
+ const brand=store?.text.match(/visit the (.+?) store/i)?.[1];if(brand&&brand.length<35&&!name.toLowerCase().includes(brand.toLowerCase()))name=brand+' '+name;
+ name=name.replace(/^(?:\d+\s*[- ]?(?:pairs?|count|pack|ct)\s+)|(?:\s*,?\s*\d+\s*[- ]?(?:snack\s+)?(?:pack|count|ct|pairs?|pouches|sticks|tubes))$/gi,'').trim();
+ const out={quantity:"EACH",priceLabel:"PRICE"};if(retailer)out.retailer=retailer;if(name)out.productName=name.toUpperCase();
+ if(n>0){out.calcCount=String(n);out.packInfo=n+' CT';out.subhead=(/\bvariety\b/i.test(detail)?'VARIETY ':'')+n+(/\bpairs\b/i.test(detail)?' PAIRS':' PACK');let flavor=detail.match(/\b(tuna\s*\+\s*chicken|chicken\s*(?:&|\+|and)\s*tuna)\b/i);if(flavor)out.subhead=flavor[0].replace(/\s*\+\s*/,' & ').toUpperCase()+' · '+n+' PACK';}
+ else {const w=detail.match(/\b(\d+(?:\.\d+)?)\s*(lbs?|pounds?|oz|ounces?)\b/i);if(w){out.packInfo=w[0].toUpperCase();const unit=raw.match(/\$\s*\d+\.\d{2}\s*(?:\/|per)\s*(lb|pound|oz|ounce)\b/i);if(unit){const isLB=/lb|pound/i.test(unit[1]),weightLB=/lb|pound/i.test(w[2]);out.quantity=isLB?"PER LB":"PER OZ";out.calcCount=String(Number(w[1])*(isLB&&!weightLB?1/16:!isLB&&weightLB?16:1));}}}
+ const amount=(l)=>{
+  if(Number.isFinite(l.normalizedPrice)&&l.normalizedPrice>0)return l.normalizedPrice;
+  const m=l.text.match(/\$\s*(\d{1,6}(?:\.\d{2}|\s+\d{2})?)/);if(!m)return null;
+  const tok=m[1].replace(/\s/g,'.');let v=Number(tok);if(!tok.includes('.')&&m[1].length>=3)v/=100;
+  return Number.isFinite(v)&&v>0?v:null;
+ };
+ const rightRows=rightHeader&&boxes?rows.filter(l=>x(l)>=right).sort((a,b)=>y(a)-y(b)):rows;
+ const afterHeader=(re)=>{let idx=rightRows.findIndex(l=>re.test(l.text));if(idx<0)return null;for(const l of rightRows.slice(idx,idx+4)){if(/shipping|delivery|unlock|orders over|gift card/i.test(l.text))break;let v=amount(l);if(v)return v;}return null;};
+ const one=afterHeader(/^one.time purchase\b/i),ss=afterHeader(/^subscribe\s*(?:&|and)\s*save\b/i);
+ const exclusions=/gift card|visa|credit card|delivery|shipping|orders over|one.time price|list price|typical price|coupon|cash back|walmart cash|you save|get this for|save up to|minimum|tax/i;
+ const isUnitOnly=l=>/^\s*\$\s*\d+(?:\.\d{2})?\s*(?:\/|per\s+)\s*(?:oz|ounce|lb|pound|each|pack|count|unit|pair)/i.test(l.text);
+ const priceRows=center.filter(l=>/\$/.test(l.text)&&!exclusions.test(l.text)&&!isUnitOnly(l)&&!/^\s*[-−–]\s*\$/.test(l.text));
+ let mainRow=priceRows.find(l=>/\$\s*\d+\.\d{2}\s*(?:\/|per)\s*(?:oz|ounce|lb|pound|each|pack|count|unit|pair)/i.test(l.text)&&/\$.*\$/.test(l.text))||priceRows.find(l=>Number.isFinite(l.normalizedPrice))||priceRows.find(l=>/^\s*(?:(?:now|current price|price)\s*:?\s*)?\$\s*\d+/i.test(l.text));
+ const main=mainRow?amount(mainRow):null;
+ const finalRe=/(?:price\s+(?:with|after)\s+(?:all\s+)?discounts?|(?:final|effective|discounted)\s+price|you\s+pay|price at checkout)\b/i;
+ let final=null;
+ for(let i=0;i<center.length;i++){if(finalRe.test(center[i].text)){let a=amount(center[i]);if(a===null&&center[i+1]&&!/coupon|cash|saving|delivery/i.test(center[i+1].text))a=amount(center[i+1]);if(a!=null){final=a;break;}}}
+ let base=main??ss??one;
+ const hasSS=ss!==null&&/subscribe\s*(?:&|and)\s*save/i.test(raw);
+ if(hasSS&&main!==null&&one!==null&&Math.abs(main-one)<.02&&Math.abs(ss-one)>.02)base=ss;
+ else if(hasSS&&ss!==null&&(main===null||Math.abs(main-ss)>.02))base=ss;
+ const cashLines=rows.filter(l=>/walmart\s*cash|cash\s*back/i.test(l.text));
+ let cash=null;for(const l of cashLines){let m=l.text.match(/\$\s*(\d+(?:\.\d{2})?)/);if(m)cash=Number(m[1]);else{const idx=rows.indexOf(l);for(const nxt of rows.slice(idx+1,idx+3)){if(boxes&&(Math.abs(x(nxt)-x(l))>W*.16||Math.abs(y(nxt)-y(l))>H*.11))continue;let p=nxt.text.match(/^\s*(?:get|earn|claim)?\s*\$\s*(\d+(?:\.\d{2})?)\s*(?:cash)?\s*$/i);if(p){cash=Number(p[1]);break;}}}if(cash!==null)break;}
+ const coupons=rows.filter(l=>/\bcoupon\b|off applied at checkout|off (?:on|your) first order/i.test(l.text));
+ let coupon=null;
+ for(const l of coupons){const p=l.text.match(/(\d+(?:\.\d+)?)\s*%\s*(?:off|coupon)/i),d=l.text.match(/\$\s*(\d+(?:\.\d{2})?)\s*(?:off|coupon)/i);if(p){coupon={pct:Number(p[1])};break;}if(d){coupon={dollars:Number(d[1])};break;}}
+ if(retailer==="WALMART"&&cashLines.length){out.promo="WALMART CASH";if(cash!==null&&cash>0){out.packInfo='$'+cash.toFixed(2)+' CASH BACK';if(final===null&&base!==null&&base>=cash){final=base-cash;out.priceLabel="FINAL PRICE";}}}
+ else if(coupons.length&&hasSS)out.promo="COUPON + SUBSCRIBE & SAVE";else if(coupons.length)out.promo="COUPON";else if(hasSS)out.promo="SUBSCRIBE & SAVE";else if(/limited.time deal/i.test(raw))out.promo="LIMITED TIME DEAL";
+ if(final===null&&coupon&&base!==null&&retailer==="AMAZON"){const deduction=coupon.pct!=null?base*coupon.pct/100:coupon.dollars;if(deduction>0&&deduction<=base){final=base-deduction;out.priceLabel="EST. PRICE";}}
+ if(final!==null&&out.priceLabel==="PRICE")out.priceLabel="FINAL PRICE";
+ const v=final??base;if(v!==null&&v>=0)out.price='$'+(Math.round((v+Number.EPSILON)*100)/100).toFixed(2);
+ return out;
+}
+
+
+async function normalizeRaisedPrices(worker,img,lines){
+ const eligible=lines.filter(l=>l.bbox&&/\$/.test(l.text)&&!/(?:coupon|gift card|walmart cash|cash back|one.time price|list price|delivery|shipping|you save|visa|get this for)/i.test(l.text)).slice(0,10);
+ let work=[];
+ for(const l of eligible){
+  const words=l.words||[],start=words.findIndex(w=>/\$/.test(w.text||'')),end=words.findIndex((w,i)=>i>start&&/\$/.test(w.text||''));
+  if(start<0||!words[start].bbox)continue;
+  const a=words[start].bbox,stop=end>start&&words[end].bbox?words[end].bbox.x0:l.bbox.x1;
+  if(stop-a.x0<22||stop-a.x0>img.naturalWidth*.18)continue;
+  const x=Math.max(0,a.x0-2),y=Math.max(0,l.bbox.y0-2),w=Math.min(img.naturalWidth-x,stop-x-2),h=Math.min(img.naturalHeight-y,l.bbox.y1-y+3);
+  if(w<20||h<12)continue;
+  const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(img,x,y,w,h,0,0,w,h);const pixels=g.getImageData(0,0,w,h).data;
+  const dark=(xx,yy)=>{const k=(yy*w+xx)*4;return Math.max(pixels[k],pixels[k+1],pixels[k+2])<150;};
+  let ranges=[],s=-1;
+  for(let xx=0;xx<=w;xx++){let count=0;if(xx<w)for(let yy=0;yy<h;yy++)if(dark(xx,yy))count++;if(count>=2&&s<0)s=xx;if(count<2&&s>=0){let top=h,bottom=0;for(let q=s;q<xx;q++)for(let yy=0;yy<h;yy++)if(dark(q,yy)){top=Math.min(top,yy);bottom=Math.max(bottom,yy+1);}if(bottom-top>=4&&xx-s>=2)ranges.push({x:s,w:xx-s,y:top,h:bottom-top});s=-1;}}
+  if(ranges.length<4||ranges.length>7)continue;
+  const digits=ranges.slice(1),big=Math.max(...digits.slice(0,-2).map(r=>r.h));
+  if(!big||digits.slice(-2).some(r=>r.h>big*.82||r.h<big*.27)||digits.slice(0,-2).some(r=>r.h<big*.70))continue;
+  const widths=digits.map(r=>Math.max(3,Math.round(r.w/r.h*60))),norm=document.createElement('canvas');norm.width=24+widths.reduce((a,b)=>a+b+7,0);norm.height=90;const ng=norm.getContext('2d');ng.fillStyle='white';ng.fillRect(0,0,norm.width,norm.height);let px=12;digits.forEach((r,i)=>{ng.drawImage(c,r.x,r.y,r.w,r.h,px,15,widths[i],60);px+=widths[i]+7;});work.push({l,norm,count:digits.length});
  }
- if(/\bvariety\s+pack\b/i.test(titleRegion)){
- out.subhead="VARIETY "+countValue+" PACK";
- if(out.productName)out.productName=out.productName.replace(/\bvariety\s+pack\b/ig,"").replace(/\s{2,}/g," ").trim();
- }else if(!out.subhead)out.subhead=countValue+" PACK";
- }else if(weight){out.packInfo=weight[0];}
-const unit=joined.match(/(\$\s*\d+(?:\.\d{2})?|\d+(?:\.\d+)?\s*¢)\s*(?:\/|per\s+)\s*(lb|pound|oz|ounce|each|count|ct|unit|pack|pair)\b/i);
-if(unit&&!countValue){out.quantity=/lb|pound/i.test(unit[2])?"PER LB":/oz|ounce/i.test(unit[2])?"PER OZ":"EACH";if(weight&&((out.quantity==="PER LB"&&/lb|pound/i.test(weight[2]))||(out.quantity==="PER OZ"&&/oz|ounce/i.test(weight[2]))))out.calcCount=weight[1];if(!out.calcCount)out.unitPrice=unit[1].replace(/\s/g,"");}
-const amounts=[];
-const money=/\$\s*(\d{1,5}(?:,\d{3})*\.\d{2}|[Qq]\d{2}|\d{1,5}\s+\d{2}|\d{3,7})(?![\d.])/g;
-const finalLabel=/(?:with\s+discounts?|price\s+(?:with|after)\s+(?:(?:all|the|your|applied)\s+)?(?:discounts?|coupons?|savings?)|(?:discounted|final|effective|deal|your)\s+price|after\s+(?:discounts?|coupons?|savings?)|price\s+at\s+checkout|total\s+after\s+(?:discounts?|coupons?)|you\s+pay|now\s+only|now)\b/i;
-for(let i=0;i<rows.length;i++){const l=rows[i],t=l.text,prev=rows[i-1]?.text||"",next=rows[i+1]?.text||"";
-for(const m of t.matchAll(money)){const before=t.slice(0,m.index),after=t.slice(m.index+m[0].length);
-if(/^\s*(?:\/|per\s+)\s*(?:lb|oz|ounce|pound|each|count|ct|unit|pack|pair)/i.test(after))continue;
-// A negative amount is savings, never a payable price (including Subscribe & Save).
- if(/[-−–—]\s*$/.test(before))continue;
- if(/(?:coupon\s+savings?|subscribe\s*(?:&|and)\s*save|discount\s+applied|you\s+save)\s*:?\s*$/i.test(before)&&!finalLabel.test(before))continue;
- const explicitFinal=finalLabel.test(before)||(/^\s*$/.test(before)&&finalLabel.test(prev)&&!/\$/.test(prev))||(/^\s*$/.test(after)&&/^\s*(?:with|after)\s+(?:discounts?|coupons?|savings?)\b/i.test(next))||/^\s*(?:with|after)\s+(?:discounts?|coupons?|savings?)\b/i.test(after);
-if(!explicitFinal&&(/(?:save|savings?|discount|coupon|off|list price|typical price|regular price|was|shipping|delivery|tax|minimum|credit|reward)\s*(?:of|up to|:|-)?\s*$/i.test(before)||/^\s*(?:off\b|coupon\b|savings?\b|discount\b)/i.test(after)))continue;
-if(!explicitFinal&&/^(?:save\b|you save|coupon\b|clip\b|list price|typical price|regular price|was\b|shipping\b|delivery\b)/i.test(t))continue;
-const nearbyUnit=after.match(/\(?\s*\$\s*(\d+\.\d{2})\s*(?:\/|per\s+)\s*(?:pack|pair|each|count|ct|unit)\b/i);
-const token=m[1].replace(/[ ,]/g,"");const compact=!token.includes(".");
-let val=Number(token.replace(/Q/i,"9"));if(compact)val/=100;
-if(!Number.isFinite(val)||val<=0)continue;
-// Split-dollar OCR such as $Q99 is accepted only when arithmetic corroborates it.
-if(/q/i.test(token)&&!(nearbyUnit&&countValue&&Math.abs(val/Number(countValue)-Number(nearbyUnit[1]))<=.00501))continue;
-let score=explicitFinal?1000:0;
-if(nearbyUnit){score+=85;if(countValue&&Math.abs(val/Number(countValue)-Number(nearbyUnit[1]))<=.00501)score+=60;else if(countValue)score-=100;}
-if(compact&&!nearbyUnit&&!explicitFinal)score-=10;
-if(title?.bbox&&l.bbox){const delta=l.bbox.y0-title.bbox.y0;if(delta>=0&&delta<600&&Math.abs(l.bbox.x0-title.bbox.x0)<220)score+=Math.max(0,22-delta/40);}
-if(/^\s*$/.test(before))score+=30;
-if(l.bbox)score+=Math.min(45,(l.bbox.y1-l.bbox.y0)*.6);
-if(!explicitFinal&&/^(?:coupon|save|you save|list price|typical price|was|discount)\s*:?\s*$/i.test(prev))score-=100;
-amounts.push({val,score,explicitFinal});}}
-for(const a of amounts){a.score+=Math.min(36,12*(amounts.filter(b=>b.val===a.val).length-1));}
-amounts.sort((x,y)=>y.score-x.score);if(amounts.length&&amounts[0].score>=0){const top=amounts[0],runner=amounts.find(x=>x.val!==top.val);if(!runner||top.score-runner.score>=8||top.explicitFinal&&!runner.explicitFinal)out.price="$"+top.val.toFixed(2);}
-const hasCoupon=/\bcoupon\b/i.test(joined),hasSS=/subscribe\s*(?:&|and)\s*save/i.test(joined);if(hasCoupon&&hasSS)out.promo="COUPON + SUBSCRIBE & SAVE";else if(hasCoupon)out.promo="COUPON";else if(hasSS)out.promo="SUBSCRIBE & SAVE";else if(/limited.time deal/i.test(joined))out.promo="LIMITED TIME DEAL";else if(/90.day low price/i.test(joined))out.promo="90-DAY LOW PRICE";
-return out;}
-function showScreenshotFields(out){const box=byId("detectedDetails");box.replaceChildren();const labels={retailer:"Store",productName:"Product name",subhead:"Subheading",price:"Total price",unitPrice:"Unit price",quantity:"Unit label",packInfo:"Size / pack",calcCount:"Count / weight",promo:"Deal type"};Object.entries(out).forEach(([id,value])=>{const label=document.createElement("label");label.className="full";label.textContent=labels[id]||id;const input=document.createElement("input");input.type="text";input.value=value;input.dataset.detected=id;label.append(input);box.append(label);});byId("applyReadDetails").disabled=!Object.keys(out).length;}
-function applyScreenshotFields(){const fields=Object.fromEntries(Array.from(byId("detectedDetails").querySelectorAll("[data-detected]")).map(el=>[el.dataset.detected,el.value.trim()]));for(const id of ["productName","subhead","price","unitPrice","packInfo","promo","calcCount"])byId(id).value=fields[id]||"";for(const id of ["retailer","quantity"])if(fields[id])byId(id).value=fields[id];byId("titleSize").value="110";byId("promoSize").value="92";byId("calcAuto").checked=!(fields.unitPrice&&!fields.calcCount);syncUnitButtons();update();if(fields.price&&fields.calcCount)calculateUnit(true);}
+ if(!work.length)return;
+ try{await worker.setParameters({tessedit_pageseg_mode:'7',tessedit_char_whitelist:'0123456789'});for(const {l,norm,count} of work){try{let r=await worker.recognize(norm.toDataURL('image/png'));const d=(r.data.text||'').replace(/[^\d]/g,'');if(d.length===count&&d.length>=3&&+d>0)l.normalizedPrice=+d/100;}catch{}}}
+ finally{await worker.setParameters({tessedit_pageseg_mode:'11',tessedit_char_whitelist:''});}
+}
+
+function showScreenshotFields(out){const box=byId("detectedDetails");box.replaceChildren();const labels={retailer:"Store",priceLabel:"Price label",productName:"Product name",subhead:"Subheading",price:"Total price",unitPrice:"Unit price",quantity:"Unit label",packInfo:"Size / pack",calcCount:"Count / weight",promo:"Deal type"};Object.entries(out).forEach(([id,value])=>{const label=document.createElement("label");label.className="full";label.textContent=labels[id]||id;const input=document.createElement("input");input.type="text";input.value=value;input.dataset.detected=id;label.append(input);box.append(label);});byId("applyReadDetails").disabled=!Object.keys(out).length;}
+function applyScreenshotFields(){const fields=Object.fromEntries(Array.from(byId("detectedDetails").querySelectorAll("[data-detected]")).map(el=>[el.dataset.detected,el.value.trim()]));for(const id of ["productName","subhead","price","unitPrice","packInfo","promo","calcCount"])byId(id).value=fields[id]||"";for(const id of ["retailer","quantity","priceLabel"])if(fields[id])byId(id).value=fields[id];byId("titleSize").value="110";byId("promoSize").value="92";byId("calcAuto").checked=!(fields.unitPrice&&!fields.calcCount);syncUnitButtons();update();if(fields.price&&fields.calcCount)calculateUnit(true);}
 function leftProductRegion(pixels,w,h,cut) {
  const limit=Math.max(1,Math.min(w,Math.floor(cut*w))),dens=new Float32Array(h);
  const visible=(x,y)=>{const i=(y*w+x)*4,r=pixels[i],g=pixels[i+1],b=pixels[i+2];return pixels[i+3]>100&&(Math.min(r,g,b)<170||(Math.max(r,g,b)-Math.min(r,g,b)>35&&Math.min(r,g,b)<229));};
@@ -1107,8 +1134,8 @@ const bands=[];let start=-1,last=-1;for(let y=Math.floor(h*.06);y<h*.94;y++){if(
 const {a,b}=ranked[0];let x0=w,x1=0;for(let y=a;y<=b;y++)for(let x=Math.floor(w*.04);x<w*.96;x++){const i=(y*w+x)*4,r=d[i],g=d[i+1],bb=d[i+2];if(Math.max(r,g,bb)-Math.min(r,g,bb)>25&&Math.min(r,g,bb)<230){x0=Math.min(x0,x);x1=Math.max(x1,x);}}if(x1-x0<w*.09)return null;const pad=Math.max(8,w*.04),padY=Math.max(8,(b-a)*.12);const x=Math.max(0,Math.floor((x0-pad)/scale)),y=Math.max(0,Math.floor((a-padY)/scale)),right=Math.min(W,Math.ceil((x1+pad)/scale)),bottom=Math.min(H,Math.ceil((b+padY)/scale));if(right-x<10||bottom-y<10)return null;return {x,y,w:right-x,h:bottom-y};}
 async function screenshotImage(rect){if(!rect)return screenshotOriginal;const c=document.createElement("canvas");c.width=rect.w;c.height=rect.h;c.getContext("2d").drawImage(screenshotOriginal,rect.x,rect.y,rect.w,rect.h,0,0,rect.w,rect.h);const im=new Image();im.src=c.toDataURL("image/png");await im.decode();return im;}
 function setScreenshotProduct(img){if(!screenshotProduct||!productImages.includes(screenshotProduct)){for(const p of productImages)p.element.remove();productImages.length=0;addProductImage({name:"Screenshot product"},img);screenshotProduct=selectedProduct;}else{screenshotProduct.sourceImage=img;screenshotProduct.baseImage=img;screenshotProduct.beforeBg=null;screenshotProduct.element.setAttribute("href",img.src);screenshotProduct.zoom=1;screenshotProduct.x=0;screenshotProduct.y=0;screenshotProduct.positioned=false;positionProduct(screenshotProduct);selectProduct(screenshotProduct);}update();}
-async function readScreenshot(file){const generation=++screenshotGeneration;productUploadGeneration++;screenshotOriginal=null;screenshotCrop=null;screenshotProduct=null;screenshotFields={};byId("screenshotReview").hidden=true;say("screenshotStatus","Opening screenshot…");try{const img=await readLocalImage(file);if(generation!==screenshotGeneration)return;screenshotOriginal=img;setScreenshotProduct(img);byId("screenshotReview").hidden=false;showScreenshotFields({});byId("useAutoCrop").disabled=true;say("screenshotStatus","Reading screenshot on this device…");let lines=[];try{const worker=await loadOcr();if(generation!==screenshotGeneration)return;const result=await worker.recognize(img.src,{}, {blocks:true,text:true});if(generation!==screenshotGeneration)return;for(const block of result.data.blocks||[])for(const p of block.paragraphs||[])for(const l of p.lines||[])lines.push(l);if(!lines.length)lines=(result.data.text||"").split("\n").map(text=>({text}));}catch(e){if(generation!==screenshotGeneration)return;say("screenshotStatus","Text reader unavailable; trying image crop.");}
-if(generation!==screenshotGeneration)return;screenshotFields=parseScreenshot(lines);showScreenshotFields(screenshotFields);applyScreenshotFields();screenshotCrop=guessCrop(img,lines);byId("useAutoCrop").disabled=!screenshotCrop;if(screenshotCrop){const crop=await screenshotImage(screenshotCrop);if(generation!==screenshotGeneration)return;setScreenshotProduct(crop);}say("screenshotStatus",(lines.length?"Details read. ":"Text not read. ")+(screenshotCrop?"Estimated crop applied. ":"No reliable crop found. ")+"Review before sharing.");}catch(e){if(generation===screenshotGeneration)say("screenshotStatus","Could not open screenshot.");}}
+async function readScreenshot(file){const generation=++screenshotGeneration;productUploadGeneration++;screenshotOriginal=null;screenshotCrop=null;screenshotProduct=null;screenshotFields={};byId("screenshotReview").hidden=true;say("screenshotStatus","Opening screenshot…");try{const img=await readLocalImage(file);if(generation!==screenshotGeneration)return;screenshotOriginal=img;setScreenshotProduct(img);byId("screenshotReview").hidden=false;showScreenshotFields({});byId("useAutoCrop").disabled=true;say("screenshotStatus","Reading screenshot on this device…");let lines=[];try{const worker=await loadOcr();if(generation!==screenshotGeneration)return;const result=await worker.recognize(img.src,{}, {blocks:true,text:true});if(generation!==screenshotGeneration)return;for(const block of result.data.blocks||[])for(const p of block.paragraphs||[])for(const l of p.lines||[])lines.push(l);if(!lines.length)lines=(result.data.text||"").split("\n").map(text=>({text}));if(lines.length)await normalizeRaisedPrices(worker,img,lines);}catch(e){if(generation!==screenshotGeneration)return;say("screenshotStatus","Text reader unavailable; trying image crop.");}
+if(generation!==screenshotGeneration)return;screenshotFields=parseScreenshot(lines,img.naturalWidth,img.naturalHeight);showScreenshotFields(screenshotFields);applyScreenshotFields();screenshotCrop=guessCrop(img,lines);if(!screenshotCrop&&img.naturalWidth/img.naturalHeight>1.35){const anchor=lines.find(l=>l.bbox&&/visit the .+ store/i.test(l.text));const cut=anchor&&anchor.bbox.x0/img.naturalWidth>.22&&anchor.bbox.x0/img.naturalWidth<.75?anchor.bbox.x0/img.naturalWidth-.025:.40;const W=img.naturalWidth,H=img.naturalHeight,scale=Math.min(1,520/Math.max(W,H)),c=document.createElement("canvas");c.width=Math.round(W*scale);c.height=Math.round(H*scale);let g=c.getContext("2d",{willReadFrequently:true});g.drawImage(img,0,0,c.width,c.height);const region=leftProductRegion(g.getImageData(0,0,c.width,c.height).data,c.width,c.height,cut);if(region){let x=Math.floor(region.x/scale),y=Math.floor(region.y/scale);screenshotCrop={x,y,w:Math.ceil(region.right/scale)-x,h:Math.ceil(region.bottom/scale)-y};}else screenshotCrop={x:0,y:0,w:Math.round(W*cut),h:H};}byId("useAutoCrop").disabled=!screenshotCrop;if(screenshotCrop){const crop=await screenshotImage(screenshotCrop);if(generation!==screenshotGeneration)return;setScreenshotProduct(crop);}say("screenshotStatus",(lines.length?"Details read. ":"Text not read. ")+(screenshotCrop?"Estimated crop applied. ":"No reliable crop found. ")+"Review before sharing.");}catch(e){if(generation===screenshotGeneration)say("screenshotStatus","Could not open screenshot.");}}
 byId("chooseScreenshot").addEventListener("click",()=>byId("screenshotInput").click());
 byId("screenshotInput").addEventListener("change",e=>{const file=e.target.files[0];e.target.value="";if(file)readScreenshot(file);});
 byId("pasteScreenshot").addEventListener("click",async()=>{try{const items=await navigator.clipboard.read();for(const item of items){const type=item.types.find(x=>x.startsWith("image/"));if(type){await readScreenshot(new File([await item.getType(type)],"Screenshot",{type}));return;}}say("screenshotStatus","No image on clipboard.");}catch{byId("imagePasteTarget").focus();say("screenshotStatus","Use your keyboard Paste command or Add screenshot.");}});
