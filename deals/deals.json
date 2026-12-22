@@ -2,6 +2,31 @@
   {
     "week": "2026-12-21",
     "retailer": "Amazon",
+    "category": "Pantry Food",
+    "affiliate": true,
+    "deal_type": "coupon",
+    "deal_badge": "COUPON",
+    "deal_info": "Check Amazon for current pricing and coupon availability.",
+    "title": "Tostitos Bite Size Rounds Chips & Salsa Dip Cups – Variety 24 Pack",
+    "size": "24 count · Chips and salsa dip cups",
+    "note": "Bargain pricing for chips and salsa packs.",
+    "image": "assets/tostitos-bite-size-rounds-chips-salsa-24-pack.webp",
+    "slug": "tostitos-bite-size-rounds-chips-salsa-24-pack",
+    "search_terms": [
+      "Tostitos",
+      "bite size rounds",
+      "tortilla chips",
+      "salsa",
+      "dip cups",
+      "24 pack",
+      "snacks",
+      "pantry"
+    ],
+    "url": "https://link.amazon/B0aJCNlQt"
+  },
+  {
+    "week": "2026-12-21",
+    "retailer": "Amazon",
     "category": "Pets",
     "affiliate": true,
     "deal_type": "discount",
