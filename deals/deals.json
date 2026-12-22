@@ -2,6 +2,29 @@
   {
     "week": "2026-12-21",
     "retailer": "Amazon",
+    "category": "Pets",
+    "affiliate": true,
+    "deal_type": "discount",
+    "deal_badge": "LOWERED PRICE",
+    "deal_info": "Check Amazon for current pricing and availability.",
+    "title": "Cat Nail Trimmers – Bulk 24 Pack",
+    "size": "24 count · Assorted colors",
+    "note": "Great bulk set of pet clippers for pet pantries.",
+    "image": "assets/cat-nail-trimmers-bulk-24-pack.webp",
+    "slug": "cat-nail-trimmers-bulk-24-pack",
+    "search_terms": [
+      "cat nail trimmers",
+      "pet nail clippers",
+      "cat grooming",
+      "small pets",
+      "24 pack",
+      "pet pantry"
+    ],
+    "url": "https://link.amazon/B05gruABE"
+  },
+  {
+    "week": "2026-12-21",
+    "retailer": "Amazon",
     "category": "Pantry Food",
     "affiliate": true,
     "deal_type": "stacked",
