@@ -1,6 +1,34 @@
 [
   {
     "week": "2026-12-21",
+    "retailer": "Sam’s Club",
+    "category": "Pantry Food",
+    "affiliate": true,
+    "deal_type": "discount",
+    "deal_badge": "SALE",
+    "deal_info": "Check Sam’s Club for current sale pricing and availability at your club.",
+    "title": "Frito-Lay Holiday Mix – Variety 60 Pack",
+    "size": "60 individual snack bags · 0.5 oz each",
+    "note": "Massive bargain for 60 snack bags.",
+    "image": "assets/frito-lay-holiday-mix-variety-60-pack.webp",
+    "slug": "frito-lay-holiday-mix-variety-60-pack",
+    "search_terms": [
+      "Frito-Lay",
+      "holiday mix",
+      "mini treats",
+      "Cheetos",
+      "Doritos",
+      "Funyuns",
+      "Rold Gold",
+      "Sun Chips",
+      "60 pack",
+      "snack bags",
+      "Sam's Club"
+    ],
+    "url": "https://samsclub.co/4BPtPZu"
+  },
+  {
+    "week": "2026-12-21",
     "retailer": "Amazon",
     "category": "Pets",
     "affiliate": true,
