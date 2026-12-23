@@ -149,7 +149,7 @@ button.warn{background:#7e2929}
 <body>
 <header>
   <div><h1>Pantry Peeps Deal Frame Editor</h1><a href="../deal-frame-promo/" style="color:#fde02f;font-size:13px;font-weight:bold">Buy 5 / promotion frame</a> · <a href="../deal-frame-subscribe-save/" style="color:#fde02f;font-size:13px;font-weight:bold">First Subscribe &amp; Save frame</a></div>
-  <div class="badge">Image stays in your browser · no deal storage · v12.23.1</div>
+  <div class="badge">Image stays in your browser · no deal storage · v12.23.2</div>
 </header>
 <main>
 <section class="panel controls" aria-label="Frame controls">
@@ -1150,6 +1150,9 @@ function parseScreenshot(lines,W=0,H=0){
  const couponAtCheckout=/\b(?:at|during)\s+checkout\b|\bcheckout\s+to\s+(?:the\s+)?first\s+order\b/i.test(couponContext);
  const couponAlreadyApplied=!couponAtCheckout&&/\bapplied\s*(?:to|te|on)\s*(?:your\s+|the\s+)?first\s+order\b|\b(?:already\s+applied|included\s+in\s+(?:the\s+)?price)\b/i.test(couponContext);
  if(final===null&&base!==null&&retailer==="AMAZON"&&couponAlreadyApplied){final=base;out.priceLabel="EST. PRICE";out.priceBreakdown='Displayed price '+money(base)+' already includes the first-order offer; no second coupon deduction.';}
+ if(final===null&&coupon&&base!==null&&retailer==="AMAZON"&&!couponAlreadyApplied&&coupons.some(l=>l.couponUnverified)){
+  out.priceLabel="EST. PRICE";out.priceBreakdown="Coupon percentage could not be confirmed. Check the original screenshot and enter the final total manually; no unreliable estimate was applied.";return out;
+ }
  if(final===null&&coupon&&base!==null&&retailer==="AMAZON"&&!couponAlreadyApplied){
   // Amazon's first-order coupon can stack with S&S on the pre-subscription purchase price.
   // Prefer an explicit one-time price (not a crossed-out list price); without it, use the displayed price as a conservative estimate.
@@ -1168,6 +1171,30 @@ function parseScreenshot(lines,W=0,H=0){
  return out;
 }
 
+
+// Re-read percentage coupons in isolation: small green text can confuse 1 and 7
+// in the full-page OCR. Never infer a coupon solely from the size of the discount.
+async function verifyPercentageCoupons(worker,img,lines){
+ const offerRe=/(\d+(?:\.\d+)?)\s*%\s*(?:off|coupon)/i;
+ const eligible=lines.filter(l=>l.bbox&&offerRe.test(l.text)&&/coupon|checkout|first order|off applied/i.test(l.text)&&!/prime savings|select items?/i.test(l.text)).slice(0,4);
+ if(!eligible.length)return;
+ const crop=(b,green=false)=>{const pad=4,x=Math.max(0,b.x0-pad),y=Math.max(0,b.y0-pad),w=Math.min(img.naturalWidth-x,b.x1-x+pad),h=Math.min(img.naturalHeight-y,b.y1-y+pad);if(w<8||h<8)return null;
+ const c=document.createElement('canvas'),scale=Math.max(2,Math.min(5,Math.ceil(85/h)));c.width=Math.ceil(w*scale)+20;c.height=Math.ceil(h*scale)+20;
+ const g=c.getContext('2d',{willReadFrequently:true});g.fillStyle='white';g.fillRect(0,0,c.width,c.height);g.drawImage(img,x,y,w,h,10,10,w*scale,h*scale);
+ if(green){const d=g.getImageData(0,0,c.width,c.height);for(let i=0;i<d.data.length;i+=4){const r=d.data[i],gg=d.data[i+1],b=d.data[i+2];const v=gg-r>10&&gg-b>5?Math.max(0,Math.min(255,(r-45)*1.5)):255;d.data[i]=d.data[i+1]=d.data[i+2]=v;}g.putImageData(d,0,0);}
+ return c.toDataURL('image/png');};
+ try{await worker.setParameters({tessedit_pageseg_mode:'7',tessedit_char_whitelist:''});
+ for(const l of eligible){const orig=Number(l.text.match(offerRe)[1]);const read=async(b,green=false,word=false)=>{try{const url=crop(b,green);if(!url)return null;const result=await worker.recognize(url);const t=(result.data.text||'').trim(),m=word?t.match(/^(\d+(?:\.\d+)?)\s*%$/):t.match(offerRe);const n=m?Number(m[1]):NaN;return n>0&&n<=100?n:null;}catch{return null;}};
+ const full=await read(l.bbox);const token=(l.words||[]).find(w=>w.bbox&&/^\d+(?:\.\d+)?%$/.test((w.text||'').trim()));
+ const independent=token?await read(token.bbox,false,true):await read(l.bbox,true);
+ const third=token&&(full===null||full!==independent)?await read(l.bbox,true):null;
+ const reads=[full,independent,third].filter(v=>v!==null);
+ const agreed=reads.find(v=>reads.filter(q=>q===v).length>=2);
+ if(agreed!==undefined){l.text=l.text.replace(offerRe,m=>m.replace(/^\d+(?:\.\d+)?/,String(agreed)));}
+ else if(orig>50||reads.some(v=>v!==orig))l.couponUnverified=true;
+ }
+ }finally{await worker.setParameters({tessedit_pageseg_mode:'11',tessedit_char_whitelist:''});}
+}
 
 async function normalizeRaisedPrices(worker,img,lines){
  const eligible=lines.filter(l=>l.bbox&&/\$/.test(l.text)&&!/(?:coupon|gift card|walmart cash|cash back|one.time price|list price|delivery|shipping|you save|visa|get this for)/i.test(l.text)).slice(0,10);
@@ -1222,7 +1249,7 @@ const bands=[];let start=-1,last=-1;for(let y=Math.floor(h*.06);y<h*.94;y++){if(
 const {a,b}=ranked[0];let x0=w,x1=0;for(let y=a;y<=b;y++)for(let x=Math.floor(w*.04);x<w*.96;x++){const i=(y*w+x)*4,r=d[i],g=d[i+1],bb=d[i+2];if(Math.max(r,g,bb)-Math.min(r,g,bb)>25&&Math.min(r,g,bb)<230){x0=Math.min(x0,x);x1=Math.max(x1,x);}}if(x1-x0<w*.09)return null;const pad=Math.max(8,w*.04),padY=Math.max(8,(b-a)*.12);const x=Math.max(0,Math.floor((x0-pad)/scale)),y=Math.max(0,Math.floor((a-padY)/scale)),right=Math.min(W,Math.ceil((x1+pad)/scale)),bottom=Math.min(H,Math.ceil((b+padY)/scale));if(right-x<10||bottom-y<10)return null;return {x,y,w:right-x,h:bottom-y};}
 async function screenshotImage(rect){if(!rect)return screenshotOriginal;const c=document.createElement("canvas");c.width=rect.w;c.height=rect.h;c.getContext("2d").drawImage(screenshotOriginal,rect.x,rect.y,rect.w,rect.h,0,0,rect.w,rect.h);const im=new Image();im.src=c.toDataURL("image/png");await im.decode();return im;}
 function setScreenshotProduct(img){if(!screenshotProduct||!productImages.includes(screenshotProduct)){for(const p of productImages)p.element.remove();productImages.length=0;addProductImage({name:"Screenshot product"},img);screenshotProduct=selectedProduct;}else{screenshotProduct.sourceImage=img;screenshotProduct.baseImage=img;screenshotProduct.beforeBg=null;screenshotProduct.element.setAttribute("href",img.src);screenshotProduct.zoom=1;screenshotProduct.x=0;screenshotProduct.y=0;screenshotProduct.positioned=false;positionProduct(screenshotProduct);selectProduct(screenshotProduct);}update();}
-async function readScreenshot(file){const generation=++screenshotGeneration;productUploadGeneration++;screenshotOriginal=null;screenshotCrop=null;screenshotProduct=null;screenshotFields={};byId("priceBreakdown").hidden=true;byId("priceBreakdown").textContent="";byId("screenshotReview").hidden=true;say("screenshotStatus","Opening screenshot…");try{const img=await readLocalImage(file);if(generation!==screenshotGeneration)return;screenshotOriginal=img;setScreenshotProduct(img);byId("screenshotReview").hidden=false;showScreenshotFields({});byId("useAutoCrop").disabled=true;say("screenshotStatus","Reading screenshot on this device…");let lines=[];try{const worker=await loadOcr();if(generation!==screenshotGeneration)return;const result=await worker.recognize(img.src,{}, {blocks:true,text:true});if(generation!==screenshotGeneration)return;for(const block of result.data.blocks||[])for(const p of block.paragraphs||[])for(const l of p.lines||[])lines.push(l);if(!lines.length)lines=(result.data.text||"").split("\n").map(text=>({text}));if(lines.length)await normalizeRaisedPrices(worker,img,lines);}catch(e){if(generation!==screenshotGeneration)return;say("screenshotStatus","Text reader unavailable; trying image crop.");}
+async function readScreenshot(file){const generation=++screenshotGeneration;productUploadGeneration++;screenshotOriginal=null;screenshotCrop=null;screenshotProduct=null;screenshotFields={};byId("priceBreakdown").hidden=true;byId("priceBreakdown").textContent="";byId("screenshotReview").hidden=true;say("screenshotStatus","Opening screenshot…");try{const img=await readLocalImage(file);if(generation!==screenshotGeneration)return;screenshotOriginal=img;setScreenshotProduct(img);byId("screenshotReview").hidden=false;showScreenshotFields({});byId("useAutoCrop").disabled=true;say("screenshotStatus","Reading screenshot on this device…");let lines=[];try{const worker=await loadOcr();if(generation!==screenshotGeneration)return;const result=await worker.recognize(img.src,{}, {blocks:true,text:true});if(generation!==screenshotGeneration)return;for(const block of result.data.blocks||[])for(const p of block.paragraphs||[])for(const l of p.lines||[])lines.push(l);if(!lines.length)lines=(result.data.text||"").split("\n").map(text=>({text}));if(lines.length){await normalizeRaisedPrices(worker,img,lines);await verifyPercentageCoupons(worker,img,lines);}}catch(e){if(generation!==screenshotGeneration)return;say("screenshotStatus","Text reader unavailable; trying image crop.");}
 if(generation!==screenshotGeneration)return;screenshotFields=parseScreenshot(lines,img.naturalWidth,img.naturalHeight);showScreenshotFields(screenshotFields);applyScreenshotFields();screenshotCrop=guessCrop(img,lines);if(!screenshotCrop&&img.naturalWidth/img.naturalHeight>1.35){const anchor=lines.find(l=>l.bbox&&/visit the .+ store/i.test(l.text));const cut=anchor&&anchor.bbox.x0/img.naturalWidth>.22&&anchor.bbox.x0/img.naturalWidth<.75?anchor.bbox.x0/img.naturalWidth-.025:.40;const W=img.naturalWidth,H=img.naturalHeight,scale=Math.min(1,520/Math.max(W,H)),c=document.createElement("canvas");c.width=Math.round(W*scale);c.height=Math.round(H*scale);let g=c.getContext("2d",{willReadFrequently:true});g.drawImage(img,0,0,c.width,c.height);const region=leftProductRegion(g.getImageData(0,0,c.width,c.height).data,c.width,c.height,cut);if(region){let x=Math.floor(region.x/scale),y=Math.floor(region.y/scale);screenshotCrop={x,y,w:Math.ceil(region.right/scale)-x,h:Math.ceil(region.bottom/scale)-y};}else screenshotCrop={x:0,y:0,w:Math.round(W*cut),h:H};}byId("useAutoCrop").disabled=!screenshotCrop;if(screenshotCrop){const crop=await screenshotImage(screenshotCrop);if(generation!==screenshotGeneration)return;setScreenshotProduct(crop);}say("screenshotStatus",(lines.length?"Details read. ":"Text not read. ")+(screenshotCrop?"Estimated crop applied. ":"No reliable crop found. ")+"Review before sharing.");}catch(e){if(generation===screenshotGeneration)say("screenshotStatus","Could not open screenshot.");}}
 byId("chooseScreenshot").addEventListener("click",()=>byId("screenshotInput").click());
 byId("screenshotInput").addEventListener("change",e=>{const file=e.target.files[0];e.target.value="";if(file)readScreenshot(file);});
