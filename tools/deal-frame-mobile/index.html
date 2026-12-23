@@ -149,7 +149,7 @@ button.warn{background:#7e2929}
 <body>
 <header>
   <div><h1>Pantry Peeps Deal Frame Editor</h1><a href="../deal-frame-promo/" style="color:#fde02f;font-size:13px;font-weight:bold">Buy 5 / promotion frame</a> · <a href="../deal-frame-subscribe-save/" style="color:#fde02f;font-size:13px;font-weight:bold">First Subscribe &amp; Save frame</a></div>
-  <div class="badge">Image stays in your browser · no deal storage · v12.20.3</div>
+  <div class="badge">Image stays in your browser · no deal storage · v12.23.1</div>
 </header>
 <main>
 <section class="panel controls" aria-label="Frame controls">
@@ -1071,20 +1071,27 @@ function parseScreenshot(lines,W=0,H=0){
  // A price per 100 count is not the checkout price. Cross-check it against the
  // actual number of wipes/items and the independent price printed on the size tile.
  const packSize=detail.match(/\b(\d{1,4})\s*counts?\s*\(\s*pack\s+of\s+(\d{1,4})\s*\)/i)||sizeRow.match(/\b(\d{1,4})\s*counts?\s*\(\s*pack\s+of\s+(\d{1,4})/i);
- const packOf=detail.match(/\b(\d{1,4})\s+packs?\s+of\s+(\d{1,4})\b/i);
- const totalCount=packSize?+packSize[1]*+packSize[2]:packOf?+packOf[1]*+packOf[2]:0;
- const countRate=l=>{const m=l.text.match(/[$S8]\s*(\d+[.,]\d{2})\s*(?:\/|per\s+)\s*(\d+)\s*(?:count|ct)\b/i);return m?{rate:Number(m[1].replace(',','.')),denom:+m[2]}:null;};
+ const centerText=center.map(l=>l.text).join(' ');
+ const packOf=(detail+' '+centerText).match(/\b(\d{1,4})\s+packs?\s+of\s+(\d{1,4})\b/i);
+ const countPack=(detail+' '+centerText).match(/\b(\d{1,4})\s*counts?\s*\(?\s*pack\s+of\s+(\d{1,4})\b/i);
+ const explicitCount=(full+' '+centerText.slice(0,600)).match(/\b(\d{2,4})\s*counts?\b/i);
+ const totalCount=packSize?+packSize[1]*+packSize[2]:packOf?+packOf[1]*+packOf[2]:countPack?+countPack[1]*+countPack[2]:explicitCount?+explicitCount[1]:0;
+ const countRate=l=>{const m=l.text.match(/(?:[$S8]\s*)?(\d+)[.,\s](\d{2})\s*\)?\s*(?:\/|per\s+)\s*(\d+)\s*(?:counts?|ct)\b/i);return m?{rate:Number(m[1]+'.'+m[2]),denom:+m[3]}:null;};
+ const groupRate=group=>group.map(countRate).find(Boolean)||countRate({text:group.map(l=>l.text).join(' ')});
+ const selectedTile=boxes&&n>1?center.find(l=>!/^size\s*:/i.test(l.text)&&new RegExp('\\bpack\\s+of\\s+'+n+'\\b','i').test(l.text)):null;
+ const tileRows=selectedTile?center.filter(l=>y(l)>y(selectedTile)&&y(l)-y(selectedTile)<H*.12&&Math.abs(x(l)-x(selectedTile))<W*.055):[];
+ const tileTotal=tileRows.find(l=>/^\s*\$\s*\d+\.\d{2}\b/.test(l.text)&&!unitOnly(l));
+ const tileValue=tileTotal?literalAmount(tileTotal):null;
+ const tileRate=groupRate(tileRows);
  let priceReadWarning='';
  const checkedPrice=(group,value,label)=>{
   if(retailer!=="AMAZON"||!totalCount||!group.length)return value;
-  const rate=group.map(countRate).find(Boolean);
+  const rate=groupRate(group)||(label==="Subscribe & Save"?tileRate:null);
   if(!rate||!rate.denom||!rate.rate){
    // An explicit multipack size tile is another independent check when the
    // unit-rate text itself is unreadable. Do not trust wildly discrepant totals.
    if(label==="Subscribe & Save"&&boxes&&n>1){
-    const tile=center.find(l=>!/^size\s*:/i.test(l.text)&&new RegExp('\\bpack\\s+of\\s+'+n+'\\b','i').test(l.text));
-    const tilePrice=tile&&center.find(l=>y(l)>y(tile)&&y(l)-y(tile)<H*.09&&Math.abs(x(l)-x(tile))<W*.045&&/^\s*\$\s*\d+\.\d{2}\b/.test(l.text)&&!unitOnly(l));
-    const v=tilePrice?literalAmount(tilePrice):null;
+    const v=tileValue;
     if(v!=null&&value!=null&&value<v*.55){priceReadWarning+=(priceReadWarning?' ':'')+'Subscribe & Save total conflicts with the selected pack price.';return null;}
    }
    return value;
@@ -1094,6 +1101,7 @@ function parseScreenshot(lines,W=0,H=0){
   const candidates=l=>unitOnly(l)?[]:[literalAmount(l),amount(l)];
   // Prefer the actual printed total in the purchase box, not its unit rate or
   // a possibly bad second OCR pass. Then use matching prices elsewhere on screen.
+  if(label==="Subscribe & Save"&&acceptable(tileValue))return tileValue;
   const local=group.flatMap(candidates).find(acceptable);if(local!=null)return local;
   const external=center.filter(l=>!/coupon|gift card|cash back|walmart cash|list price|typical price|shipping|delivery|you save|visa|one.time price/i.test(l.text)).flatMap(candidates).find(acceptable);
   if(external!=null)return external;
@@ -1102,6 +1110,14 @@ function parseScreenshot(lines,W=0,H=0){
   return null;
  };
  one=checkedPrice(oneRows,one,'One-time purchase');ss=checkedPrice(ssRows,ss,'Subscribe & Save');
+ // Some OCR engines detach the large price from the S&S label and only read
+ // the small per-100 number. The selected variant has its own precise total.
+ if(retailer==="AMAZON"&&totalCount&&tileValue!=null&&tileRate&&tileRate.denom>0&&ssRows.length){
+  const ratio=totalCount/tileRate.denom,expected=ratio*tileRate.rate;
+  if(Math.abs(tileValue-expected)<=ratio*.005+.011&&(!ss||ss<tileValue*.55)){
+   ss=tileValue;priceReadWarning=priceReadWarning.replace(/Subscribe & Save total[^.]*\./g,'').trim();
+  }
+ }
  const exclusions=/gift card|visa|credit card|delivery|shipping|orders over|one.time price|list price|typical price|coupon|cash back|walmart cash|you save|get this for|save up to|minimum|tax/i;
  const isUnitOnly=unitOnly;
  const priceRows=center.filter(l=>/\$/.test(l.text)&&!exclusions.test(l.text)&&!isUnitOnly(l)&&!/^\s*[-−–]\s*\$/.test(l.text));
@@ -1146,6 +1162,7 @@ function parseScreenshot(lines,W=0,H=0){
  }
  if(/prime savings/i.test(raw)&&/\b\d+\s+select item/i.test(raw))out.priceBreakdown=(out.priceBreakdown?out.priceBreakdown+' ':'')+'Separate multi-item Prime Savings not included.';
   if(final!==null&&out.priceLabel==="PRICE")out.priceLabel="FINAL PRICE";
+ if(!explicitFinalPrice&&retailer==="AMAZON"&&totalCount&&n>1&&tileValue!=null&&ssRows.length&&base!=null&&base<tileValue*.55){priceReadWarning+=(priceReadWarning?' ':'')+'Detected subscription total is inconsistent with the selected multipack.';}
  if(priceReadWarning&&!explicitFinalPrice){out.priceBreakdown=priceReadWarning+' Enter the actual displayed total manually; no unreliable estimate was applied.';out.priceLabel='EST. PRICE';return out;}
  const v=final??base;if(v!==null&&v>=0)out.price='$'+(Math.round((v+Number.EPSILON)*100)/100).toFixed(2);
  return out;
