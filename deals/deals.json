@@ -2,6 +2,31 @@
   {
     "week": "2026-12-21",
     "retailer": "Amazon",
+    "category": "Pantry Food",
+    "affiliate": true,
+    "deal_type": "stacked",
+    "deal_badge": "COUPON + SUBSCRIBE & SAVE",
+    "deal_info": "Check Amazon for current pricing, coupon availability, and Subscribe & Save eligibility.",
+    "title": "Gerber Baby Snacks – Yogurt Melts, Puffs & Lil’ Crunchies Variety 9 Pack",
+    "size": "9 count · Assorted baby snacks",
+    "note": "Check accounts for an aggressive savings on these babies items.",
+    "image": "assets/gerber-baby-snacks-variety-9-pack.webp",
+    "slug": "gerber-baby-snacks-variety-9-pack",
+    "search_terms": [
+      "Gerber",
+      "baby snacks",
+      "baby food",
+      "yogurt melts",
+      "puffs",
+      "lil crunchies",
+      "variety pack",
+      "9 pack"
+    ],
+    "url": "https://link.amazon/B01Z9Lj2A"
+  },
+  {
+    "week": "2026-12-21",
+    "retailer": "Amazon",
     "category": "Hygiene",
     "affiliate": true,
     "deal_type": "stacked",
