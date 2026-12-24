@@ -1,6 +1,33 @@
 [
   {
     "week": "2026-12-21",
+    "retailer": "Amazon",
+    "category": "Hygiene",
+    "affiliate": true,
+    "deal_type": "stacked",
+    "deal_badge": "COUPON + SUBSCRIBE & SAVE",
+    "deal_info": "Check Amazon for current pricing, coupon availability, and Subscribe & Save eligibility.",
+    "title": "Amazon Basics Gentle Baby Wipes – 8 Pack",
+    "size": "8 packs · 100 wipes each · 800 wipes total",
+    "note": "Solid deal for handy wipes for babies and beyond.",
+    "image": "assets/amazon-basics-gentle-baby-wipes-8-pack.webp",
+    "slug": "amazon-basics-gentle-baby-wipes-8-pack",
+    "search_terms": [
+      "Amazon Basics",
+      "baby wipes",
+      "gentle wipes",
+      "unscented",
+      "sensitive skin",
+      "8 pack",
+      "800 count",
+      "100 count",
+      "hygiene",
+      "baby care"
+    ],
+    "url": "https://link.amazon/B0fr3XYu8"
+  },
+  {
+    "week": "2026-12-21",
     "retailer": "Sam’s Club",
     "category": "Pantry Food",
     "affiliate": true,
