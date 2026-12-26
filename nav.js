@@ -111,7 +111,7 @@
         { title: "Community Resources", href: "/resources/" },
         { title: "Understanding Food Insecurity", href: "/food-insecurity/" },
         { title: "Pantry Builds", href: "/builds/" },
-        { title: "Steward Stories", href: "/stories/" }
+        { title: "Steward HQ", href: "/steward-hq/" }
       ];
 
       document.querySelectorAll(".pp-sub-header, .pp-sub-footer, .pp-sub-top-btn").forEach((el) => el.remove());
