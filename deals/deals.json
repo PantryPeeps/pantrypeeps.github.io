@@ -1,5 +1,30 @@
 [
   {
+    "week": "2026-12-28",
+    "retailer": "Amazon",
+    "category": "Pets",
+    "affiliate": true,
+    "deal_type": "stacked",
+    "deal_badge": "COUPON + SUBSCRIBE & SAVE",
+    "deal_info": "Check Amazon for current pricing, coupon availability, and Subscribe & Save eligibility.",
+    "title": "Wellness Appetizing Mousse Adult Wet Cat Food – Variety 8 Pack",
+    "size": "8 pouches · 2.8 oz each",
+    "note": "Check accounts for multiple discount options",
+    "image": "assets/wellness-appetizing-mousse-variety-8-pack.webp",
+    "slug": "wellness-appetizing-mousse-variety-8-pack",
+    "search_terms": [
+      "Wellness",
+      "Appetizing Entrées",
+      "Whipped Wonders",
+      "mousse",
+      "adult wet cat food",
+      "variety pack",
+      "8 pack",
+      "pet pantry"
+    ],
+    "url": "https://link.amazon/B0c0Eksa3"
+  },
+  {
     "week": "2026-12-21",
     "retailer": "Amazon",
     "category": "Pantry Food",
