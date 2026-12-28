@@ -1,6 +1,31 @@
 [
   {
     "week": "2026-12-28",
+    "retailer": "Walmart",
+    "category": "Pets",
+    "affiliate": true,
+    "deal_type": "walmart-rewards",
+    "deal_badge": "WALMART CASH",
+    "deal_info": "Check the Walmart listing for the current Walmart Cash offer and confirm eligibility in your account.",
+    "title": "IAMS ProActive Health Healthy Adult Dry Cat Food – Chicken, 7 lb",
+    "size": "7 lb bag",
+    "note": "High value cash back potential",
+    "image": "assets/iams-proactive-health-healthy-adult-chicken-7-lb.webp",
+    "slug": "iams-proactive-health-healthy-adult-chicken-7-lb",
+    "search_terms": [
+      "IAMS",
+      "ProActive Health",
+      "Healthy Adult",
+      "chicken",
+      "dry cat food",
+      "7 lb",
+      "pet pantry",
+      "Walmart Cash"
+    ],
+    "url": "https://walmrt.us/3Y0a5Up"
+  },
+  {
+    "week": "2026-12-28",
     "retailer": "Amazon",
     "category": "Pets",
     "affiliate": true,
